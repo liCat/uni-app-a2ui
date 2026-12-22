@@ -1,0 +1,32 @@
+{
+  "name": "A2UI Uni App",
+  "appid": "__UNI__A2UIDEMO",
+  "description": "A2UI component library showcase for uni-app",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "mp-weixin": {
+    "appid": "touristappid",
+    "setting": {
+      "urlCheck": false,
+      "es6": true,
+      "postcss": true,
+      "minified": true
+    },
+    "usingComponents": true
+  },
+  "mp-alipay": {
+    "appid": "2021000000000000",
+    "usingComponents": true
+  },
+  "h5": {
+    "title": "A2UI Uni App",
+    "router": {
+      "mode": "hash"
+    }
+  },
+  "uniStatistics": {
+    "enable": false
+  },
+  "vueVersion": "3"
+}

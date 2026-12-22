@@ -1,2 +1,241 @@
-# union-app-a2ui
-union-app-a2ui
+# @licat/uni-app-a2ui
+
+简体中文 | [English](README.en.md)
+
+为 **uni-app（Vue 3）** 打造的 A2UI v1.0 渲染器与组件库。它用声明式 A2UI 消息驱动 H5、微信小程序与支付宝小程序中的原生界面，自带一套克制、通用、大气的主题 Token 系统，并支持宿主深度定制主题。
+
+- npm 主包：`@licat/uni-app-a2ui`
+- 仓库：<https://github.com/liCat/uni-app-a2ui>
+- 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
+- 当前版本：`0.1.0`（MVP，持续迭代中）
+
+## 文档
+
+详细的双语文档位于仓库同级的工作区 `docs/` 目录（不包含在 npm tarball 或本 Git 仓库中）：
+
+- 中文：`../docs/10-implementation-status.md` · `../docs/11-quickstart.md` · `../docs/12-theme-tokens.md` · `../docs/13-verification-report.md`
+- English: `../docs/en/10-implementation-status.md` · `../docs/en/11-quickstart.md` · `../docs/en/12-theme-tokens.md` · `../docs/en/13-verification-report.md`
+- 文档索引：`../docs/README.md` · `../docs/en/README.md`
+
+## 特性
+
+- **消息驱动**：`createA2uiSession()` 处理 `createSurface` / `updateComponents` / `updateDataModel` / `deleteSurface` / `callRendererFunction` 与出站 `action`。
+- **响应式数据绑定**：RFC 6901 JSON Pointer、绝对/相对路径、模板 List 作用域、`@index`、`formatString` 表达式解释器（不使用 `eval` / `new Function`）。
+- **校验与动作**：`@checks`（required / regex / length / numeric / email / and / or / not）、`action.event`、`action.functionCall`、Button 自动禁用/解锁。
+- **18 个 A2UI 组件**：Text、Image、Icon、Video、AudioPlayer、Row、Column、List、Card、Tabs、Modal、Divider、Button、TextField、CheckBox、ChoicePicker、Slider、DateTimeInput。
+- **主题 Token 系统**：默认「云境蓝 / Aurora」，内置「松石青 / Jade」「曜石黑 / Midnight」预设；颜色、字号、字重、圆角、间距、尺寸、阴影、动效全部可覆盖。
+- **跨端友好**：静态分发 + 递归 `a2ui-node`（构建产物已自动注册自引用）；不依赖 DOM / 浏览器 API；Text 使用原生 `<view>/<text>` 分段渲染，无 HTML 注入。
+- **递归与模板**：`a2ui-node` 在微信与支付宝编译产物中均自动注入 `usingComponents` 自引用；动态 List 模板、嵌套列表与相对路径已通过单测和 H5 交互验收。
+
+## 安装与接入
+
+> v0.1.0 已完成本地打包与演示构建；发布到 npm 公共仓库需在具备 npm 发布权限的账号下执行。发布后使用：
+
+```bash
+npm install @licat/uni-app-a2ui
+```
+
+在 `pages.json` 配置 easycom（组件的递归节点也通过同一规则解析，请勿只映射 surface）：
+
+```json
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+    }
+  }
+}
+```
+
+页面中使用：
+
+```html
+<a2ui-surface :session="session" surface-id="showcase" :theme="activeTheme" />
+```
+
+> 也提供 `<a2ui-renderer :session="session" :theme="theme" />` 渲染 session 中的全部 surface。
+
+### 最小示例
+
+```js
+import { createA2uiSession, createTheme } from '@licat/uni-app-a2ui'
+
+const session = createA2uiSession({ locale: 'zh-CN' })
+
+session.ingest([
+  {
+    version: '1.0',
+    createSurface: {
+      surfaceId: 'showcase',
+      components: [
+        { id: 'root', component: 'Column', children: ['card'] },
+        { id: 'card', component: 'Card', child: 'body' },
+        { id: 'body', component: 'Column', children: ['title', 'form'] },
+        { id: 'title', component: 'Text', text: '# 你好，A2UI' },
+        {
+          id: 'form',
+          component: 'TextField',
+          label: '姓名',
+          placeholder: '请输入姓名',
+          value: { '@path': '/profile/name' },
+          '@checks': [
+            { condition: { '@call': 'required', args: { value: { '@path': '/profile/name' } } }, message: '请填写姓名' }
+          ]
+        }
+      ],
+      dataModel: { profile: { name: '' } }
+    }
+  }
+])
+
+const activeTheme = createTheme('aurora')
+```
+
+宿主通过 `session.onOutbound((envelope, metadata) => ...)` 接收 `action` / `functionResponse`，再调用 `session.ingest(...)` 回写 `updateDataModel` / `updateComponents`。`examples/demo-app/src/demo/mock-agent.js` 提供了一个约 70 行的离线模拟 Agent 示例。
+
+## 主题 Token 定制
+
+`theme` 可接受预设名、部分 Token 对象或 `{ key, overrides }`：
+
+```js
+import { createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+
+const brandTheme = createTheme({
+  color: {
+    primary: '#0f766e',
+    primaryStrong: '#115e59',
+    primarySoft: '#e3f5f1',
+    background: '#f1f7f4',
+    surface: '#ffffff',
+    text: '#102a2a'
+  },
+  typography: { sizeMd: '28rpx', weightSemibold: '600' },
+  radius: { lg: '32rpx', xl: '40rpx' },
+  spacing: { lg: '30rpx' },
+  shadow: { card: '0 16rpx 44rpx rgba(16, 42, 42, 0.08)' }
+})
+
+// 可把同一套 Token 提供给宿主页面（自定义头部、背景等）
+const pageStyle = themeToCssVars(brandTheme)
+```
+
+```html
+<view :style="pageStyle">
+  <a2ui-surface :session="session" surface-id="showcase" :theme="brandTheme" />
+</view>
+```
+
+### Token 分组
+
+| 分组 | 示例键 | 生成的 CSS 变量 |
+| --- | --- | --- |
+| `color` | `primary`、`background`、`surface`、`text`、`textSecondary`、`border`、`success`、`warning`、`danger`、`overlay`、`shadow` | `--a2ui-color-primary` 等 |
+| `typography` | `fontFamily`、`monoFamily`、`sizeXs`–`size3xl`、`weightRegular`–`weightBold`、`lineTight/Normal/Relaxed` | `--a2ui-typography-*`、`--a2ui-font-size-*`、`--a2ui-font-weight-*` |
+| `radius` | `xs`、`sm`、`md`、`lg`、`xl`、`pill`、`full` | `--a2ui-radius-lg` 等 |
+| `spacing` | `xxs`、`xs`、`sm`、`md`、`lg`、`xl`、`xxl`、`section` | `--a2ui-spacing-md` 等 |
+| `size` | `controlSm/Md/Lg`、`tabBar`、`iconSm/Md/Lg`、`avatar`、`hero` | `--a2ui-size-control-md` 等 |
+| `shadow` | `card`、`floating`、`button`、`inset` | `--a2ui-shadow-card` 等 |
+| `motion` | `fast`、`normal`、`easing` | `--a2ui-motion-fast` 等 |
+
+亦提供静态样式表 [`theme/tokens.css`](theme/tokens.css)，包含三套预设的 CSS 变量与 `.a2ui-theme-*` 类名。组件内所有 CSS 变量都带默认回退值，Agent 无法向组件注入任意颜色或 CSS 字符串。
+
+## A2UI 支持范围（v0.1.0）
+
+| 能力 | 状态 |
+| --- | --- |
+| `createSurface`（含内联 components/dataModel）、`updateComponents`、`updateDataModel`、`deleteSurface` | ✅ 已实现 |
+| 数据绑定 `@path`、模板 List、相对/绝对作用域、`@index` | ✅ 已实现并有单测/H5 交互验证 |
+| 14 个 Basic Catalog 目录函数 + `@index` | ✅ 已实现（`openUrl` 通过宿主 `host.openUrl` 回调；`regex` 含基础安全约束） |
+| `@checks` 聚合、Button 禁用/解锁 | ✅ 已实现 |
+| `action.event` 出站、上下文数据绑定解析、timestamp | ✅ 已实现 |
+| `action.functionCall` 本地执行 | ✅ 已实现 |
+| `callRendererFunction` 本地响应 | ✅ 基础实现 |
+| `agentFunctionResponse` 异步恢复 / pending 状态 | 🚧 v0.2（当前接口预留） |
+| 运行时完整 JSON Schema 校验 / 严格 Catalog 扩展 | 🚧 v0.2（当前内置基础校验与容错） |
+| 自定义 Catalog 组件 codegen | 🚧 规划中（当前可从源码扩展 registry 后重新编译） |
+| Text Markdown | 标题、段落、粗体/斜体、行内代码、列表、引用、代码块、分隔线（安全纯文本渲染） |
+| Icon | 59 个命名图标（Lucide 线性图标路径 + CSS mask 着色）、`svgPath` 动态图标与回退 |
+| Video / AudioPlayer | 已实现基础播放、事件、错误与卸载清理；未在首屏 Demo 放置远程媒体源 |
+| `openUrl` 平台跳转 | 通过统一宿主适配接口；小程序外链白名单/降级待各项目按宿主配置 |
+
+## 验证状态
+
+| 验证项 | 结果 |
+| --- | --- |
+| `node --test tests/*.test.mjs` | ✅ 13/13 通过（core、函数、Markdown、主题、两端编译产物图检查） |
+| H5 生产构建 + 无头 Chrome 交互 E2E | ✅ 已通过：三套主题切换与 Token 生效、Tabs、Modal、ChoicePicker、Slider、TextField、CheckBox、`@checks` 解锁/禁用、`submit_booking` action → mock Agent → `updateDataModel` → 状态回显、重置表单 |
+| 微信小程序生产构建 `build:mp-weixin` | ✅ 编译通过；`a2ui-node` 自引用注册、18 组件依赖图、icon `-webkit-mask-image` 静态检查通过 |
+| **微信开发者工具模拟器运行/交互验收** | ✅ 通过：真实微信运行时 248 个组件节点；三套主题、模板 List、Tabs、Modal、TextField、ChoicePicker、DateTimeInput、Slider、CheckBox、提交 action → mock Agent 回写、重置全部验证通过（事件处理器驱动 + 模拟器截图；脚本 `scripts/verify-wechat.mjs`） |
+| 支付宝小程序生产构建 `build:mp-alipay` | ✅ 编译通过；`a2ui-node` 自引用注册、18 组件依赖图、icon `-webkit-mask-image` 静态检查通过 |
+| **支付宝小程序模拟器运行/交互验收** | ✅ 通过：官方 `minicli simulator dom` 真实 tap/fill 驱动；三套主题、模板 List、Modal、Tabs、TextField、ChoicePicker、CheckBox、提交 action → mock Agent 回写、重置通过（脚本 `scripts/verify-alipay.mjs`；真实模拟器截图与结果见 docs/13） |
+| `npm pack` tarball 在干净项目安装并重建双端 | ✅ 通过（633 依赖安装成功；双端 `DONE Build complete`；递归注册保留） |
+| iOS/Android 真机验收 | ⏳ 未执行 |
+
+### 本地构建与查看
+
+```bash
+cd examples/demo-app
+npm install
+npm run build:h5
+npm run build:mp-weixin
+npm run build:mp-alipay
+```
+
+- H5：`dist/build/h5`（可用 `npx serve` / 任意静态服务器打开）
+- 微信：用微信开发者工具导入 `examples/demo-app/dist/build/mp-weixin`
+- 支付宝：用支付宝小程序开发者工具导入 `examples/demo-app/dist/build/mp-alipay`
+- 根包已包含验证用 `devDependencies`（`puppeteer-core`、`miniprogram-automator`），执行 `npm install` 即可运行验证脚本。
+- H5 交互验收：先构建 H5、启动本地静态服务，再运行 `SHOT_DIR=/tmp/a2ui-shots/h5 node scripts/verify-h5.mjs`。
+- 微信模拟器验收：用微信开发者工具打开 `dist/build/mp-weixin` 并启用自动化端口 `9421`，再运行 `WECHAT_AUTO_PORT=9421 node scripts/verify-wechat.mjs`；脚本通过真实运行时事件处理器驱动并截图，详见脚本头注释与 docs/13。
+- 支付宝模拟器验收：用支付宝开发者工具打开 `dist/build/mp-alipay`，等待 `project status` 为 `Project` 并启动模拟器（首次打开/编译可能约 2 分钟），再运行 `SHOT_DIR=/tmp/a2ui-shots/alipay node scripts/verify-alipay.mjs`；脚本通过官方 `minicli simulator dom` 真实点击/填充/截图。
+
+> 支付宝 Demo 的 `src/manifest.json` 中 `mp-alipay.appid` 为本地验收占位 `2021000000000000`；**发布或真机预览前请替换为有权限的支付宝小程序 AppID**。
+
+依赖安装如遇 npm 缓存权限问题，可指定新的缓存目录，例如 `npm_config_cache=/tmp/a2ui-npm-cache npm install`。
+
+## 目录结构
+
+```text
+components/                 A2UI 组件（easycom 路径 components/a2ui-*/a2ui-*.vue）
+  a2ui-surface/             surface 入口（主题 provide、消息订阅）
+  a2ui-renderer/            多 surface 渲染入口
+  a2ui-node/                静态分发 + 递归节点 + 子组件合成
+  a2ui-*/                   Text / Image / Icon / Row / Column / Card / Tabs / Modal / ...
+lib/
+  session.js                协议内核、消息处理器、作用域、绑定、校验、动作
+  functions.js              Basic Catalog 函数与 formatString 表达式解释器
+  json-pointer.js           RFC 6901 JSON Pointer
+  markdown.js               安全 Markdown 子集
+  icons.js                  Lucide 路径映射（自动生成，见 scripts/generate-icons.mjs）
+  theme.js                  Token 定义、预设、CSS 变量生成
+  index.js / index.d.ts     公共导出与类型
+theme/tokens.css            三套预设的静态 CSS Token
+examples/demo-app/          uni-app Vue3 + Vite 演示（含三套主题、场景、组件画廊、校验表单）
+tests/                      单元测试与小/小程序编译产物结构测试
+scripts/generate-icons.mjs  从 @iconify-json/lucide 重新生成 icons.js
+scripts/verify-h5.mjs       H5 无头 Chrome 交互验收脚本
+scripts/verify-wechat.mjs   微信开发者工具模拟器真实运行时验收脚本
+scripts/verify-alipay.mjs   支付宝模拟器官方 minicli DOM 自动化验收脚本
+```
+
+## 设计原则
+
+- **不把样式交给 Agent**：颜色、字号、圆角、阴影只来自主题 Token 与宿主配置；组件的动态样式仅限枚举布局值与 Token 变量。
+- **通用大气**：中性背景 + 轻量卡片层次 + 克制主色 + 足够留白；支持深色主题而不依赖任何第三方 UI 库。
+- **跨端先行**：不依赖 DOM；静态分发与自注册递归节点已进入编译产物；组件样式使用 `rpx` 与 CSS 变量回退。
+
+## 许可与致谢
+
+- 项目代码：GPL-3.0-only（见 `LICENSE`）。
+- 图标路径来自 [Lucide](https://lucide.dev)（ISC License；部分源自 Feather，MIT），详见 `NOTICE`。
+- A2UI 协议规范与 Basic Catalog 由 A2UI 项目维护（Apache-2.0），本项目不包含其源码或运行时，仅实现协议语义与参考函数。
+
+## 已知限制
+
+- 模拟器核心场景已通过 H5、微信与支付宝三端；**iOS/Android 真机与人工物理触摸仍未执行**；支付宝原生日期/时间 picker 与 Slider 拖动的自动化覆盖有限，仍建议按 docs/13 清单做人工与真机回归。
+- 微信端验收使用编译后事件处理器驱动（真实 AppService 运行时 + 模拟器截图），不是物理触摸自动化；支付宝端使用官方 `minicli simulator dom` 真实输入事件（tap/fill）+ 截图。
+- 支付宝 Demo 使用占位 AppID `2021000000000000` 仅用于本地模拟器验收；发布/真机预览前必须替换为有权限的 AppID。
+- `Video` / `AudioPlayer` 需要宿主配置合法的媒体域名/权限；当前 Demo 未放远程媒体。
+- 小程序中 CSS mask 图标、`backdrop`/`clip-path` 等表现依赖基础库版本；命名图标采用 SVG mask + 字符回退，若目标基础库不支持将显示字母占位。微信端已修复 `WebkitMaskImage` 被编译为无效 `webkit-mask-image` 的问题并验证通过。
+- 0.1.0 尚未包含异步 Agent 函数 pending 恢复与完整 JSON Schema 严格模式；计划在 0.2.0 补齐。

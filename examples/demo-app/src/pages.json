@@ -1,0 +1,24 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "A2UI 组件体验",
+        "navigationStyle": "custom",
+        "backgroundColor": "#F3F6FB"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "A2UI",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F3F6FB"
+  }
+}
