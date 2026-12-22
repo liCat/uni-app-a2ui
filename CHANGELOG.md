@@ -17,6 +17,10 @@
 - 单元测试与小/小程序编译产物结构测试（`tests/`）。
 - H5、微信开发者工具与支付宝模拟器验证脚本（`scripts/verify-h5.mjs`、`scripts/verify-wechat.mjs`、`scripts/verify-alipay.mjs`）。
 
+### Changed
+
+- 项目代码许可证由 `GPL-3.0-only` 改为 `MIT`（2026-12-23 权利人决定；`LICENSE` 已替换，第三方 `NOTICE` 归属保留）。
+
 ### Fixed
 
 - 微信模拟器 Icon 显示为实心方块：`WebkitMaskImage` 被 uni-app 编译为无效的 `webkit-mask-image`；改为显式 CSS 字符串输出 `-webkit-mask-image` / `mask-image` 并补充产物回归断言。

@@ -263,7 +263,7 @@ scripts/verify-alipay.mjs   Alipay simulator official minicli DOM automation ver
 
 ## License and Acknowledgments
 
-- Project code: GPL-3.0-only (see `LICENSE`).
+- Project code: MIT (see `LICENSE`).
 - Icon paths from [Lucide](https://lucide.dev) (ISC License; portions derived from Feather, MIT); see `NOTICE`.
 - The A2UI protocol specification and Basic Catalog are maintained by the A2UI project (Apache-2.0). This repository does not include upstream source code or runtime; it implements protocol semantics and reference functions only.
 

@@ -17,6 +17,10 @@ English | [简体中文](CHANGELOG.md)
 - Unit tests and compiled mini-program artifact structure tests (`tests/`).
 - Verification scripts for H5, WeChat DevTools and Alipay simulator (`scripts/verify-h5.mjs`, `scripts/verify-wechat.mjs`, `scripts/verify-alipay.mjs`).
 
+### Changed
+
+- Project code license changed from `GPL-3.0-only` to `MIT` (rights-holder decision, 2026-12-23; `LICENSE` replaced, third-party `NOTICE` attribution retained).
+
 ### Fixed
 
 - WeChat simulator rendered Icons as solid squares: uni-app compiled `WebkitMaskImage` into the invalid `webkit-mask-image`; switched to an explicit CSS string emitting `-webkit-mask-image` / `mask-image` and added artifact regression assertions.

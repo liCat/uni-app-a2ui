@@ -1,6 +1,8 @@
 uni-app-a2ui / @licat/uni-app-a2ui
 Copyright (c) 2026 uni-app-a2ui contributors
 
+Project code is licensed under the MIT License (see LICENSE).
+
 This product includes icon path data derived from Lucide (https://lucide.dev).
 The icon paths in lib/icons.js are generated from @iconify-json/lucide and remain under the
 license reproduced below. The A2UI protocol specification and Basic Catalog are published

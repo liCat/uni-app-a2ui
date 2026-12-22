@@ -263,7 +263,7 @@ scripts/verify-alipay.mjs   支付宝模拟器官方 minicli DOM 自动化验收
 
 ## 许可与致谢
 
-- 项目代码：GPL-3.0-only（见 `LICENSE`）。
+- 项目代码：MIT（见 `LICENSE`）。
 - 图标路径来自 [Lucide](https://lucide.dev)（ISC License；部分源自 Feather，MIT），详见 `NOTICE`。
 - A2UI 协议规范与 Basic Catalog 由 A2UI 项目维护（Apache-2.0），本项目不包含其源码或运行时，仅实现协议语义与参考函数。
 
