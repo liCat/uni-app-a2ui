@@ -55,6 +55,7 @@
 ## 特性
 
 - **消息驱动**：`createA2uiSession()` 处理 `createSurface` / `updateComponents` / `updateDataModel` / `deleteSurface` / `callRendererFunction`、出站 `action` 与 `callAgentFunction` / `agentFunctionResponse` 异步 Agent 函数（pending、超时、surface 删除取消）。
+- **官方 Schema 对齐**：内置官方 A2UI v1.0 JSON Schema（固定上游 commit）与 schema 级一致性测试，验证入站 `agentFunctionResponse`、出站 `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelope；上游归属与哈希见 `schemas/upstream/SOURCE.lock.json`。
 - **响应式数据绑定**：RFC 6901 JSON Pointer、绝对/相对路径、模板 List 作用域、`@index`、`formatString` 表达式解释器（不使用 `eval` / `new Function`）。
 - **校验与动作**：`@checks`（required / regex / length / numeric / email / and / or / not）、`action.event`、`action.functionCall`、Button 自动禁用/解锁。
 - **18 个 A2UI 组件**：Text、Image、Icon、Video、AudioPlayer、Row、Column、List、Card、Tabs、Modal、Divider、Button、TextField、CheckBox、ChoicePicker、Slider、DateTimeInput。
@@ -199,7 +200,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 | 验证项 | 结果 |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 22/22 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议） |
+| `node --test tests/*.test.mjs` | ✅ 27/27 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议、官方 schema） |
 | Demo `vue-tsc --noEmit` | ✅ 通过（`npm run type-check`） |
 | App-Vue 生产构建 `build:app` | ✅ `DONE Build complete.`（HBuilderX / 真机运行时待验证） |
 | VitePress 双语文档站 `npm run docs:build` | ✅ 构建通过（GitHub Pages workflow 已配置） |
@@ -267,6 +268,7 @@ scripts/verify-alipay.mjs   支付宝模拟器官方 minicli DOM 自动化验收
 ## 许可与致谢
 
 - 项目代码：MIT（见 `LICENSE`）。
+- 官方 A2UI v1.0 JSON Schema、Basic Catalog 与选定的 schema 级一致性夹具以未修改形式存放于 `schemas/upstream/`（Apache-2.0，见 `schemas/upstream/LICENSE` 与 `SOURCE.lock.json`）。
 - 图标路径来自 [Lucide](https://lucide.dev)（ISC License；部分源自 Feather，MIT），详见 `NOTICE`。
 - A2UI 协议规范与 Basic Catalog 由 A2UI 项目维护（Apache-2.0），本项目不包含其源码或运行时，仅实现协议语义与参考函数。
 

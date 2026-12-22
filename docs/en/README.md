@@ -21,7 +21,7 @@ English | [简体中文](../README.md)
 | WeChat Mini Program | Production build + real WeChat DevTools simulator runtime verification passed (0.1.0 baseline) |
 | Alipay Mini Program | Production build + official `minicli` simulator DOM-automation verification passed (0.1.0 baseline) |
 | App-Vue | Production build passed; HBuilderX / real-device runtime pending |
-| Tests | 22/22 (`node --test tests/*.test.mjs`) + `vue-tsc --noEmit` |
+| Tests | 27/27 (`node --test tests/*.test.mjs`, including official A2UI v1.0 schemas) + `vue-tsc --noEmit` |
 | Docs | Bilingual docs live in `docs/` and build with VitePress (`npm run docs:build`) |
 | Packaging | 0.1.1 `npm pack` tarball (50 files) installs and rebuilds both mini programs in a clean project; 0.1.1 is pending npm publication |
 | Not yet done | iOS/Android real-device and physical-touch verification; `uni_modules` package; full official JSON Schema strict mode and custom Catalog codegen |

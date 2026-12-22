@@ -21,7 +21,8 @@ English | [简体中文](CHANGELOG.md)
 
 ### Verification
 
-- `node --test tests/*.test.mjs`: 22/22 passed.
+- Vendored official A2UI v1.0 JSON Schemas (`schemas/upstream/`, pinned upstream commit `f89363b1`), Basic Catalog and schema-level official fixtures; added `tests/official-schema.test.mjs` validating inbound `agentFunctionResponse` and outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes against the official schema.
+- `node --test tests/*.test.mjs`: 27/27 passed.
 - `npm run type-check`: passed.
 - `npm run build:app` (App-Vue): `DONE Build complete.`; HBuilderX / real-device runtime still pending.
 - `npm run docs:build`: VitePress site build passed.

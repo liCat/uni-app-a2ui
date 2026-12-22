@@ -21,7 +21,8 @@
 
 ### Verification
 
-- `node --test tests/*.test.mjs`：22/22 通过。
+- 引入官方 A2UI v1.0 JSON Schema（`schemas/upstream/`，固定上游 commit `f89363b1`）、Basic Catalog 与 schema 级官方测试夹具；新增 `tests/official-schema.test.mjs`，验证入站 `agentFunctionResponse` 与出站 `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelope 符合官方 schema。
+- `node --test tests/*.test.mjs`：27/27 通过。
 - `npm run type-check`：通过。
 - `npm run build:app`（App-Vue）：`DONE Build complete.`；HBuilderX / 真机运行待验证。
 - `npm run docs:build`：VitePress 文档站构建通过。

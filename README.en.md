@@ -48,6 +48,7 @@ The screenshots below come from production builds and real simulator verificatio
 ## Features
 
 - **Message-driven**: `createA2uiSession()` handles `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction`, outbound `action` events and async Agent functions (`callAgentFunction` / `agentFunctionResponse` with pending, timeout and surface-deletion cancellation).
+- **Official schema alignment**: vendored official A2UI v1.0 JSON Schemas at a pinned upstream commit with schema-level conformance tests validating inbound `agentFunctionResponse` and outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes; attribution and hashes are in `schemas/upstream/SOURCE.lock.json`.
 - **Reactive data binding**: RFC 6901 JSON Pointer, absolute and relative paths, template List scopes, `@index`, and a `formatString` expression interpreter that does not use `eval` or `new Function`.
 - **Validation and actions**: `@checks` (required / regex / length / numeric / email / and / or / not), `action.event`, `action.functionCall`, automatic Button disable/unlock based on checks.
 - **18 A2UI components**: Text, Image, Icon, Video, AudioPlayer, Row, Column, List, Card, Tabs, Modal, Divider, Button, TextField, CheckBox, ChoicePicker, Slider, DateTimeInput.
@@ -199,7 +200,7 @@ A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), 
 
 | Check | Result |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 22/22 passed (core, functions, Markdown, themes, both compiled artifact graphs, i18n, async protocol) |
+| `node --test tests/*.test.mjs` | ✅ 27/27 passed (core, functions, Markdown, themes, both compiled artifact graphs, i18n, async protocol, official schemas) |
 | Demo `vue-tsc --noEmit` | ✅ Passed (`npm run type-check`) |
 | App-Vue production build `build:app` | ✅ `DONE Build complete.` (HBuilderX / real-device runtime still pending) |
 | VitePress bilingual docs `npm run docs:build` | ✅ Build passed (GitHub Pages workflow configured) |
@@ -267,6 +268,7 @@ scripts/verify-alipay.mjs   Alipay simulator official minicli DOM automation ver
 ## License and Acknowledgments
 
 - Project code: MIT (see `LICENSE`).
+- Official A2UI v1.0 JSON Schemas, Basic Catalog and selected schema-level conformance fixtures are vendored unmodified under `schemas/upstream/` (Apache-2.0; see `schemas/upstream/LICENSE` and `SOURCE.lock.json`).
 - Icon paths from [Lucide](https://lucide.dev) (ISC License; portions derived from Feather, MIT); see `NOTICE`.
 - The A2UI protocol specification and Basic Catalog are maintained by the A2UI project (Apache-2.0). This repository does not include upstream source code or runtime; it implements protocol semantics and reference functions only.
 

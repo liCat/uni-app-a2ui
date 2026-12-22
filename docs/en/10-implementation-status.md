@@ -38,7 +38,7 @@ The project has moved from planning documents to a **runnable, installable v0.1.
 | [`components/a2ui-node/`](../../components/a2ui-node/a2ui-node.vue) | Static dispatch for 18 components, recursion, List/Tabs/Modal/Card/Button child composition | ✅ |
 | [`components/a2ui-*/`](../../components/) | 18 component implementations; easycom rule `^a2ui-(.*)` matches them directly | ✅ |
 | [`examples/demo-app/`](../../examples/demo-app/src/pages/index/index.vue) | Full demo: theme switching, scene, gallery, booking form, offline mock Agent | ✅ |
-| [`tests/`](../../tests/) | core / functions / markdown / compiled artifact graphs / i18n / async protocol tests | ✅ 22/22 |
+| [`tests/`](../../tests/) | core / functions / markdown / compiled artifact graphs / i18n / async protocol / official schema tests | ✅ 27/27 |
 | [`README.md`](../../README.md), [`README.en.md`](../../README.en.md), [`CHANGELOG.md`](../../CHANGELOG.md), [`CHANGELOG.en.md`](../../CHANGELOG.en.md), [`NOTICE`](../../NOTICE) | Integration docs, changelogs, attribution | ✅ |
 | [`docs/`](README.md) | Bilingual implementation/quickstart/theme/verification docs, planning baseline and VitePress config | ✅ |
 | [`.github/workflows/`](../../.github/workflows/) | CI (tests/type-check/four-target builds/H5 E2E/pack/docs), Trusted Publishing release, GitHub Pages docs deploy | ✅ Configured |

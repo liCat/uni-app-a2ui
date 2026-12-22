@@ -7,6 +7,9 @@ This product includes icon path data derived from Lucide (https://lucide.dev).
 The icon paths in lib/icons.js are generated from @iconify-json/lucide and remain under the
 license reproduced below. The A2UI protocol specification and Basic Catalog are published
 by the A2UI project under the Apache License 2.0; no upstream source code is bundled here.
+Official A2UI v1.0 JSON Schemas, Basic Catalog and selected conformance fixtures are
+vendored unmodified under schemas/upstream/ for local schema tests; see
+schemas/upstream/LICENSE and schemas/upstream/SOURCE.lock.json.
 
 ===============================================================================
 

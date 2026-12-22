@@ -203,13 +203,13 @@ const theme = createTheme({
 
 ```bash
 cd /Users/keli/Documents/a2ui/union-app-a2ui
-node --test tests/*.test.mjs          # 22 tests: core / functions / markdown / artifact graphs / i18n / async protocol
+node --test tests/*.test.mjs          # 27 tests: core / functions / markdown / artifact graphs / i18n / async protocol / official schemas
 npm run type-check                    # vue-tsc --noEmit for the demo
 npm pack --dry-run                    # inspect package contents
 npm run docs:build                    # build the bilingual VitePress docs site
 ```
 
-Current test coverage: theme deep-merge and variable aliases, JSON Pointer pollution protection, nested/escaped `formatString`, template scopes and `@index`, input write-back and `@checks`, action metadata, surface lifecycle and deletion, all 14 catalog functions, Markdown style isolation, recursive registration and 18-component graphs in both builds, complete zh-CN/en-US message dictionaries, and `callAgentFunction` / `agentFunctionResponse` async pending, timeout, cancellation, late-response and envelope validation.
+Current test coverage: theme deep-merge and variable aliases, JSON Pointer pollution protection, nested/escaped `formatString`, template scopes and `@index`, input write-back and `@checks`, action metadata, surface lifecycle and deletion, all 14 catalog functions, Markdown style isolation, recursive registration and 18-component graphs in both builds, complete zh-CN/en-US message dictionaries, `callAgentFunction` / `agentFunctionResponse` async pending, timeout, cancellation, late-response and envelope validation, plus inbound/outbound envelope validation against the vendored official A2UI v1.0 schemas (`schemas/upstream/`) and schema-level official fixtures.
 
 In addition, the root package includes verification `devDependencies` (`puppeteer-core`, `miniprogram-automator`); run `npm install` before using:
 
