@@ -66,7 +66,7 @@ node --test tests/*.test.mjs
 ℹ fail 0
 ```
 
-测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。
+测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。其中官方 `conformance/test_v10_basic_validation_schema.json` 校验 Demo 的 117 个组件全部通过 Basic Catalog 验证 schema。
 
 ## 3. H5 验证
 
@@ -258,7 +258,7 @@ npm pack --dry-run --json
 
 - 包名：`@licat/uni-app-a2ui@0.1.1`
 - 文件数：50（包含中文/英文 README 与 CHANGELOG、README 中使用的 12 张验收截图、`lib/i18n.js`）
-- tar 大小：1,643,314 bytes（约 1.64 MB）；解包大小：1,846,741 bytes（约 1.85 MB）
+- tar 大小：1,643,485 bytes（约 1.64 MB）；解包大小：1,846,982 bytes（约 1.85 MB）
 - 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（12 张截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
 - 不包含：`examples/`、`tests/`、`scripts/`、`node_modules/`
 - 根包 `devDependencies`（`puppeteer-core`、`miniprogram-automator`）仅用于 H5/微信验证脚本，不会进入 tarball。

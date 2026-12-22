@@ -11,6 +11,7 @@ import { createShowcaseMessages } from '../examples/demo-app/src/demo/demo-data.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const schemaDir = path.join(root, 'schemas/upstream')
 const fixtureDir = path.join(root, 'tests/conformance/fixtures')
+const basicValidationId = 'https://a2ui.org/conformance/basic-validation.json'
 
 function createAjv() {
   const ajv = new Ajv2020({ strict: false, allErrors: true })
@@ -24,6 +25,11 @@ function createAjv() {
   ]) {
     ajv.addSchema(JSON.parse(fs.readFileSync(path.join(schemaDir, relative), 'utf8')))
   }
+  const basicValidationSchema = JSON.parse(
+    fs.readFileSync(path.join(schemaDir, 'conformance/test_v10_basic_validation_schema.json'), 'utf8')
+  )
+  basicValidationSchema.$id = basicValidationId
+  ajv.addSchema(basicValidationSchema)
   return ajv
 }
 
@@ -108,13 +114,33 @@ test('renderer outbound action, rendererFunctionResponse and callAgentFunction m
   assert.equal(validateOutbound(response), true, JSON.stringify(validateOutbound.errors, null, 2))
   const messages = createShowcaseMessages()
   assert.ok(messages.length > 0)
+  let validatedComponents = 0
+  function validateComponents(value) {
+    if (!value || typeof value !== 'object') return
+    if (Array.isArray(value.components)) {
+      for (const component of value.components) {
+        if (!component || !component.component) continue
+        const validate = ajv.getSchema(`${basicValidationId}#/components/${component.component}`)
+        if (!validate) continue
+        validatedComponents += 1
+        assert.equal(
+          validate(component),
+          true,
+          `${component.id} (${component.component}): ${JSON.stringify(validate.errors || [], null, 2)}`
+        )
+      }
+    }
+    for (const child of Object.values(value)) validateComponents(child)
+  }
   for (const message of messages) {
     assert.equal(
       validateInbound(message),
       true,
       `${Object.keys(message).join(',')}: ${JSON.stringify(validateInbound.errors || [], null, 2)}`
     )
+    validateComponents(message)
   }
+  assert.ok(validatedComponents > 100, `expected demo components to be validated, got ${validatedComponents}`)
 })
 
 test('agentFunctionResponse inbound envelopes with value or error match official schema', () => {

@@ -66,7 +66,7 @@ node --test tests/*.test.mjs
 ℹ fail 0
 ```
 
-Test files: [`tests/core.test.mjs`](../../tests/core.test.mjs), [`tests/functions.test.mjs`](../../tests/functions.test.mjs), [`tests/artifacts.test.mjs`](../../tests/artifacts.test.mjs), [`tests/i18n.test.mjs`](../../tests/i18n.test.mjs), [`tests/protocol.test.mjs`](../../tests/protocol.test.mjs), [`tests/official-schema.test.mjs`](../../tests/official-schema.test.mjs). Official schema and fixture provenance: [`schemas/upstream/SOURCE.lock.json`](../../schemas/upstream/SOURCE.lock.json).
+Test files: [`tests/core.test.mjs`](../../tests/core.test.mjs), [`tests/functions.test.mjs`](../../tests/functions.test.mjs), [`tests/artifacts.test.mjs`](../../tests/artifacts.test.mjs), [`tests/i18n.test.mjs`](../../tests/i18n.test.mjs), [`tests/protocol.test.mjs`](../../tests/protocol.test.mjs), [`tests/official-schema.test.mjs`](../../tests/official-schema.test.mjs). Official schema and fixture provenance: [`schemas/upstream/SOURCE.lock.json`](../../schemas/upstream/SOURCE.lock.json). The official `conformance/test_v10_basic_validation_schema.json` validates all 117 demo components against the Basic Catalog validation schema.
 
 ## 3. H5 Verification
 
@@ -256,7 +256,7 @@ npm pack --dry-run --json
 
 - Package: `@licat/uni-app-a2ui@0.1.1`
 - File count: 50 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 12 verification screenshots embedded in README and `lib/i18n.js`)
-- Tarball size: 1,643,314 bytes (about 1.64 MB); unpacked size: 1,846,741 bytes (about 1.85 MB)
+- Tarball size: 1,643,485 bytes (about 1.64 MB); unpacked size: 1,846,982 bytes (about 1.85 MB)
 - Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (12 screenshots), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
 - Excluded: `examples/`, `tests/`, `scripts/`, `node_modules/`
 - Root `devDependencies` (`puppeteer-core`, `miniprogram-automator`) are only for verification scripts and are not packed.

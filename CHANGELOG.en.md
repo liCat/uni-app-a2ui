@@ -21,7 +21,7 @@ English | [简体中文](CHANGELOG.md)
 
 ### Verification
 
-- Vendored official A2UI v1.0 JSON Schemas (`schemas/upstream/`, pinned upstream commit `f89363b1`), Basic Catalog and schema-level official fixtures; added `tests/official-schema.test.mjs` validating inbound `agentFunctionResponse` and outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes against the official schema.
+- Vendored official A2UI v1.0 JSON Schemas (`schemas/upstream/`, pinned upstream commit `f89363b1`), Basic Catalog, the official Basic Catalog validation schema and schema-level official fixtures; added `tests/official-schema.test.mjs` validating inbound `agentFunctionResponse`, outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes against the official schema, and all 117 demo components against the official Basic Catalog validation schema.
 - `node --test tests/*.test.mjs`: 27/27 passed.
 - `npm run type-check`: passed.
 - `npm run build:app` (App-Vue): `DONE Build complete.`; HBuilderX / real-device runtime still pending.

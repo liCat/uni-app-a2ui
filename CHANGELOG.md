@@ -21,7 +21,7 @@
 
 ### Verification
 
-- 引入官方 A2UI v1.0 JSON Schema（`schemas/upstream/`，固定上游 commit `f89363b1`）、Basic Catalog 与 schema 级官方测试夹具；新增 `tests/official-schema.test.mjs`，验证入站 `agentFunctionResponse` 与出站 `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelope 符合官方 schema。
+- 引入官方 A2UI v1.0 JSON Schema（`schemas/upstream/`，固定上游 commit `f89363b1`）、Basic Catalog、官方 Basic Catalog 验证 schema 与 schema 级官方测试夹具；新增 `tests/official-schema.test.mjs`，验证入站 `agentFunctionResponse`、出站 `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelope 符合官方 schema，以及 Demo 消息（117 个组件）通过官方 Basic Catalog 验证 schema。
 - `node --test tests/*.test.mjs`：27/27 通过。
 - `npm run type-check`：通过。
 - `npm run build:app`（App-Vue）：`DONE Build complete.`；HBuilderX / 真机运行待验证。

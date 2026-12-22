@@ -209,7 +209,7 @@ npm pack --dry-run                    # 检查包内容
 npm run docs:build                    # 构建 VitePress 双语文档站
 ```
 
-当前测试覆盖：主题深合并与变量别名、JSON Pointer 防污染、formatString 嵌套/转义、模板作用域与 `@index`、输入写回与 `@checks`、action metadata、surface 生命周期与删除、14 个目录函数、Markdown 样式隔离、双端产物递归注册与 18 组件依赖图、zh-CN/en-US 文案字典完整性、`callAgentFunction` / `agentFunctionResponse` 异步 pending、超时、取消、迟到响应与 envelope 校验；以及基于官方 A2UI v1.0 schema（`schemas/upstream/`）的入站/出站 envelope 与 schema 级官方夹具校验。
+当前测试覆盖：主题深合并与变量别名、JSON Pointer 防污染、formatString 嵌套/转义、模板作用域与 `@index`、输入写回与 `@checks`、action metadata、surface 生命周期与删除、14 个目录函数、Markdown 样式隔离、双端产物递归注册与 18 组件依赖图、zh-CN/en-US 文案字典完整性、`callAgentFunction` / `agentFunctionResponse` 异步 pending、超时、取消、迟到响应与 envelope 校验；以及基于官方 A2UI v1.0 schema（`schemas/upstream/`）的入站/出站 envelope、schema 级官方夹具校验，和 Demo 117 个组件通过官方 Basic Catalog 验证 schema。
 
 端到端验收脚本（根包已包含 `puppeteer-core`、`miniprogram-automator` 作为 devDependencies，先在仓库根目录执行 `npm install`）：
 
