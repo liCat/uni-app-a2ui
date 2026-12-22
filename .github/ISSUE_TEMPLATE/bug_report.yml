@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem in a component, renderer or build.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping improve uni-app-a2ui. Please remove tokens, AppIDs and private data before posting.
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - H5
+        - WeChat Mini Program
+        - Alipay Mini Program
+        - App-Vue
+        - core / Node tests
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the A2UI messages / component JSON and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: 1. ... 2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / diagnostics
+      render: text

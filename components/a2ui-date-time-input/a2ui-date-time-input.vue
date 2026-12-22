@@ -1,5 +1,6 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -15,6 +16,7 @@ const props = defineProps({
   errors: { type: Array, default: () => [] },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 function pad(num) {
   return String(num).padStart(2, '0')
@@ -39,7 +41,7 @@ const dateEnd = computed(() => extractDate(props.max) || undefined)
 const timeStart = computed(() => extractTime(props.min) || undefined)
 const timeEnd = computed(() => extractTime(props.max) || undefined)
 const errorMessage = computed(() => (props.errors && props.errors.length ? props.errors[0].message : ''))
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || '日期时间选择')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || messages.dateTimeAria)
 const hasAnyMode = computed(() => props.enableDate || props.enableTime)
 
 function write(value) {
@@ -80,7 +82,7 @@ function onTimeChange(event) {
         @change="onDateChange"
       >
         <view class="a2ui-datetime-picker">
-          <text class="a2ui-datetime-value" :class="{ 'is-placeholder': !datePart }">{{ datePart || '选择日期' }}</text>
+          <text class="a2ui-datetime-value" :class="{ 'is-placeholder': !datePart }">{{ datePart || messages.selectDate }}</text>
           <text class="a2ui-datetime-arrow">▾</text>
         </view>
       </picker>
@@ -94,13 +96,13 @@ function onTimeChange(event) {
         @change="onTimeChange"
       >
         <view class="a2ui-datetime-picker">
-          <text class="a2ui-datetime-value" :class="{ 'is-placeholder': !timePart }">{{ timePart || '选择时间' }}</text>
+          <text class="a2ui-datetime-value" :class="{ 'is-placeholder': !timePart }">{{ timePart || messages.selectTime }}</text>
           <text class="a2ui-datetime-arrow">▾</text>
         </view>
       </picker>
     </view>
     <view v-else class="a2ui-datetime-picker is-disabled">
-      <text class="a2ui-datetime-value is-placeholder">未启用日期或时间选择</text>
+      <text class="a2ui-datetime-value is-placeholder">{{ messages.dateTimeDisabled }}</text>
     </view>
     <text v-if="errorMessage" class="a2ui-datetime-error">{{ errorMessage }}</text>
   </view>

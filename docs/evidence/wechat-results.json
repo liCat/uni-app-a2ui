@@ -1,0 +1,176 @@
+{
+  "ok": true,
+  "results": {
+    "themeJadeAfter": {
+      "styleHead": "--a2ui-color-primary:#0f766e;--a2ui-color-primary-strong:#115e59",
+      "active": [
+        [
+          "aurora",
+          ""
+        ],
+        [
+          "jade",
+          1
+        ],
+        [
+          "midnight",
+          ""
+        ]
+      ],
+      "themeNameTexts": 1
+    },
+    "themeMidnight": {
+      "styleHead": "--a2ui-color-primary:#8aa7ff;--a2ui-color-primary-strong:#6f8fff",
+      "active": [
+        [
+          "aurora",
+          ""
+        ],
+        [
+          "jade",
+          ""
+        ],
+        [
+          "midnight",
+          1
+        ]
+      ]
+    },
+    "scene": {
+      "hits": [
+        "主题 Token",
+        "松间温泉",
+        "云上书房",
+        "港湾晚宴"
+      ],
+      "counts": {
+        "index": 1,
+        "a2ui-surface": 1,
+        "A2uiNode": 123,
+        "a2ui-column": 20,
+        "a2ui-card": 12,
+        "a2ui-row": 11,
+        "a2ui-text": 44,
+        "a2ui-tabs": 1,
+        "a2ui-icon": 11,
+        "a2ui-list": 1,
+        "a2ui-modal": 1,
+        "a2ui-button": 8,
+        "a2ui-date-time-input": 2,
+        "a2ui-choice-picker": 4,
+        "a2ui-image": 1,
+        "a2ui-text-field": 3,
+        "a2ui-slider": 2,
+        "a2ui-check-box": 2
+      }
+    },
+    "modalOpen": {
+      "handler": "e0_fe"
+    },
+    "modalState": {
+      "open": true
+    },
+    "modalPick": {
+      "selectedPickers": 2
+    },
+    "modalConfirm": {
+      "label": "确认预订"
+    },
+    "quickStatus": "已为你保留 2026-12-29 15:00 的深度体验名额，稍后将收到确认信息。",
+    "tabsGallery": {
+      "picked": "组件画廊",
+      "handler": "e1_1"
+    },
+    "galleryInput": {
+      "handler": "e0_a7",
+      "label": "你的昵称"
+    },
+    "galleryInputAfter": {
+      "value": "星野"
+    },
+    "galleryPick": {
+      "label": "品牌视觉",
+      "handler": "e4_brand"
+    },
+    "galleryPickAfter": [
+      [
+        "界面设计",
+        "true"
+      ],
+      [
+        "前端工程",
+        "false"
+      ],
+      [
+        "智能体",
+        "false"
+      ],
+      [
+        "品牌视觉",
+        "true"
+      ]
+    ],
+    "tabsForm": {
+      "picked": "表单校验"
+    },
+    "formName": {
+      "label": "姓名"
+    },
+    "formEmail": {
+      "label": "邮箱"
+    },
+    "formDate": {
+      "before": "2026-12-28",
+      "handler": "e0_e8"
+    },
+    "formDateAfter": {
+      "date": "2026-12-30",
+      "display": "2026-12-30"
+    },
+    "formSlider": {
+      "before": 2400,
+      "handler": "e1_22"
+    },
+    "formSliderAfter": {
+      "value": 3000
+    },
+    "formAgree": {
+      "before": {
+        "checked": "",
+        "aria": "false"
+      },
+      "label": "我同意使用以上信息预留体验名额"
+    },
+    "submitBefore": {
+      "disabled": "false",
+      "fields": [
+        [
+          "你的昵称",
+          "星野"
+        ],
+        [
+          "姓名",
+          "林知夏"
+        ],
+        [
+          "邮箱",
+          "lin@a2ui.dev"
+        ]
+      ]
+    },
+    "formSubmit": {
+      "disabled": "false",
+      "handler": "e0_70"
+    },
+    "bookingStatus": "预约已提交 · 已为 林知夏 保留 2026-12-30 14:30 的标准体验名额，确认邮件将发送至 lin@a2ui.dev。",
+    "formReset": {
+      "label": "重置表单"
+    },
+    "afterReset": {
+      "name": "",
+      "email": "",
+      "submitDisabled": "true",
+      "resetMsg": true
+    }
+  }
+}

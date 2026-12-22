@@ -2,7 +2,7 @@
 
 English | [简体中文](README.md)
 
-An A2UI v1.0 renderer and component library for **uni-app (Vue 3)**. It renders native interfaces on H5, WeChat Mini Program and Alipay Mini Program from declarative A2UI messages, with a restrained, versatile and polished Theme Token system that hosts can customize deeply.
+An A2UI v1.0 renderer and component library for **uni-app (Vue 3)**. It renders native interfaces on H5, WeChat Mini Program, Alipay Mini Program and App-Vue from declarative A2UI messages, with a restrained, versatile and polished Theme Token system that hosts can customize deeply.
 
 - npm package: `@licat/uni-app-a2ui`
 - Repository: <https://github.com/liCat/uni-app-a2ui>
@@ -17,55 +17,55 @@ The screenshots below come from production builds and real simulator verificatio
 
 | Default theme (Aurora) | Gallery · typography and icons |
 | --- | --- |
-| ![H5 default theme](assets/screenshots/h5-aurora-home.png) | ![H5 typography and icons](assets/screenshots/h5-gallery-typography.png) |
+| ![H5 default theme](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-aurora-home.png) | ![H5 typography and icons](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-gallery-typography.png) |
 
 | Booking Modal | Form submitted successfully |
 | --- | --- |
-| ![H5 booking modal](assets/screenshots/h5-booking-modal.png) | ![H5 form submitted](assets/screenshots/h5-form-submitted.png) |
+| ![H5 booking modal](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-booking-modal.png) | ![H5 form submitted](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-form-submitted.png) |
 
 ### WeChat Mini Program (WeChat DevTools simulator)
 
 | Default theme | Midnight theme |
 | --- | --- |
-| ![WeChat default theme](assets/screenshots/wechat-aurora-home.png) | ![WeChat midnight theme](assets/screenshots/wechat-midnight-home.png) |
+| ![WeChat default theme](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/wechat-aurora-home.png) | ![WeChat midnight theme](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/wechat-midnight-home.png) |
 
 | Booking Modal | Form submitted successfully |
 | --- | --- |
-| ![WeChat booking modal](assets/screenshots/wechat-modal.png) | ![WeChat form submitted](assets/screenshots/wechat-form-submitted.png) |
+| ![WeChat booking modal](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/wechat-modal.png) | ![WeChat form submitted](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/wechat-form-submitted.png) |
 
 ### Alipay Mini Program (Alipay simulator)
 
 | Default theme | Midnight theme |
 | --- | --- |
-| ![Alipay default theme](assets/screenshots/alipay-aurora-home.png) | ![Alipay midnight theme](assets/screenshots/alipay-midnight-home.png) |
+| ![Alipay default theme](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-aurora-home.png) | ![Alipay midnight theme](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-midnight-home.png) |
 
 | Gallery · inputs and selection | Form submitted successfully |
 | --- | --- |
-| ![Alipay gallery](assets/screenshots/alipay-gallery-filled.png) | ![Alipay form submitted](assets/screenshots/alipay-form-submitted.png) |
+| ![Alipay gallery](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-gallery-filled.png) | ![Alipay form submitted](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-form-submitted.png) |
 
 > These are simulator verification screenshots; real-device screenshots will be added after device testing.
 
 ## Features
 
-- **Message-driven**: `createA2uiSession()` handles `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction` and outbound `action` events.
+- **Message-driven**: `createA2uiSession()` handles `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction`, outbound `action` events and async Agent functions (`callAgentFunction` / `agentFunctionResponse` with pending, timeout and surface-deletion cancellation).
 - **Reactive data binding**: RFC 6901 JSON Pointer, absolute and relative paths, template List scopes, `@index`, and a `formatString` expression interpreter that does not use `eval` or `new Function`.
 - **Validation and actions**: `@checks` (required / regex / length / numeric / email / and / or / not), `action.event`, `action.functionCall`, automatic Button disable/unlock based on checks.
 - **18 A2UI components**: Text, Image, Icon, Video, AudioPlayer, Row, Column, List, Card, Tabs, Modal, Divider, Button, TextField, CheckBox, ChoicePicker, Slider, DateTimeInput.
 - **Theme Token system**: default "Aurora" (云境蓝), presets "Jade" (松石青) and "Midnight" (曜石黑); colors, typography, radii, spacing, sizes, shadows and motion are all overridable.
+- **Built-in i18n**: `createA2uiSession({ locale: 'en-US' })` switches built-in component copy (`zh-CN` default, `en-US` supported); components no longer hard-code Chinese-only hints.
 - **Cross-platform by design**: static dispatch + recursive `a2ui-node` (self-reference is automatically registered in compiled mini-program output); no DOM or browser APIs; Text renders natively as `<view>/<text>` segments with no HTML injection.
 - **Recursion and templates**: `a2ui-node` self-registration is injected into `usingComponents` for both WeChat and Alipay builds; dynamic List templates, nested lists and relative paths are covered by unit tests and H5 interaction verification.
 
 ## Documentation
 
-Detailed bilingual documentation lives in the workspace `docs/` directory next to the repository (not included in the npm tarball or this Git repository):
+Detailed bilingual documentation now lives inside this repository under `docs/`, with a VitePress bilingual documentation site (`npm run docs:dev` / `npm run docs:build`):
 
-- 中文：`../docs/10-implementation-status.md` · `../docs/11-quickstart.md` · `../docs/12-theme-tokens.md` · `../docs/13-verification-report.md`
-- English: `../docs/en/10-implementation-status.md` · `../docs/en/11-quickstart.md` · `../docs/en/12-theme-tokens.md` · `../docs/en/13-verification-report.md`
-- Documentation indexes: `../docs/README.md` · `../docs/en/README.md`
+- 中文：[文档索引](https://github.com/liCat/uni-app-a2ui/blob/main/docs/README.md) · [快速开始](https://github.com/liCat/uni-app-a2ui/blob/main/docs/11-quickstart.md) · [实施进展](https://github.com/liCat/uni-app-a2ui/blob/main/docs/10-implementation-status.md) · [Theme Token](https://github.com/liCat/uni-app-a2ui/blob/main/docs/12-theme-tokens.md) · [验证报告](https://github.com/liCat/uni-app-a2ui/blob/main/docs/13-verification-report.md)
+- English: [Documentation Index](https://github.com/liCat/uni-app-a2ui/blob/main/docs/en/README.md) · [Quickstart](https://github.com/liCat/uni-app-a2ui/blob/main/docs/en/11-quickstart.md) · [Implementation Status](https://github.com/liCat/uni-app-a2ui/blob/main/docs/en/10-implementation-status.md) · [Theme Tokens](https://github.com/liCat/uni-app-a2ui/blob/main/docs/en/12-theme-tokens.md) · [Verification Report](https://github.com/liCat/uni-app-a2ui/blob/main/docs/en/13-verification-report.md)
 
 ## Installation and Setup
 
-> v0.1.0 has passed local packing and demo builds. Publishing to the public npm registry requires an account with npm publish permission. After publishing:
+> v0.1.0 is published on npm; future releases are published by GitHub Actions with Trusted Publishing (OIDC) and provenance. Install:
 
 ```bash
 npm install @licat/uni-app-a2ui
@@ -185,9 +185,9 @@ A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), 
 | 14 Basic Catalog functions + `@index` | ✅ Implemented (`openUrl` calls host `host.openUrl`; `regex` has basic safety checks) |
 | `@checks` aggregation, Button disable/unlock | ✅ Implemented |
 | `action.event` outbound, bound context resolution, timestamp | ✅ Implemented |
-| `action.functionCall` local execution | ✅ Implemented |
+| `action.functionCall` local execution, unknown function falls back to `callAgentFunction` | ✅ Implemented (local functions are synchronous; unknown functions return a Promise and are dispatched as an Agent call) |
 | `callRendererFunction` local response | ✅ Basic implementation |
-| `agentFunctionResponse` async resume / pending state | 🚧 Planned for v0.2 (interface reserved) |
+| `agentFunctionResponse` async resume / pending state | ✅ Basic implementation: pending query, success/error response, timeout (default 15s, configurable `agentTimeout`), surface deletion/dispose cancellation, late-response ignore and callback |
 | Full runtime JSON Schema validation / strict Catalog extension | 🚧 Planned for v0.2 (basic validation and tolerance included) |
 | Custom Catalog component codegen | 🚧 Planned (currently extend the source registry and rebuild) |
 | Text Markdown | Headings, paragraphs, bold/italic, inline code, lists, quotes, code blocks, dividers (safe plain-text rendering) |
@@ -199,7 +199,10 @@ A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), 
 
 | Check | Result |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 13/13 passed (core, functions, Markdown, themes, compiled artifact graphs for both platforms) |
+| `node --test tests/*.test.mjs` | ✅ 22/22 passed (core, functions, Markdown, themes, both compiled artifact graphs, i18n, async protocol) |
+| Demo `vue-tsc --noEmit` | ✅ Passed (`npm run type-check`) |
+| App-Vue production build `build:app` | ✅ `DONE Build complete.` (HBuilderX / real-device runtime still pending) |
+| VitePress bilingual docs `npm run docs:build` | ✅ Build passed (GitHub Pages workflow configured) |
 | H5 production build + headless-Chrome interaction E2E | ✅ Passed: three themes and tokens, Tabs, Modal, ChoicePicker, Slider, TextField, CheckBox, `@checks` disable/unlock, `submit_booking` action → mock Agent → `updateDataModel` → status text, reset form |
 | WeChat Mini Program production build (`build:mp-weixin`) | ✅ Built; `a2ui-node` self-registration, 18-component dependency graph and icon `-webkit-mask-image` static checks passed |
 | **WeChat DevTools simulator run/interaction** | ✅ Passed: 248 real component nodes in the WeChat runtime; three themes, template List, Tabs, Modal, TextField, ChoicePicker, DateTimeInput, Slider, CheckBox, submit action → mock Agent write-back, reset form (compiled event handlers driven in real AppService + simulator screenshots; `scripts/verify-wechat.mjs`) |
@@ -270,8 +273,13 @@ scripts/verify-alipay.mjs   Alipay simulator official minicli DOM automation ver
 ## Known Limitations
 
 - Core flows pass on H5, WeChat simulator and Alipay simulator; **iOS/Android real-device and physical-touch verification has not been executed**. Automated coverage for Alipay's native date/time picker and Slider dragging is limited; use the checklist in docs/13 for manual and device regression.
+- App-Vue passes the production build check (`npm run build:app`) but has not yet been run in HBuilderX or on a real device; runtime/device verification remains.
 - WeChat verification drives compiled event handlers in the real AppService and captures simulator screenshots; it is not a physical-touch automation. Alipay verification uses official `minicli simulator dom` real input events (tap/fill) and screenshots.
 - The Alipay Demo uses placeholder AppID `2021000000000000` for local simulator verification only; replace it with an authorized AppID before publishing or real-device preview.
 - `Video` / `AudioPlayer` require valid media domains and permissions configured by the host; the current demo does not include remote media.
 - CSS mask icons, `backdrop` and `clip-path` depend on the mini-program base library version; named icons use SVG mask + letter fallback. The WeChat-only issue where `WebkitMaskImage` compiled to invalid `webkit-mask-image` has been fixed and verified.
-- 0.1.0 does not yet include async Agent function pending/resume or full JSON Schema strict mode; planned for 0.2.0.
+- A basic async Agent function implementation (`callAgentFunction` / `agentFunctionResponse`, pending, timeout, cancellation) is now included; full official JSON Schema strict mode and custom Catalog codegen remain planned for 0.2.0.
+
+## Contributing and Security
+
+- [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md)

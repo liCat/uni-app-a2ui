@@ -1,6 +1,7 @@
 <script setup>
 import { computed, inject, ref } from 'vue'
 import { createTheme } from '../../lib/theme.js'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -17,6 +18,7 @@ const props = defineProps({
 })
 
 const themeRef = inject('a2uiTheme', null)
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 const theme = computed(() => (themeRef && themeRef.value ? themeRef.value : createTheme()))
 const draggingValue = ref(null)
 const minValue = computed(() => (Number.isFinite(Number(props.min)) ? Number(props.min) : 0))
@@ -43,7 +45,7 @@ const formattedValue = computed(() => {
   return Number.isInteger(val) ? String(val) : String(Math.round(val * 100) / 100)
 })
 const errorMessage = computed(() => (props.errors && props.errors.length ? props.errors[0].message : ''))
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || '滑块')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || messages.sliderAria)
 
 function onChange(event) {
   const value = event && event.detail ? Number(event.detail.value) : Number(event)

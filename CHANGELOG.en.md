@@ -2,6 +2,36 @@
 
 English | [简体中文](CHANGELOG.md)
 
+## 0.1.1
+
+### Added
+
+- Built-in component i18n: `createMessages` / `MESSAGES` / `normalizeLocale`, supporting `zh-CN` (default) and `en-US`; `a2ui-surface` provides the dictionary from `session.locale`, so built-in hints, placeholders, accessibility labels and fallbacks are no longer hard-coded Chinese.
+- Async Agent functions: `action.functionCall` automatically dispatches `callAgentFunction` when no local function exists, and `dispatchAction` returns a Promise; supports `agentFunctionResponse` success/error settlement, `getPendingAgentCalls()`, `agentTimeout` (default 15s), timeout and `deleteSurface`/`dispose` cancellation, late-response diagnostics and an `onAgentFunctionResponse` callback.
+- Basic strict envelope validation: rejects unsupported `version`, multiple message types and unknown message types.
+- Engineering and distribution: GitHub Actions CI (type-check, four-target builds, tests, H5 interaction smoke, packaging and docs build), npm Trusted Publishing + provenance release workflow and GitHub Pages docs deployment; `publishConfig.registry` points to the official npm registry and the repository URL uses HTTPS.
+- Docs and community: `docs/` now lives inside the repository with a VitePress bilingual docs site; added `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` and issue/PR templates.
+- Demo theme panel: added "Compact / Standard / Round" radius presets and a one-click copy of the current theme CSS variables.
+- Added `lib/i18n.js` type declarations, `tests/i18n.test.mjs` and `tests/protocol.test.mjs`.
+
+### Changed
+
+- Repository documentation links now point to in-repo `docs/`; README screenshots use absolute GitHub raw URLs so they also load on the npm page.
+- `tsconfig.json` allows the demo's JS page to participate in `vue-tsc --noEmit`; App-Vue build dependency and scripts were added.
+
+### Verification
+
+- `node --test tests/*.test.mjs`: 22/22 passed.
+- `npm run type-check`: passed.
+- `npm run build:app` (App-Vue): `DONE Build complete.`; HBuilderX / real-device runtime still pending.
+- `npm run docs:build`: VitePress site build passed.
+
+### Known limitations
+
+- Full official JSON Schema strict mode, custom Catalog registration/codegen and the full official conformance suite remain incomplete.
+- The leftover `0.0.0-stage` placeholder version on npm must be deleted in the npm UI or unpublished with a 6-digit OTP.
+- New UI/protocol changes have not yet been re-verified with the full WeChat/Alipay simulator E2E (0.1.0 baseline evidence remains valid); real-device and physical-touch verification are still pending.
+
 ## 0.1.0
 
 ### Added

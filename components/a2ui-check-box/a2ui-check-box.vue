@@ -1,5 +1,6 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -11,13 +12,14 @@ const props = defineProps({
   errors: { type: Array, default: () => [] },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 const checked = computed(() => {
   if (typeof props.value === 'boolean') return props.value
   if (typeof props.value === 'string') return props.value.toLowerCase() === 'true'
   return Boolean(props.value)
 })
 const errorMessage = computed(() => (props.errors && props.errors.length ? props.errors[0].message : ''))
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || '复选框')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || messages.checkboxAria)
 
 function toggle() {
   if (!props.valuePath) return

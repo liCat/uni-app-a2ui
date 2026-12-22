@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/demo-app/package-lock.json
+      - name: Install root dependencies
+        run: npm ci
+      - name: Install demo dependencies
+        run: npm --prefix examples/demo-app ci
+      - name: Type-check demo
+        run: npm run type-check
+      - name: Build H5, WeChat, Alipay and App-Vue demos
+        run: npm run build:demo
+      - name: Unit, protocol and artifact tests
+        run: npm test
+      - name: H5 interaction smoke (headless Chrome)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory examples/demo-app/dist/build/h5 &
+          sleep 2
+          CHROME_PATH=/usr/bin/google-chrome SHOT_DIR=/tmp/a2ui-shots/h5 node scripts/verify-h5.mjs
+      - name: Package dry-run and tarball check
+        run: npm run pack:check
+      - name: Build bilingual docs site
+        env:
+          DOCS_BASE: /uni-app-a2ui/
+        run: npm run docs:build

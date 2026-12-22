@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, inject, onUnmounted, ref, watch } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   url: { type: String, default: '' },
@@ -7,6 +8,7 @@ const props = defineProps({
   componentId: { type: String, default: '' },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 const playing = ref(false)
 const failed = ref(false)
@@ -15,15 +17,15 @@ const currentTime = ref(0)
 let audio = null
 
 const hasUrl = computed(() => Boolean(props.url))
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.description || '音频播放器')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.description || messages.audioAria)
 const progress = computed(() => {
   if (!duration.value || duration.value <= 0) return 0
   return Math.min(100, Math.max(0, (currentTime.value / duration.value) * 100))
 })
 const timeLabel = computed(() => {
-  if (failed.value) return '加载失败'
-  if (!hasUrl.value) return '暂无音频'
-  if (!playing.value && !currentTime.value) return '点击播放'
+  if (failed.value) return messages.audioLoadFailed
+  if (!hasUrl.value) return messages.audioNoSource
+  if (!playing.value && !currentTime.value) return messages.audioTapToPlay
   return `${formatTime(currentTime.value)} / ${formatTime(duration.value)}`
 })
 
@@ -101,13 +103,13 @@ onUnmounted(() => destroyAudio())
       class="a2ui-audio-play"
       :class="{ 'is-playing': playing }"
       role="button"
-      :aria-label="playing ? '暂停音频' : '播放音频'"
+      :aria-label="playing ? messages.audioPause : messages.audioPlay"
       @tap="toggle"
     >
       <text class="a2ui-audio-play-icon">{{ playing ? '❚❚' : '▶' }}</text>
     </view>
     <view class="a2ui-audio-main">
-      <text class="a2ui-audio-title">{{ description || '音频内容' }}</text>
+      <text class="a2ui-audio-title">{{ description || messages.audioContent }}</text>
       <view class="a2ui-audio-progress-track">
         <view class="a2ui-audio-progress-value" :style="{ width: progress + '%' }" />
       </view>

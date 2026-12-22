@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -13,6 +14,7 @@ const props = defineProps({
   errors: { type: Array, default: () => [] },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 const focused = ref(false)
 const touched = ref(false)
@@ -23,9 +25,9 @@ const isNumber = computed(() => props.variant === 'number')
 const inputType = computed(() => (isNumber.value ? 'number' : 'text'))
 const errorMessage = computed(() => {
   if (!touched.value || !props.errors || !props.errors.length) return ''
-  return props.errors[0].message || '请检查输入内容'
+  return props.errors[0].message || messages.textFieldDefaultError
 })
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || props.placeholder || '文本输入')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || props.placeholder || messages.textFieldAria)
 
 function write(value) {
   if (!props.valuePath) return

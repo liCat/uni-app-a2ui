@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "results": {
+    "themeJade": {
+      "uid": "14970",
+      "out": "epoch: 0"
+    },
+    "jadeStyle": "#0f766e",
+    "jadeActive": true,
+    "themeMidnight": {
+      "uid": "14979",
+      "out": "epoch: 0"
+    },
+    "midnightStyle": "#8aa7ff",
+    "themeAurora": {
+      "uid": "14961",
+      "out": "epoch: 0"
+    },
+    "auroraStyle": "#2563eb",
+    "scene": {
+      "texts": [
+        {
+          "k": "松间温泉",
+          "found": true
+        },
+        {
+          "k": "云上书房",
+          "found": true
+        },
+        {
+          "k": "港湾晚宴",
+          "found": true
+        }
+      ],
+      "nodes": 669
+    },
+    "modalOpen": {
+      "uid": "16188",
+      "out": "epoch: 0"
+    },
+    "modalVisible": true,
+    "modalText": " A2UI  ×  预订体验名额  选择时间与方案，模拟 Agent 会即时回写状态。  到访日期与时间  2026-12-29  ▾  15:00  ▾  体验方案  标准体验  深度体验  确认预订  选择合适的时间与方案，点击确认即可。 ",
+    "modalDeep": {
+      "uid": "17832",
+      "out": "epoch: 0"
+    },
+    "modalConfirm": {
+      "uid": "17852",
+      "out": "epoch: 0"
+    },
+    "quickStatus": "已为你保留 2026-12-29 15:00 的深度体验名额，稍后将收到确认信息。",
+    "galleryAttempt": 1,
+    "galleryTabActive": true,
+    "galleryPanelVisible": true,
+    "galleryFieldFound": true,
+    "galleryFill": "epoch: 0",
+    "galleryChipFound": true,
+    "brandPressed": "true",
+    "formAttempt": 1,
+    "formTabActive": true,
+    "submitInitialDisabled": "true",
+    "formFieldsFound": {
+      "name": true,
+      "email": true
+    },
+    "agreeBefore": "false",
+    "agreeAfter": "true",
+    "submitAfterAgree": "false",
+    "bookingStatus": "预约已提交 · 已为 林知夏 保留 2026-12-28 14:30 的标准体验名额，确认邮件将发送至 lin@a2ui.dev。",
+    "afterReset": {
+      "resetMsg": "表单已重置，请重新填写。",
+      "submitDisabled": "true"
+    },
+    "ok": true
+  }
+}

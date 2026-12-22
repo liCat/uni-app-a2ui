@@ -24,6 +24,7 @@ import A2uiCheckBox from '../a2ui-check-box/a2ui-check-box.vue'
 import A2uiChoicePicker from '../a2ui-choice-picker/a2ui-choice-picker.vue'
 import A2uiSlider from '../a2ui-slider/a2ui-slider.vue'
 import A2uiDateTimeInput from '../a2ui-date-time-input/a2ui-date-time-input.vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -33,6 +34,7 @@ const props = defineProps({
   index: { type: Number, default: -1 },
   revision: { type: Number, default: 0 }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 const themeRef = inject('a2uiTheme', null)
 const tabIndex = ref(0)
@@ -461,8 +463,8 @@ function markdownLabel(text) {
     />
 
     <view v-else class="a2ui-unknown" :id="'a2ui-unknown-' + componentId">
-      <text class="a2ui-unknown-title">不支持的组件：{{ type }}</text>
-      <text class="a2ui-unknown-desc">该 A2UI 组件尚未在 @licat/uni-app-a2ui 中实现。</text>
+      <text class="a2ui-unknown-title">{{ messages.unsupportedComponentTitle }}{{ type }}</text>
+      <text class="a2ui-unknown-desc">{{ messages.unsupportedComponentDescription }}</text>
     </view>
   </template>
   <view v-else class="a2ui-node-missing"></view>

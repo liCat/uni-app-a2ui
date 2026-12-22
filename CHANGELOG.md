@@ -2,6 +2,36 @@
 
 简体中文 | [English](CHANGELOG.en.md)
 
+## 0.1.1
+
+### Added
+
+- 组件内置文案 i18n：`createMessages` / `MESSAGES` / `normalizeLocale`，支持 `zh-CN`（默认）与 `en-US`；`a2ui-surface` 通过 `session.locale` 注入文案，组件内置提示、占位符、无障碍标签与兜底提示不再硬编码中文。
+- 异步 Agent 函数：`action.functionCall` 未命中本地函数时自动派发 `callAgentFunction`，`dispatchAction` 返回 Promise；支持 `agentFunctionResponse` 成功/错误恢复、`getPendingAgentCalls()`、`agentTimeout`（默认 15s）、超时与 `deleteSurface`/`dispose` 取消、迟到响应诊断及 `onAgentFunctionResponse` 回调。
+- 严格 envelope 基础校验：拒绝不支持的 `version`、多消息类型与未知消息类型，自动填补协议能力边界。
+- 工程化与分发：GitHub Actions CI（类型检查、四端构建、测试、H5 交互 smoke、打包与文档构建）、npm Trusted Publishing + provenance 发布工作流、GitHub Pages 文档部署工作流；`publishConfig.registry` 指向官方 npm registry，repository 使用 HTTPS 地址。
+- 文档与社区：`docs/` 纳入仓库并建立 VitePress 双语文档站；新增 `CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、Issue/PR 模板。
+- Demo 主题面板新增「紧凑 / 标准 / 圆润」圆角预设及一键复制当前主题 CSS 变量。
+- 新增 `lib/i18n.js` 类型声明；新增 `tests/i18n.test.mjs` 与 `tests/protocol.test.mjs`。
+
+### Changed
+
+- 文档与示例中的仓库文档链接改为仓库内 `docs/`；README 截图改为 GitHub raw 绝对地址，确保 npm 页面可加载。
+- `tsconfig.json` 允许 Demo 中的 JS 页面参与类型检查 `vue-tsc --noEmit`；App-Vue 构建依赖与脚本补齐。
+
+### Verification
+
+- `node --test tests/*.test.mjs`：22/22 通过。
+- `npm run type-check`：通过。
+- `npm run build:app`（App-Vue）：`DONE Build complete.`；HBuilderX / 真机运行待验证。
+- `npm run docs:build`：VitePress 文档站构建通过。
+
+### Known limitations
+
+- 完整官方 JSON Schema 严格模式、自定义 Catalog 注册与 codegen、官方一致性用例全套仍未完成。
+- npm 上遗留的 `0.0.0-stage` 占位版本需在 npm 网站删除或使用 6 位 OTP 执行 unpublish。
+- 本次新增 UI/协议能力尚未重新执行微信/支付宝模拟器完整 E2E（0.1.0 基线证据仍有效）；真机与物理触摸仍待补。
+
 ## 0.1.0
 
 ### Added

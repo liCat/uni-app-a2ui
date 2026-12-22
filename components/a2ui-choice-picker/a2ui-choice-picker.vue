@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -15,6 +16,7 @@ const props = defineProps({
   errors: { type: Array, default: () => [] },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 const query = ref('')
 const selected = computed(() => (Array.isArray(props.value) ? props.value.map((item) => String(item)) : []))
@@ -31,7 +33,7 @@ const visibleOptions = computed(() => {
   if (!keyword) return normalizedOptions.value
   return normalizedOptions.value.filter((option) => option.label.toLowerCase().indexOf(keyword) !== -1)
 })
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || '选项')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || props.label || messages.choiceAria)
 
 function isSelected(option) {
   return selected.value.indexOf(option.value) !== -1
@@ -63,7 +65,7 @@ function onQuery(event) {
       <input
         class="a2ui-choice-search"
         :value="query"
-        placeholder="搜索选项"
+        :placeholder="messages.choiceSearchPlaceholder"
         placeholder-class="a2ui-choice-placeholder"
         @input="onQuery"
       />
@@ -97,7 +99,7 @@ function onQuery(event) {
         <text class="a2ui-choice-row-label">{{ option.label }}</text>
       </view>
       <view v-if="!visibleOptions.length" class="a2ui-choice-empty">
-        <text>没有匹配的选项</text>
+        <text>{{ messages.choiceEmpty }}</text>
       </view>
     </view>
     <text v-if="errorMessage" class="a2ui-choice-error">{{ errorMessage }}</text>

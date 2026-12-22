@@ -1,6 +1,7 @@
 # Logs
 logs
 *.log
+!docs/evidence/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -13,6 +14,8 @@ dist
 *.local
 *.tgz
 verify-shots/
+.vitepress/cache
+docs/.vitepress/cache
 
 # Editor directories and files
 .idea

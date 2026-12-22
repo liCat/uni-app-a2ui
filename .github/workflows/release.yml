@@ -1,0 +1,40 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/demo-app/package-lock.json
+      - name: Use npm CLI with Trusted Publishing support
+        run: npm install -g npm@latest
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm --prefix examples/demo-app ci
+      - name: Verify tag matches package version
+        run: |
+          node -e "const v=require('./package.json').version; if (process.env.GITHUB_REF_NAME !== 'v'+v) { console.error('Tag '+process.env.GITHUB_REF_NAME+' does not match package version '+v); process.exit(1) }"
+      - name: Type-check, test and build
+        run: |
+          npm run type-check
+          npm run build:demo
+          npm test
+          npm run pack:check
+      - name: Publish with provenance (OIDC / Trusted Publishing)
+        run: npm publish --provenance --access public --registry https://registry.npmjs.org/

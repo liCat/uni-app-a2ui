@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, provide, ref, watch } from 'vue'
 import A2uiNode from '../a2ui-node/a2ui-node.vue'
 import { createTheme, themeToCssVars } from '../../lib/theme.js'
+import { createMessages } from '../../lib/i18n.js'
 
 const props = defineProps({
   session: { type: Object, required: true },
@@ -12,6 +13,8 @@ const props = defineProps({
 const resolvedTheme = computed(() => createTheme(props.theme || {}))
 const themeStyle = computed(() => themeToCssVars(resolvedTheme.value))
 provide('a2uiTheme', resolvedTheme)
+const messages = createMessages(props.session && props.session.locale)
+provide('a2uiMessages', messages)
 
 const revision = ref(props.session && typeof props.session.revision === 'number' ? props.session.revision : 0)
 let unsubscribe = null
@@ -57,8 +60,8 @@ const hasRoot = computed(() => {
         <view class="a2ui-surface-empty-bar a2ui-surface-empty-bar--long" />
         <view class="a2ui-surface-empty-bar a2ui-surface-empty-bar--short" />
       </view>
-      <text class="a2ui-surface-empty-title">正在等待界面数据</text>
-      <text class="a2ui-surface-empty-desc">通过 A2UI createSurface 与 updateComponents 消息填充</text>
+      <text class="a2ui-surface-empty-title">{{ messages.surfaceEmptyTitle }}</text>
+      <text class="a2ui-surface-empty-desc">{{ messages.surfaceEmptyDescription }}</text>
     </view>
   </view>
 </template>

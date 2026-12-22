@@ -1,13 +1,15 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, inject } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
   componentId: { type: String, default: '' },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 const emit = defineEmits(['open', 'close'])
-const ariaLabel = computed(() => (props.a11y && props.a11y.label ? props.a11y.label : '弹窗内容'))
+const ariaLabel = computed(() => (props.a11y && props.a11y.label ? props.a11y.label : messages.modalAria))
 </script>
 
 <template>
@@ -21,7 +23,7 @@ const ariaLabel = computed(() => (props.a11y && props.a11y.label ? props.a11y.la
           <view class="a2ui-modal-handle" />
           <text class="a2ui-modal-eyebrow">A2UI</text>
         </view>
-        <view class="a2ui-modal-close" role="button" aria-label="关闭弹窗" @tap.stop="emit('close')">
+        <view class="a2ui-modal-close" role="button" :aria-label="messages.modalClose" @tap.stop="emit('close')">
           <text class="a2ui-modal-close-text">×</text>
         </view>
         <view class="a2ui-modal-body">

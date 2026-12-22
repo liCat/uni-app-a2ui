@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   url: { type: String, default: '' },
@@ -9,6 +10,7 @@ const props = defineProps({
   componentId: { type: String, default: '' },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 
 const failed = ref(false)
 const modeMap = {
@@ -20,7 +22,7 @@ const modeMap = {
 }
 const mode = computed(() => modeMap[props.fit] || 'aspectFill')
 const showImage = computed(() => Boolean(props.url) && !failed.value)
-const accessibleLabel = computed(() => (props.a11y && props.a11y.label) || props.description || '图片')
+const accessibleLabel = computed(() => (props.a11y && props.a11y.label) || props.description || messages.imageAria)
 const shapeClass = computed(() => {
   if (props.variant === 'avatar') return 'is-avatar'
   if (props.variant === 'icon') return 'is-icon'
@@ -45,7 +47,7 @@ function onError() {
     />
     <view v-else class="a2ui-image-fallback" :aria-label="accessibleLabel">
       <view class="a2ui-image-fallback-mountain" />
-      <text class="a2ui-image-fallback-text">{{ failed ? '图片加载失败' : '暂无图片' }}</text>
+      <text class="a2ui-image-fallback-text">{{ failed ? messages.imageLoadFailed : messages.imageNoSource }}</text>
     </view>
   </view>
 </template>

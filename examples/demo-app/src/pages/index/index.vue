@@ -5,10 +5,16 @@ import { createShowcaseMessages } from '../../demo/demo-data.js'
 import { attachDemoAgent } from '../../demo/mock-agent.js'
 
 const themeKey = ref('aurora')
+const radiusKey = ref('standard')
 const themeOptions = [
   { key: 'aurora', name: '云境蓝', caption: '清透 · 专业', colors: ['#2563eb', '#eaf1ff', '#0f172a'] },
   { key: 'jade', name: '松石青', caption: '温和 · 松弛', colors: ['#0f766e', '#e3f5f1', '#102a2a'] },
   { key: 'midnight', name: '曜石黑', caption: '沉浸 · 专注', colors: ['#8aa7ff', '#1c2a4b', '#f2f6ff'] }
+]
+const radiusOptions = [
+  { key: 'compact', name: '紧凑', radius: { sm: '10rpx', md: '14rpx', lg: '20rpx', xl: '26rpx' } },
+  { key: 'standard', name: '标准', radius: {} },
+  { key: 'round', name: '圆润', radius: { sm: '18rpx', md: '26rpx', lg: '36rpx', xl: '46rpx' } }
 ]
 
 const session = createA2uiSession({ locale: 'zh-CN' })
@@ -19,8 +25,25 @@ onBeforeUnmount(() => {
   session.dispose()
 })
 
-const activeTheme = computed(() => createTheme(themeKey.value))
+const activeTheme = computed(() => {
+  const base = createTheme(themeKey.value)
+  const option = radiusOptions.find((item) => item.key === radiusKey.value)
+  return createTheme({ ...base, radius: { ...base.radius, ...(option ? option.radius : {}) } })
+})
 const pageStyle = computed(() => themeToCssVars(activeTheme.value))
+
+function copyTokens() {
+  const lines = Object.keys(pageStyle.value).map((key) => `  ${key}: ${pageStyle.value[key]};`)
+  const cssText = `:root {\n${lines.join('\n')}\n}`
+  if (typeof uni !== 'undefined' && typeof uni.setClipboardData === 'function') {
+    uni.setClipboardData({
+      data: cssText,
+      success() {
+        if (typeof uni.showToast === 'function') uni.showToast({ title: '已复制主题 CSS', icon: 'none' })
+      }
+    })
+  }
+}
 
 function changeTheme(key) {
   if (key === themeKey.value) return
@@ -111,6 +134,23 @@ function changeTheme(key) {
               <text class="demo-theme-name">{{ option.name }}</text>
               <text class="demo-theme-caption">{{ option.caption }}</text>
             </view>
+          </view>
+        </view>
+        <view class="demo-theme-tools">
+          <view class="demo-theme-radius">
+            <text class="demo-theme-tools-label">圆角</text>
+            <view
+              v-for="option in radiusOptions"
+              :key="option.key"
+              class="demo-radius-chip"
+              :class="{ 'is-active': radiusKey === option.key }"
+              @tap="radiusKey = option.key"
+            >
+              <text class="demo-radius-chip-text">{{ option.name }}</text>
+            </view>
+          </view>
+          <view class="demo-copy-tokens" role="button" aria-label="复制当前主题 CSS 变量" @tap="copyTokens">
+            <text class="demo-copy-tokens-text">复制 CSS</text>
           </view>
         </view>
       </view>
@@ -356,6 +396,51 @@ function changeTheme(key) {
 .demo-theme-chip-text {
   font-family: var(--a2ui-typography-mono-family, monospace);
   font-size: 18rpx;
+  color: var(--a2ui-color-primary, #2563eb);
+}
+.demo-theme-tools {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+  padding: 0 8rpx;
+}
+.demo-theme-radius {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.demo-theme-tools-label {
+  margin-right: 10rpx;
+  font-size: 20rpx;
+  color: var(--a2ui-color-text-secondary, #475569);
+}
+.demo-radius-chip {
+  padding: 6rpx 14rpx;
+  margin-right: 8rpx;
+  border: 1rpx solid var(--a2ui-color-border, #e2e8f0);
+  border-radius: var(--a2ui-radius-pill, 999rpx);
+  background: var(--a2ui-color-surface-muted, #f8fafc);
+}
+.demo-radius-chip.is-active {
+  border-color: var(--a2ui-color-primary, #2563eb);
+  background: var(--a2ui-color-primary-soft, #eaf1ff);
+}
+.demo-radius-chip-text {
+  font-size: 20rpx;
+  color: var(--a2ui-color-text-secondary, #475569);
+}
+.demo-radius-chip.is-active .demo-radius-chip-text {
+  color: var(--a2ui-color-primary, #2563eb);
+}
+.demo-copy-tokens {
+  padding: 8rpx 16rpx;
+  border: 1rpx solid var(--a2ui-color-primary, #2563eb);
+  border-radius: var(--a2ui-radius-pill, 999rpx);
+}
+.demo-copy-tokens-text {
+  font-size: 20rpx;
   color: var(--a2ui-color-primary, #2563eb);
 }
 .demo-theme-options {

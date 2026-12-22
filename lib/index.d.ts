@@ -65,8 +65,13 @@ export interface A2uiChildRef {
 export interface A2uiSessionOptions {
   locale?: string
   strict?: boolean
+  agentTimeout?: number
   catalogIds?: string[]
   functions?: Record<string, (args: Record<string, any>, ctx: any) => any>
+  onAgentFunctionResponse?: (
+    outcome: { ok: true; value: JsonValue } | { ok: false; error: Record<string, any> },
+    meta: { functionCallId: string; surfaceId: string; componentId: string | null; name: string }
+  ) => void
   host?: {
     openUrl?: (url: string, options: { userActivated: boolean }) => any
   }
@@ -76,6 +81,7 @@ export interface A2uiSessionOptions {
 export interface A2uiSession {
   readonly version: string
   readonly basicCatalogId: string
+  readonly locale: string
   readonly revision: number
   ingest(input: Record<string, any> | Record<string, any>[]): void
   subscribe(listener: (event: { surfaceId?: string; revision: number }) => void): () => void
@@ -83,7 +89,19 @@ export interface A2uiSession {
   resolveComponent(surfaceId: string, componentId: string, scopePath?: string, index?: number | null): A2uiResolvedComponent | null
   getChildren(surfaceId: string, componentId: string, scopePath?: string, index?: number | null): A2uiChildRef[]
   getSingleChild(surfaceId: string, componentId: string, propName: string, scopePath?: string, index?: number | null): { componentId: string; scopePath: string; index: number | null } | null
-  dispatchAction(surfaceId: string, componentId: string, scopePath?: string, index?: number | null): Record<string, any> | null
+  dispatchAction(
+    surfaceId: string,
+    componentId: string,
+    scopePath?: string,
+    index?: number | null
+  ): Record<string, any> | Promise<{ ok: true; value: JsonValue } | { ok: false; error: Record<string, any> }> | null
+  getPendingAgentCalls(surfaceId?: string): Array<{
+    functionCallId: string
+    surfaceId: string
+    componentId: string | null
+    name: string
+    createdAt: number
+  }>
   registerScopeHint(surfaceId: string, componentId: string, scopePath?: string, index?: number | null): void
   writeValue(surfaceId: string, path: string, value: JsonValue): void
   getComponent(surfaceId: string, componentId: string): Record<string, any> | null
@@ -119,6 +137,45 @@ export interface A2uiMarkdownBlock {
 }
 export function renderMarkdownBlocks(input: unknown, theme: A2uiTheme, variant?: 'body' | 'caption' | string): A2uiMarkdownBlock[]
 export function markdownToPlainText(input: unknown): string
+
+export type A2uiBuiltInMessageKey =
+  | 'surfaceEmptyTitle'
+  | 'surfaceEmptyDescription'
+  | 'unsupportedComponentTitle'
+  | 'unsupportedComponentDescription'
+  | 'checkboxAria'
+  | 'textFieldDefaultError'
+  | 'textFieldAria'
+  | 'dateTimeAria'
+  | 'selectDate'
+  | 'selectTime'
+  | 'dateTimeDisabled'
+  | 'modalAria'
+  | 'modalClose'
+  | 'sliderAria'
+  | 'videoAria'
+  | 'videoLoadFailed'
+  | 'videoNoSource'
+  | 'imageAria'
+  | 'imageLoadFailed'
+  | 'imageNoSource'
+  | 'choiceAria'
+  | 'choiceSearchPlaceholder'
+  | 'choiceEmpty'
+  | 'audioAria'
+  | 'audioLoadFailed'
+  | 'audioNoSource'
+  | 'audioTapToPlay'
+  | 'audioPause'
+  | 'audioPlay'
+  | 'audioContent'
+
+export type A2uiMessages = Record<A2uiBuiltInMessageKey, string> & { locale: string }
+export const SUPPORTED_LOCALES: readonly string[]
+export const MESSAGES: Record<string, A2uiMessages>
+export const DEFAULT_MESSAGES: A2uiMessages
+export function normalizeLocale(locale?: string): string
+export function createMessages(locale?: string): A2uiMessages
 
 export function cloneJson<T>(value: T): T
 export function parsePointer(pointer?: string): string[]

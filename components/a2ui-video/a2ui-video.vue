@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
+import { DEFAULT_MESSAGES } from '../../lib/i18n.js'
 
 const props = defineProps({
   url: { type: String, default: '' },
@@ -7,9 +8,10 @@ const props = defineProps({
   componentId: { type: String, default: '' },
   a11y: { type: Object, default: () => ({}) }
 })
+const messages = inject('a2uiMessages', DEFAULT_MESSAGES)
 const failed = ref(false)
 const showVideo = computed(() => Boolean(props.url) && !failed.value)
-const ariaLabel = computed(() => (props.a11y && props.a11y.label) || '视频播放器')
+const ariaLabel = computed(() => (props.a11y && props.a11y.label) || messages.videoAria)
 </script>
 
 <template>
@@ -28,7 +30,7 @@ const ariaLabel = computed(() => (props.a11y && props.a11y.label) || '视频播�
     />
     <view v-else class="a2ui-video-fallback">
       <text class="a2ui-video-fallback-icon">▶</text>
-      <text class="a2ui-video-fallback-text">{{ failed ? '视频加载失败' : '暂无视频地址' }}</text>
+      <text class="a2ui-video-fallback-text">{{ failed ? messages.videoLoadFailed : messages.videoNoSource }}</text>
     </view>
   </view>
 </template>

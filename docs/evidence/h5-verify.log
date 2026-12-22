@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "url": "http://127.0.0.1:8765/#/",
+  "layout": {
+    "innerWidth": 390,
+    "scrollWidth": 390
+  },
+  "results": {
+    "jadeBackground": "rgb(241, 247, 244)",
+    "midnightBackground": "rgb(10, 17, 32)",
+    "midnightCard": "rgb(18, 28, 48)",
+    "quickStatus": "已为你保留 2026-12-29 15:00 的深度体验名额，稍后将收到确认信息。",
+    "wishlistNotify": "已将这份清单加入心愿单 · 当前主题：云境蓝",
+    "nickname": "星野",
+    "brandChip": "true",
+    "submitDisabledBefore": "true",
+    "submitDisabledAfter": "false",
+    "bookingStatus": "预约已提交 · 已为 林知夏 保留 2026-12-28 14:30 的标准体验名额，确认邮件将发送至 lin@a2ui.dev。",
+    "afterReset": {
+      "values": [
+        "",
+        ""
+      ],
+      "resetMessage": true,
+      "submitDisabled": "true"
+    }
+  },
+  "consoleIssues": [],
+  "failedRequests": [],
+  "screenshots": "/tmp/a2ui-shots/h5-final"
+}
