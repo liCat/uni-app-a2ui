@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import { createA2uiSession, BASIC_CATALOG_ID } from '../lib/index.js'
+import { createShowcaseMessages } from '../examples/demo-app/src/demo/demo-data.js'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const schemaDir = path.join(root, 'schemas/upstream')
@@ -105,6 +106,15 @@ test('renderer outbound action, rendererFunctionResponse and callAgentFunction m
   const response = outbound.find((item) => item.rendererFunctionResponse)
   assert.ok(response)
   assert.equal(validateOutbound(response), true, JSON.stringify(validateOutbound.errors, null, 2))
+  const messages = createShowcaseMessages()
+  assert.ok(messages.length > 0)
+  for (const message of messages) {
+    assert.equal(
+      validateInbound(message),
+      true,
+      `${Object.keys(message).join(',')}: ${JSON.stringify(validateInbound.errors || [], null, 2)}`
+    )
+  }
 })
 
 test('agentFunctionResponse inbound envelopes with value or error match official schema', () => {
