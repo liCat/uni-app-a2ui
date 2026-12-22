@@ -9,6 +9,42 @@ An A2UI v1.0 renderer and component library for **uni-app (Vue 3)**. It renders 
 - Protocol target: A2UI v1.0 (Basic Catalog: 18 components / 14 catalog functions + `@index`)
 - Current version: `0.1.0` (MVP, iterating)
 
+## Screenshots
+
+The screenshots below come from production builds and real simulator verification (H5 headless Chrome, WeChat DevTools simulator and Alipay Mini Program simulator).
+
+### H5
+
+| Default theme (Aurora) | Gallery · typography and icons |
+| --- | --- |
+| ![H5 default theme](assets/screenshots/h5-aurora-home.png) | ![H5 typography and icons](assets/screenshots/h5-gallery-typography.png) |
+
+| Booking Modal | Form submitted successfully |
+| --- | --- |
+| ![H5 booking modal](assets/screenshots/h5-booking-modal.png) | ![H5 form submitted](assets/screenshots/h5-form-submitted.png) |
+
+### WeChat Mini Program (WeChat DevTools simulator)
+
+| Default theme | Midnight theme |
+| --- | --- |
+| ![WeChat default theme](assets/screenshots/wechat-aurora-home.png) | ![WeChat midnight theme](assets/screenshots/wechat-midnight-home.png) |
+
+| Booking Modal | Form submitted successfully |
+| --- | --- |
+| ![WeChat booking modal](assets/screenshots/wechat-modal.png) | ![WeChat form submitted](assets/screenshots/wechat-form-submitted.png) |
+
+### Alipay Mini Program (Alipay simulator)
+
+| Default theme | Midnight theme |
+| --- | --- |
+| ![Alipay default theme](assets/screenshots/alipay-aurora-home.png) | ![Alipay midnight theme](assets/screenshots/alipay-midnight-home.png) |
+
+| Gallery · inputs and selection | Form submitted successfully |
+| --- | --- |
+| ![Alipay gallery](assets/screenshots/alipay-gallery-filled.png) | ![Alipay form submitted](assets/screenshots/alipay-form-submitted.png) |
+
+> These are simulator verification screenshots; real-device screenshots will be added after device testing.
+
 ## Features
 
 - **Message-driven**: `createA2uiSession()` handles `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction` and outbound `action` events.

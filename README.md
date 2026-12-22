@@ -9,6 +9,42 @@
 - 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
 - 当前版本：`0.1.0`（MVP，持续迭代中）
 
+## 界面预览
+
+以下截图来自生产构建与真实模拟器运行验收（H5 无头 Chrome、微信开发者工具模拟器、支付宝小程序模拟器）。
+
+### H5
+
+| 默认主题（云境蓝） | 组件画廊 · 排版与图标 |
+| --- | --- |
+| ![H5 默认主题](assets/screenshots/h5-aurora-home.png) | ![H5 排版与图标](assets/screenshots/h5-gallery-typography.png) |
+
+| Modal 预订弹层 | 表单提交成功回写 |
+| --- | --- |
+| ![H5 预订弹层](assets/screenshots/h5-booking-modal.png) | ![H5 表单提交成功](assets/screenshots/h5-form-submitted.png) |
+
+### 微信小程序（微信开发者工具模拟器）
+
+| 默认主题 | 曜石黑主题 |
+| --- | --- |
+| ![微信小程序默认主题](assets/screenshots/wechat-aurora-home.png) | ![微信小程序曜石黑主题](assets/screenshots/wechat-midnight-home.png) |
+
+| Modal 预订弹层 | 表单提交成功回写 |
+| --- | --- |
+| ![微信小程序 Modal](assets/screenshots/wechat-modal.png) | ![微信小程序提交成功](assets/screenshots/wechat-form-submitted.png) |
+
+### 支付宝小程序（支付宝小程序模拟器）
+
+| 默认主题 | 曜石黑主题 |
+| --- | --- |
+| ![支付宝小程序默认主题](assets/screenshots/alipay-aurora-home.png) | ![支付宝小程序曜石黑主题](assets/screenshots/alipay-midnight-home.png) |
+
+| 组件画廊 · 输入与选择 | 表单提交成功回写 |
+| --- | --- |
+| ![支付宝小程序组件画廊](assets/screenshots/alipay-gallery-filled.png) | ![支付宝小程序提交成功](assets/screenshots/alipay-form-submitted.png) |
+
+> 截图对应 `docs/assets/` 中的验证原图；小程序端仅提供模拟器验收截图，真机截图待后续补充。
+
 ## 文档
 
 详细的双语文档位于仓库同级的工作区 `docs/` 目录（不包含在 npm tarball 或本 Git 仓库中）：
