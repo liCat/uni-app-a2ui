@@ -51,7 +51,8 @@ try {
   results.themeJadeAfter = await mp.evaluate(function () {
     const page = getCurrentPages()[0]
     const vm = page.$vm
-    const out = { styleHead: String(page.data.c).slice(0, 64), active: page.data.a.map((entry) => [entry.e, entry.f]), themeNameTexts: 0 }
+    const style = Object.values(page.data).find((value) => typeof value === 'string' && value.includes('--a2ui-color-primary')) || ''
+    const out = { styleHead: String(style).slice(0, 64), active: page.data.a.map((entry) => [entry.e, entry.f]), themeNameTexts: 0 }
     function walk(node) {
       if (!node) return
       const options = node.$options || {}
@@ -73,7 +74,8 @@ try {
   await sleep(250)
   results.themeMidnight = await mp.evaluate(function () {
     const page = getCurrentPages()[0]
-    return { styleHead: String(page.data.c).slice(0, 64), active: page.data.a.map((entry) => [entry.e, entry.f]) }
+    const style = Object.values(page.data).find((value) => typeof value === 'string' && value.includes('--a2ui-color-primary')) || ''
+    return { styleHead: String(style).slice(0, 64), active: page.data.a.map((entry) => [entry.e, entry.f]) }
   })
   await mp.screenshot({ path: shot('wechat-midnight-home.png') })
 
@@ -157,8 +159,8 @@ try {
       const options = node.$options || {}
       if ((options.name || options.__name) === 'a2ui-choice-picker') {
         const data = node.$scope.data || {}
-        if (data.a === '体验方案' && Array.isArray(data.g)) {
-          const option = data.g.find((entry) => entry.a === '深度体验')
+        if (data.a === '体验方案' && Array.isArray(data.h)) {
+          const option = data.h.find((entry) => entry.a === '深度体验')
           if (option && node.$scope[option.e]) {
             node.$scope[option.e]({ type: 'tap', target: {}, currentTarget: {} })
             count += 1
@@ -297,7 +299,7 @@ try {
     walk(root)
     if (!picker) return { error: 'no picker' }
     const data = picker.$scope.data
-    const option = (data.g || []).find((entry) => entry.a === '品牌视觉')
+    const option = (data.h || []).find((entry) => entry.a === '品牌视觉')
     picker.$scope[option.e]({ type: 'tap', target: {}, currentTarget: {} })
     return { label: option.a, handler: option.e }
   })
@@ -311,7 +313,7 @@ try {
       if ((options.name || options.__name) === 'a2ui-choice-picker') {
         const data = node.$scope.data || {}
         if (data.a === '感兴趣的方向') {
-          out = (data.g || []).map((entry) => [entry.a, entry.d])
+          out = (data.h || []).map((entry) => [entry.a, entry.d])
           return
         }
       }

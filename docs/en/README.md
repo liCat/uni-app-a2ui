@@ -18,7 +18,7 @@ English | [简体中文](../README.md)
 | Themes | Aurora (default), Jade and Midnight presets; all tokens overridable |
 | Demo | `examples/demo-app` (uni-app Vue 3 + Vite) with theme switching, radius presets, token CSS copy, scene, gallery, validated form and offline mock Agent |
 | H5 | Production build + headless-Chrome interaction verification passed (re-run for 0.1.1) |
-| WeChat Mini Program | Production build + real WeChat DevTools simulator runtime verification passed (0.1.0 baseline) |
+| WeChat Mini Program | Production build + real WeChat DevTools simulator runtime verification passed (re-verified for 0.1.1) |
 | Alipay Mini Program | Production build + official `minicli` simulator DOM-automation verification passed (0.1.0 baseline) |
 | App-Vue | Production build passed; HBuilderX / real-device runtime pending |
 | Tests | 28/28 (`node --test tests/*.test.mjs`, including official A2UI v1.0 schemas and catalog-aware validation) + `vue-tsc --noEmit` |

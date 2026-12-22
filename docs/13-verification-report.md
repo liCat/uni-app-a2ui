@@ -15,7 +15,7 @@
 | H5 生产构建 | ✅ 通过 | `uni build`，编译器 5.39（vue3），DONE；0.1.1 重新构建通过 |
 | H5 无头 Chrome 交互验收 | ✅ 通过 | 0.1.1 重新执行通过：主题、Tabs、Modal、ChoicePicker、TextField、CheckBox、Slider、校验、action 回写、重置；无 console 错误/失败请求/横向溢出 |
 | 微信小程序生产构建 | ✅ 通过 | `uni build -p mp-weixin`，DONE；0.1.1 重新构建通过 |
-| **微信开发者工具模拟器运行/交互验收** | ✅ **通过（0.1.0 基线）** | 真实微信运行时渲染 248 个组件节点；三套主题、模板 List、Tabs、Modal、TextField、ChoicePicker、DateTimeInput、Slider、CheckBox、提交 action→mock Agent 回写、重置均通过（事件处理器驱动 + 模拟器截图）；0.1.1 新增 UI/协议尚未重跑该模拟器 E2E |
+| **微信开发者工具模拟器运行/交互验收** | ✅ **通过（0.1.1 重新验证）** | 真实微信运行时（AppService 事件处理器驱动 + 模拟器截图）：三套主题、模板 List、Tabs、Modal、TextField、ChoicePicker、DateTimeInput、Slider、CheckBox、提交 action→mock Agent 回写、重置均通过；已适配新增圆角预设/ChoicePicker 编译 data 键变化 |
 | 支付宝小程序生产构建 | ✅ 通过 | `uni build -p mp-alipay`，DONE；0.1.1 重新构建通过 |
 | **支付宝小程序模拟器运行/交互验收** | ✅ **通过（0.1.0 基线）** | 官方 `minicli simulator dom` 真实 tap/fill 驱动：三套主题、模板 List、Modal、Tabs、TextField、ChoicePicker、CheckBox、提交 action→mock Agent 回写、重置通过；真实模拟器截图见 §5；0.1.1 新增 UI/协议尚未重跑该模拟器 E2E |
 | App-Vue 生产构建 | ✅ 通过 | `uni build -p app`，DONE；HBuilderX / 真机运行时待验证 |
@@ -24,7 +24,7 @@
 | npm 打包与干净项目安装构建 | ✅ 通过 | 0.1.1 `npm pack` 50 文件；tarball 在干净项目安装后微信/支付宝构建成功 |
 | 真机 iOS/Android 与物理触摸验收 | ⏳ 未执行 | 模拟器自动化已验证运行时渲染与事件逻辑；真机/人工触摸按 §8 清单继续 |
 
-**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库 0.1.1 新增 i18n、异步 Agent 函数、官方 schema 对齐与 Catalog-aware 校验、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器，已通过 28/28 测试、H5 E2E、四端构建与干净的 tarball 安装构建；0.1.1 尚未发布到 npm，真机测试与完整官方 Schema / 自定义 Catalog codegen 仍是后续工作。
+**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库 0.1.1 新增 i18n、异步 Agent 函数、官方 schema 对齐与 Catalog-aware 校验、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器，已通过 28/28 测试、H5 E2E、微信模拟器重新验证、四端构建与干净的 tarball 安装构建；0.1.1 尚未发布到 npm，支付宝模拟器复验、真机测试与完整官方 Schema / 自定义 Catalog codegen 仍是后续工作。
 
 ## 2. 环境与自动化测试
 
@@ -128,7 +128,7 @@ SHOT_DIR=/tmp/a2ui-shots/h5 node scripts/verify-h5.mjs
   3. 读取真实组件 `$scope.data` 校验数据写回；
   4. `mp.screenshot` 采集模拟器画面。
 - 这是真实运行时事件驱动 + 模拟器截图，不是物理触摸自动化，也不替代真机测试。
-- 脚本：[`scripts/verify-wechat.mjs`](../scripts/verify-wechat.mjs)；结果：[`evidence/wechat-results.json`](evidence/wechat-results.json)；最新退出码 0。
+- 脚本：[`scripts/verify-wechat.mjs`](../scripts/verify-wechat.mjs)；结果：[`evidence/wechat-results.json`](evidence/wechat-results.json)；0.1.1 重新执行退出码 0（已适配新增圆角预设造成的页面 style 数据键变化与 ChoicePicker options 数据键变化；截图见 `../assets/wechat-*.png`）。
 
 ### 4.2 实测结果
 
@@ -258,7 +258,7 @@ npm pack --dry-run --json
 
 - 包名：`@licat/uni-app-a2ui@0.1.1`
 - 文件数：50（包含中文/英文 README 与 CHANGELOG、README 中使用的 12 张验收截图、`lib/i18n.js`）
-- tar 大小：1,644,971 bytes（约 1.64 MB）；解包大小：1,854,240 bytes（约 1.85 MB）
+- tar 大小：1,650,128 bytes（约 1.65 MB）；解包大小：1,859,776 bytes（约 1.86 MB）
 - 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（12 张截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
 - 不包含：`examples/`、`tests/`、`scripts/`、`node_modules/`
 - 根包 `devDependencies`（`puppeteer-core`、`miniprogram-automator`）仅用于 H5/微信验证脚本，不会进入 tarball。

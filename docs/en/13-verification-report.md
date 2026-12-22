@@ -15,7 +15,7 @@ English | [简体中文](../13-verification-report.md)
 | H5 production build | ✅ Passed | `uni build`, compiler 5.39 (Vue 3), DONE; rebuilt for 0.1.1 |
 | H5 headless-Chrome interaction E2E | ✅ Passed | Re-run for 0.1.1: themes, Tabs, Modal, ChoicePicker, TextField, CheckBox, Slider, validation, action/write-back, reset; no console errors, failed requests or horizontal overflow |
 | WeChat Mini Program production build | ✅ Passed | `uni build -p mp-weixin`, DONE; rebuilt for 0.1.1 |
-| **WeChat DevTools simulator runtime/interaction** | ✅ **Passed (0.1.0 baseline)** | 248 real component nodes; three themes, template List, Tabs, Modal, TextField, ChoicePicker, DateTimeInput, Slider, CheckBox, submit action → mock Agent write-back, reset (compiled event handlers driven in real AppService + screenshots); 0.1.1 UI/protocol additions have not yet been re-run through this simulator E2E |
+| **WeChat DevTools simulator runtime/interaction** | ✅ **Passed (re-verified for 0.1.1)** | Real WeChat runtime (AppService event handlers driven + simulator screenshots): three themes, template List, Tabs, Modal, TextField, ChoicePicker, DateTimeInput, Slider, CheckBox, submit action → mock Agent write-back and reset all passed; script updated for new radius presets/ChoicePicker compiled data keys |
 | Alipay Mini Program production build | ✅ Passed | `uni build -p mp-alipay`, DONE; rebuilt for 0.1.1 |
 | **Alipay Mini Program simulator runtime/interaction** | ✅ **Passed (0.1.0 baseline)** | Official `minicli simulator dom` real tap/fill: three themes, template List, Modal, Tabs, TextField, ChoicePicker, CheckBox, submit action → mock Agent write-back, reset; real simulator screenshots in §5; 0.1.1 UI/protocol additions have not yet been re-run through this simulator E2E |
 | App-Vue production build | ✅ Passed | `uni build -p app`, DONE; HBuilderX / real-device runtime pending |
@@ -24,7 +24,7 @@ English | [简体中文](../13-verification-report.md)
 | npm pack and clean-project install/build | ✅ Passed | 0.1.1 tarball has 50 files; installed in a clean project and built both WeChat and Alipay mini programs |
 | iOS/Android real-device and physical-touch verification | ⏳ Not executed | Simulator automation verified runtime rendering and event logic; see manual checklist in §8 |
 
-**Conclusion**: 0.1.0 completes production builds for H5, WeChat Mini Program and Alipay Mini Program and passes real-runtime verification in both WeChat DevTools and Alipay Mini Program simulators (core scenarios + Theme Tokens + form loop). Repository 0.1.1 adds i18n, basic async Agent calls, official schema alignment and catalog-aware validation, App-Vue production build, type-check, VitePress docs site, CI/release workflows and theme editor controls; it passes 28/28 tests, H5 E2E, four-target builds and clean tarball installation builds. 0.1.1 is not yet published to npm; real-device testing and full official Schema / custom Catalog codegen remain future work.
+**Conclusion**: 0.1.0 completes production builds for H5, WeChat Mini Program and Alipay Mini Program and passes real-runtime verification in both WeChat DevTools and Alipay Mini Program simulators (core scenarios + Theme Tokens + form loop). Repository 0.1.1 adds i18n, basic async Agent calls, official schema alignment and catalog-aware validation, App-Vue production build, type-check, VitePress docs site, CI/release workflows and theme editor controls; it passes 28/28 tests, H5 E2E, WeChat simulator re-verification, four-target builds and clean tarball installation builds. 0.1.1 is not yet published to npm; Alipay simulator re-verification, real-device testing and full official Schema / custom Catalog codegen remain future work.
 
 ## 2. Environment and Automated Tests
 
@@ -128,7 +128,7 @@ Script: [`scripts/verify-h5.mjs`](../../scripts/verify-h5.mjs). Re-run for 0.1.1
   3. read real component `$scope.data` to assert data write-back;
   4. capture simulator images with `mp.screenshot`.
 - This is real-runtime event driving + simulator screenshots, not physical-touch DOM automation, and does not replace real-device testing.
-- Script: [`scripts/verify-wechat.mjs`](../../scripts/verify-wechat.mjs); results: [`evidence/wechat-results.json`](../evidence/wechat-results.json); latest exit code 0.
+- Script: [`scripts/verify-wechat.mjs`](../../scripts/verify-wechat.mjs); results: [`evidence/wechat-results.json`](../evidence/wechat-results.json); re-run for 0.1.1 exited 0 (updated for the new radius preset page-style data key and ChoicePicker options data key; screenshots in `../assets/wechat-*.png`).
 
 ### 4.2 Observed results
 
@@ -256,7 +256,7 @@ npm pack --dry-run --json
 
 - Package: `@licat/uni-app-a2ui@0.1.1`
 - File count: 50 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 12 verification screenshots embedded in README and `lib/i18n.js`)
-- Tarball size: 1,644,971 bytes (about 1.64 MB); unpacked size: 1,854,240 bytes (about 1.85 MB)
+- Tarball size: 1,650,128 bytes (about 1.65 MB); unpacked size: 1,859,776 bytes (about 1.86 MB)
 - Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (12 screenshots), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
 - Excluded: `examples/`, `tests/`, `scripts/`, `node_modules/`
 - Root `devDependencies` (`puppeteer-core`, `miniprogram-automator`) are only for verification scripts and are not packed.

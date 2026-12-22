@@ -32,7 +32,7 @@ English | [简体中文](CHANGELOG.md)
 
 - Full official JSON Schema strict mode, custom Catalog registration/codegen and the full official conformance suite remain incomplete.
 - The leftover `0.0.0-stage` placeholder version on npm must be deleted in the npm UI or unpublished with a 6-digit OTP.
-- New UI/protocol changes have not yet been re-verified with the full WeChat/Alipay simulator E2E (0.1.0 baseline evidence remains valid); real-device and physical-touch verification are still pending.
+- 0.1.1 has been re-verified with H5 and real WeChat DevTools simulator E2E (the verification script handles the new radius preset and ChoicePicker compiled data keys); Alipay simulator re-verification, real-device and physical-touch verification are still pending.
 
 ## 0.1.0
 
