@@ -200,7 +200,7 @@ A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), 
 
 | Check | Result |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 27/27 passed (core, functions, Markdown, themes, both compiled artifact graphs, i18n, async protocol, official schemas) |
+| `node --test tests/*.test.mjs` | ✅ 28/28 passed (core, functions, Markdown, themes, both compiled artifact graphs, i18n, async protocol, official schemas and catalog-aware validation) |
 | Demo `vue-tsc --noEmit` | ✅ Passed (`npm run type-check`) |
 | App-Vue production build `build:app` | ✅ `DONE Build complete.` (HBuilderX / real-device runtime still pending) |
 | VitePress bilingual docs `npm run docs:build` | ✅ Build passed (GitHub Pages workflow configured) |

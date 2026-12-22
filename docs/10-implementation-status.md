@@ -38,7 +38,7 @@
 | [`union-app-a2ui/components/a2ui-node/`](../components/a2ui-node/a2ui-node.vue) | 静态分发 18 个组件、递归节点、List/Tabs/Modal/Card/Button 子节点组合 | ✅ |
 | [`union-app-a2ui/components/a2ui-*/`](../components/) | 18 个组件实现；easycom 规则 `^a2ui-(.*)` 可直接匹配 | ✅ |
 | [`union-app-a2ui/examples/demo-app/`](../examples/demo-app/src/pages/index/index.vue) | 正式 Demo：主题切换、场景体验、组件画廊、预约表单、离线模拟 Agent | ✅ |
-| [`union-app-a2ui/tests/`](../tests/) | core / functions / markdown / 编译产物图 / i18n / 异步协议 / 官方 schema 测试 | ✅ 27/27 |
+| [`union-app-a2ui/tests/`](../tests/) | core / functions / markdown / 编译产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware 测试 | ✅ 28/28 |
 | [`union-app-a2ui/README.md`](../README.md)、[`README.en.md`](../README.en.md)、[`CHANGELOG.md`](../CHANGELOG.md)、[`CHANGELOG.en.md`](../CHANGELOG.en.md)、[`NOTICE`](../NOTICE) | 中英文接入文档、变更记录、第三方归属 | ✅ |
 | [`union-app-a2ui/docs/`](README.md) | 双语实施/快速开始/主题/验证文档、规划基线、VitePress 文档站配置 | ✅ |
 | [`union-app-a2ui/.github/workflows/`](../.github/workflows/) | CI（测试/类型检查/四端构建/H5 E2E/打包/文档）、Trusted Publishing 发布、GitHub Pages 文档部署 | ✅ 已配置 |
@@ -88,7 +88,7 @@
 | 模板 List 作用域 / `@index` | ✅ | 单测 + Demo `/destinations` |
 | `@checks` 聚合与校验错误 | ✅ | required/email/…；Button 禁用/解锁；重置表单后恢复禁用 |
 | UI 状态属性（loading/error 等） | 部分 | 组件有 loading/error 展示；未覆盖全部协议状态 |
-| 严格 JSON Schema / 未知组件诊断 | 基础 | 内置 envelope 校验（版本、单消息类型）、组件校验与 diagnostics；完整官方 schema 严格模式列入 v0.2 |
+| 严格 JSON Schema / 未知组件诊断 | 基础 | 内置 envelope 校验（版本、单消息类型）、Basic Catalog 组件属性白名单、`@checks` 结构、Tabs 非空校验与 diagnostics；官方 schema 与 Button/Tabs catalog-aware 夹具通过 |
 | 自定义 Catalog / 自定义组件 codegen | 🚧 规划中 | 当前可改源码 registry 后重编；尚无运行时外部组件注册 |
 | 传输层 | 宿主注入 | `session.ingest` 输入、`session.onOutbound` 输出；Demo 用离线 mock Agent |
 

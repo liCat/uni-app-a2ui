@@ -22,7 +22,8 @@ English | [简体中文](CHANGELOG.md)
 ### Verification
 
 - Vendored official A2UI v1.0 JSON Schemas (`schemas/upstream/`, pinned upstream commit `f89363b1`), Basic Catalog, the official Basic Catalog validation schema and schema-level official fixtures; added `tests/official-schema.test.mjs` validating inbound `agentFunctionResponse`, outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes against the official schema, and all 117 demo components against the official Basic Catalog validation schema.
-- `node --test tests/*.test.mjs`: 27/27 passed.
+- Strict mode now enforces Basic Catalog component property allowlists, `@checks` structure and non-empty Tabs validation; official catalog-aware fixtures (Button checks / Tabs checks) match runtime validation results.
+- `node --test tests/*.test.mjs`: 28/28 passed.
 - `npm run type-check`: passed.
 - `npm run build:app` (App-Vue): `DONE Build complete.`; HBuilderX / real-device runtime still pending.
 - `npm run docs:build`: VitePress site build passed.

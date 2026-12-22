@@ -203,7 +203,7 @@ const theme = createTheme({
 
 ```bash
 cd /Users/keli/Documents/a2ui/union-app-a2ui
-node --test tests/*.test.mjs          # 27 个测试：core / functions / markdown / 产物图 / i18n / 异步协议 / 官方 schema
+node --test tests/*.test.mjs          # 28 个测试：core / functions / markdown / 产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware
 npm run type-check                    # Demo 的 vue-tsc --noEmit 类型检查
 npm pack --dry-run                    # 检查包内容
 npm run docs:build                    # 构建 VitePress 双语文档站

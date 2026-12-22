@@ -14,7 +14,9 @@
     "conformance/test_v10_basic_validation_schema.json": "7d99cce389501d680ce0c3dc7b100a95d09f1761c5766f9a84e2fe3dc5f84586"
   },
   "conformanceFixtures": {
+    "tests/conformance/fixtures/catalog-aware/button_checks.json": "1fafaab78eaca43beab1c2b5193a6378dc0c5098b37b2f4b5145867e7ccc752d",
     "tests/conformance/fixtures/call_agent_function_message.json": "9dfa8c75c78dda402dd09bb5a95cea90dbbe2bef2524f3873503d88b3aea81ce",
-    "tests/conformance/fixtures/function_response.json": "d3784912a406e5626530583d5a1698b1ec265e33bc3d6965df5933710c99131d"
+    "tests/conformance/fixtures/function_response.json": "d3784912a406e5626530583d5a1698b1ec265e33bc3d6965df5933710c99131d",
+    "tests/conformance/fixtures/catalog-aware/tabs_checks.json": "390e42fab63f9c2918f094177b32d88c2d50661d71737abe77a03969618f451b"
   }
 }

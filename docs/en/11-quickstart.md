@@ -203,7 +203,7 @@ const theme = createTheme({
 
 ```bash
 cd /Users/keli/Documents/a2ui/union-app-a2ui
-node --test tests/*.test.mjs          # 27 tests: core / functions / markdown / artifact graphs / i18n / async protocol / official schemas
+node --test tests/*.test.mjs          # 28 tests: core / functions / markdown / artifact graphs / i18n / async protocol / official schemas and catalog-aware
 npm run type-check                    # vue-tsc --noEmit for the demo
 npm pack --dry-run                    # inspect package contents
 npm run docs:build                    # build the bilingual VitePress docs site

@@ -197,3 +197,38 @@ test('renderer timeout error envelope matches official schema', async () => {
   assert.ok(errorEnvelope)
   assert.equal(validateOutbound(errorEnvelope), true, JSON.stringify(validateOutbound.errors, null, 2))
 })
+
+test('strict runtime validation matches official catalog-aware Button and Tabs fixtures', () => {
+  const catalogAwareDir = path.join(fixtureDir, 'catalog-aware')
+  const files = fs.readdirSync(catalogAwareDir).filter((name) => name.endsWith('.json')).sort()
+  assert.ok(files.length >= 2)
+  let cases = 0
+  for (const file of files) {
+    const fixture = JSON.parse(fs.readFileSync(path.join(catalogAwareDir, file), 'utf8'))
+    for (const item of fixture.tests || []) {
+      cases += 1
+      const session = createA2uiSession()
+      const update = item.data && item.data.updateComponents
+      if (update && update.surfaceId) {
+        session.ingest({
+          version: '1.0',
+          createSurface: {
+            surfaceId: update.surfaceId,
+            catalogId: BASIC_CATALOG_ID,
+            components: [{ id: 'base', component: 'Text', text: 'base' }]
+          }
+        })
+      }
+      const before = session.getDiagnostics().length
+      session.ingest(item.data)
+      const diagnostics = session.getDiagnostics().slice(before)
+      const validationFailed = diagnostics.some((item) => item.code === 'VALIDATION_FAILED')
+      assert.equal(
+        validationFailed,
+        !item.valid,
+        `${file}: ${item.description}\n${JSON.stringify(diagnostics, null, 2)}`
+      )
+    }
+  }
+  assert.ok(cases >= 10)
+})

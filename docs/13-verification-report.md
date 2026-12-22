@@ -10,7 +10,7 @@
 
 | 验证项 | 状态 | 结果/说明 |
 | --- | --- | --- |
-| 单元与集成测试（Node） | ✅ 通过 | 27/27（core、functions、markdown、主题、双端产物图、i18n、异步协议、官方 schema） |
+| 单元与集成测试（Node） | ✅ 通过 | 28/28（core、functions、markdown、主题、双端产物图、i18n、异步协议、官方 schema 与 Catalog-aware） |
 | Demo 类型检查（vue-tsc） | ✅ 通过 | `npm run type-check`（`vue-tsc --noEmit`） |
 | H5 生产构建 | ✅ 通过 | `uni build`，编译器 5.39（vue3），DONE；0.1.1 重新构建通过 |
 | H5 无头 Chrome 交互验收 | ✅ 通过 | 0.1.1 重新执行通过：主题、Tabs、Modal、ChoicePicker、TextField、CheckBox、Slider、校验、action 回写、重置；无 console 错误/失败请求/横向溢出 |
@@ -24,7 +24,7 @@
 | npm 打包与干净项目安装构建 | ✅ 通过 | 0.1.1 `npm pack` 50 文件；tarball 在干净项目安装后微信/支付宝构建成功 |
 | 真机 iOS/Android 与物理触摸验收 | ⏳ 未执行 | 模拟器自动化已验证运行时渲染与事件逻辑；真机/人工触摸按 §8 清单继续 |
 
-**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库 0.1.1 新增 i18n、异步 Agent 函数、官方 schema 对齐与测试、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器，已通过 27/27 测试、H5 E2E、四端构建与干净的 tarball 安装构建；0.1.1 尚未发布到 npm，真机测试与完整官方 Schema 严格校验 / 自定义 Catalog codegen 仍是后续工作。
+**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库 0.1.1 新增 i18n、异步 Agent 函数、官方 schema 对齐与 Catalog-aware 校验、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器，已通过 28/28 测试、H5 E2E、四端构建与干净的 tarball 安装构建；0.1.1 尚未发布到 npm，真机测试与完整官方 Schema / 自定义 Catalog codegen 仍是后续工作。
 
 ## 2. 环境与自动化测试
 
@@ -61,12 +61,12 @@ node --test tests/*.test.mjs
 ✔ number, currency, date and plural formatting are deterministic
 ✔ every preset theme exposes valid CSS custom properties
 ✔ markdown blocks keep container styles out of inline text segments
-ℹ tests 27
-ℹ pass 27
+ℹ tests 28
+ℹ pass 28
 ℹ fail 0
 ```
 
-测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。其中官方 `conformance/test_v10_basic_validation_schema.json` 校验 Demo 的 117 个组件全部通过 Basic Catalog 验证 schema。
+测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。其中官方 `conformance/test_v10_basic_validation_schema.json` 校验 Demo 的 117 个组件全部通过 Basic Catalog 验证 schema；严格运行时校验对照官方 catalog-aware 夹具 `button_checks.json`（8 项）与 `tabs_checks.json`（2 项）全部匹配。
 
 ## 3. H5 验证
 
@@ -258,7 +258,7 @@ npm pack --dry-run --json
 
 - 包名：`@licat/uni-app-a2ui@0.1.1`
 - 文件数：50（包含中文/英文 README 与 CHANGELOG、README 中使用的 12 张验收截图、`lib/i18n.js`）
-- tar 大小：1,643,485 bytes（约 1.64 MB）；解包大小：1,846,982 bytes（约 1.85 MB）
+- tar 大小：1,644,971 bytes（约 1.64 MB）；解包大小：1,854,240 bytes（约 1.85 MB）
 - 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（12 张截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
 - 不包含：`examples/`、`tests/`、`scripts/`、`node_modules/`
 - 根包 `devDependencies`（`puppeteer-core`、`miniprogram-automator`）仅用于 H5/微信验证脚本，不会进入 tarball。
@@ -288,7 +288,7 @@ npm pack --dry-run --json
 
 ## 9. 已知风险与后续重点
 
-1. **0.1.x 仍为预览实现**：异步 `callAgentFunction` / `agentFunctionResponse`（pending、超时、取消）已提供基础实现；已引入官方 A2UI v1.0 schema 与 schema 级官方夹具，入站/出站基础 envelope 通过校验。完整官方 JSON Schema 严格模式（含 Catalog 感知校验）、自定义 Catalog 注册与 codegen、需要 Catalog 语义的官方用例（如 Button/Tabs 约束）尚未完成；见 [`10-implementation-status.md`](10-implementation-status.md)。
+1. **0.1.x 仍为预览实现**：异步 `callAgentFunction` / `agentFunctionResponse`（pending、超时、取消）已提供基础实现；已引入官方 A2UI v1.0 schema、Basic Catalog 验证 schema 与 selected 官方夹具；入站/出站基础 envelope、Demo 117 个组件通过官方验证 schema、严格运行时校验通过 Button/Tabs catalog-aware 夹具。完整官方 JSON Schema 严格模式（其余 Catalog 约束与全部 conformance 用例）、自定义 Catalog 注册与 codegen 尚未完成；见 [`10-implementation-status.md`](10-implementation-status.md)。
 2. **真机未测**：模拟器已通过两端核心 E2E，但真机 WebView/基础库版本差异仍需验证，特别是 CSS 变量继承、mask 图标与安全区。
 3. **媒体组件**：Demo 未放置远程媒体；需要在宿主配置合法域名/权限后补测。
 4. **包体积/性能**：本轮未记录小程序包体积与首屏耗时。

@@ -200,7 +200,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 | 验证项 | 结果 |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 27/27 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议、官方 schema） |
+| `node --test tests/*.test.mjs` | ✅ 28/28 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议、官方 schema 与 Catalog-aware 校验） |
 | Demo `vue-tsc --noEmit` | ✅ 通过（`npm run type-check`） |
 | App-Vue 生产构建 `build:app` | ✅ `DONE Build complete.`（HBuilderX / 真机运行时待验证） |
 | VitePress 双语文档站 `npm run docs:build` | ✅ 构建通过（GitHub Pages workflow 已配置） |
