@@ -250,7 +250,7 @@ Both platforms passed:
 - Component JSON graph resolves recursively with no missing component files.
 - `a2ui-node` `usingComponents` includes all 18 child components and self-reference:
   - WeChat: `"a2ui-node": "./a2ui-node"` (`node-modules/@keliyxyz/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
-  - Alipay: `"a2ui-node": "./a2ui-node"` (`node-modules/npm-scope-licat/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
+  - Alipay: `"a2ui-node": "./a2ui-node"` (`node-modules/npm-scope-keliyxyz/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
 - WXML/AXML contains `<a2ui-node>` recursive tags; `a2ui-modal`'s `trigger`/`content` produce `<view slot="trigger">` / `<view slot="content">` on both platforms.
 - Card output contains the real `a2ui-card-highlight` element style (no `::before` dependency); component CSS contains `--a2ui-color-*` tokens.
 - `a2ui-icon` compiled output keeps `-webkit-mask-image:url(` and has no `WebkitMaskImage` object key that would lose the prefix.
@@ -266,7 +266,7 @@ npm pack --dry-run --json
 
 - Package: `@keliyxyz/uni-app-a2ui@0.1.2`
 - File count: 54 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 16 screenshots used by README and `lib/i18n.js`)
-- Tarball size: 2,408,690 bytes (about 2.41 MB); unpacked size: 2,645,081 bytes (about 2.65 MB)
+- Tarball size: 2,408,942 bytes (about 2.41 MB); unpacked size: 2,645,714 bytes (about 2.65 MB)
 - Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (16 screenshots including media / full-catalog / real-LLM captures), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
 - Excluded: `examples/`, `tests/`, `scripts/`, `node_modules/`
 - Root `devDependencies` (`puppeteer-core`, `miniprogram-automator`) are only for verification scripts and are not packed.
