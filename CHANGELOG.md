@@ -2,9 +2,13 @@
 
 简体中文 | [English](CHANGELOG.en.md)
 
+## 0.1.2
+
+- 已以 `@keliyxyz/uni-app-a2ui@0.1.2` 发布至 npm 公共注册表（`latest`）；修正 README 中的版本号、发布状态与安装说明，Demo/文档状态同步更新；功能与 `0.1.1` 一致。
+
 ## 0.1.1
 
-- npm 包作用域调整为 `@keliyxyz/uni-app-a2ui`（新 npm 账号 `keliyxyz`）；当前版本尚未重新发布上架。
+- npm 包作用域调整为 `@keliyxyz/uni-app-a2ui`（新 npm 账号 `keliyxyz`）。
 
 ### Added
 

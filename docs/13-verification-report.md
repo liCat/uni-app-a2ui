@@ -3,7 +3,7 @@
 [简体中文](13-verification-report.md) | [English](en/13-verification-report.md)
 
 > 本报告只记录**实际执行并得到结果**的验证。  
-> 对应版本：`@keliyxyz/uni-app-a2ui@0.1.1`（npm 尚未发布上架，发布已暂停）
+> 对应验证版本：`@keliyxyz/uni-app-a2ui@0.1.1`；npm 最新发布：`@keliyxyz/uni-app-a2ui@0.1.2`（仅修正文档与发布元数据，功能一致）
 > 对应代码：`/Users/keli/Documents/a2ui/union-app-a2ui`
 
 ## 1. 结论摘要

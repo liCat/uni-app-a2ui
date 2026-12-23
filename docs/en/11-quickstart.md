@@ -5,7 +5,7 @@ English | [简体中文](../11-quickstart.md)
 > Version: `@keliyxyz/uni-app-a2ui@0.1.0` (uni-app Vue 3 + Vite)
 > Updated: 2026-12-23
 > Package: `@keliyxyz/uni-app-a2ui`
-> Distribution status: locally packed with `npm pack` and verified in a clean project; **not yet published to the public npm registry**. To publish with an authorized account, run `npm publish` from the repository root.
+> Distribution status: published on the public npm registry; latest version `@keliyxyz/uni-app-a2ui@0.1.2`, installable with `npm install @keliyxyz/uni-app-a2ui`.
 
 ## 1. Requirements
 

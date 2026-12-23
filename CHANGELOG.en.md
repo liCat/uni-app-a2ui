@@ -2,9 +2,13 @@
 
 English | [简体中文](CHANGELOG.md)
 
+## 0.1.2
+
+- Published `@keliyxyz/uni-app-a2ui@0.1.2` to the public npm registry (`latest`); corrected the README version, release status and installation notes, and synced demo/docs status. Functionality is identical to `0.1.1`.
+
 ## 0.1.1
 
-- npm package scope switched to `@keliyxyz/uni-app-a2ui` (new npm account `keliyxyz`); this version is not yet republished on the registry.
+- npm package scope switched to `@keliyxyz/uni-app-a2ui` (new npm account `keliyxyz`).
 
 ### Added
 

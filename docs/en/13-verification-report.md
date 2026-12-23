@@ -3,7 +3,7 @@
 English | [简体中文](../13-verification-report.md)
 
 > This report records only verification that was actually executed and observed.  
-> Version: `@keliyxyz/uni-app-a2ui@0.1.1` (not yet published on npm; release paused)
+> Verified version: `@keliyxyz/uni-app-a2ui@0.1.1`; latest npm release: `@keliyxyz/uni-app-a2ui@0.1.2` (docs and publish metadata only; functionality unchanged)
 > Code: `/Users/keli/Documents/a2ui/union-app-a2ui`
 
 ## 1. Summary

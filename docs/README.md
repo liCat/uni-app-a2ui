@@ -11,7 +11,7 @@
 
 - 代码已落地：纯 JS 协议内核（18 组件 + 14 函数 + JSON Pointer + `formatString` + `@checks` + 异步 Agent 函数基础）、Theme Token 系统（云境蓝 / 松石青 / 曜石黑）、组件内置文案 i18n（zh-CN / en-US）、uni-app Vue 3 Demo（主题切换、圆角预设、Token 复制、场景、组件画廊、预约表单 + 离线模拟 Agent）。
 - 已通过：`node --test` 28/28（含官方 A2UI v1.0 schema 与 Catalog-aware 校验测试）；Demo `vue-tsc --noEmit`；H5 生产构建与无头 Chrome 交互验收（主题/Modal/Tabs/输入/校验/action 回写/重置）；微信与支付宝小程序生产构建；App-Vue 生产构建；双端构建产物递归节点自注册与 18 组件依赖图静态检查；**微信开发者工具模拟器**真实运行时验收（0.1.1 重新验证：三套主题、List/Tabs/Modal/TextField/ChoicePicker/DateTimeInput/Slider/CheckBox/提交回写/重置）；**支付宝小程序模拟器**真实运行时验收（0.1.0 基线：官方 `minicli simulator dom` 真实 tap/fill）；VitePress 双语文档站构建；0.1.1 `npm pack` 50 文件并在干净项目安装后双端构建成功。
-- 未完成/后续：iOS/Android 真机与人工物理触摸未测（App-Vue 仅完成生产构建）；支付宝原生 picker 与 Slider 拖动的自动化覆盖有限；`uni_modules` 发布包、完整官方 JSON Schema 严格模式与自定义 Catalog codegen 留待后续；npm 新作用域下尚未发布（发布已暂停）；支付宝 Demo 占位 AppID `2021000000000000` 需在发布前替换。详见 [`13-verification-report.md`](13-verification-report.md)。
+- 未完成/后续：iOS/Android 真机与人工物理触摸未测（App-Vue 仅完成生产构建）；支付宝原生 picker 与 Slider 拖动的自动化覆盖有限；`uni_modules` 发布包、完整官方 JSON Schema 严格模式与自定义 Catalog codegen 留待后续；npm 已发布 `@keliyxyz/uni-app-a2ui@0.1.2`；支付宝 Demo 占位 AppID `2021000000000000` 需在发布前替换。详见 [`13-verification-report.md`](13-verification-report.md)。
 - 关键接入修正：easycom 统一为 `^a2ui-(.*)` → `@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`；组件已移至 `components/a2ui-*`（不再有 `internal/`），递归节点在双端产物中自动注册 `"a2ui-node": "./a2ui-node"`。
 
 ## 1. 结论先行

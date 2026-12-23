@@ -5,7 +5,7 @@
 > 适用版本：`@keliyxyz/uni-app-a2ui@0.1.0`（uni-app Vue 3 + Vite）
 > 更新日期：2026-12-23
 > 主包名：`@keliyxyz/uni-app-a2ui`
-> 当前分发状态：已通过 `npm pack` 本地打包与干净项目安装验证；**尚未发布到公共 npm registry**。如需在具备权限的账号下发布，在仓库根目录执行 `npm publish`。
+> 当前分发状态：已发布至 npm 公共注册表，最新版本 `@keliyxyz/uni-app-a2ui@0.1.2`；可通过 `npm install @keliyxyz/uni-app-a2ui` 安装。
 
 ## 1. 环境要求
 

@@ -23,7 +23,7 @@ English | [简体中文](../README.md)
 | App-Vue | Production build passed; HBuilderX / real-device runtime pending |
 | Tests | 28/28 (`node --test tests/*.test.mjs`, including official A2UI v1.0 schemas and catalog-aware validation) + `vue-tsc --noEmit` |
 | Docs | Bilingual docs live in `docs/` and build with VitePress (`npm run docs:build`) |
-| Packaging | 0.1.1 `npm pack` tarball (50 files) installs and rebuilds both mini programs in a clean project; 0.1.1 is pending npm publication |
+| Packaging | 0.1.1 `npm pack` tarball (50 files) installs and rebuilds both mini programs in a clean project; 0.1.2 is published on npm as `@keliyxyz/uni-app-a2ui` |
 | Not yet done | iOS/Android real-device and physical-touch verification; `uni_modules` package; full official JSON Schema strict mode and custom Catalog codegen |
 
 Full evidence is in [the verification report](13-verification-report.md), with machine-readable results in [`../evidence/`](../evidence/) and screenshots in [`../assets/`](../assets/).

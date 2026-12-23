@@ -7,7 +7,7 @@ An A2UI v1.0 renderer and component library for **uni-app (Vue 3)**. It renders 
 - npm package: `@keliyxyz/uni-app-a2ui`
 - Repository: <https://github.com/liCat/uni-app-a2ui>
 - Protocol target: A2UI v1.0 (Basic Catalog: 18 components / 14 catalog functions + `@index`)
-- Current version: `0.1.1` (iterating)
+- Current version: `0.1.2` (published on npm, iterating)
 
 ## Screenshots
 
@@ -66,7 +66,7 @@ Detailed bilingual documentation now lives inside this repository under `docs/`,
 
 ## Installation and Setup
 
-> The npm package is now named `@keliyxyz/uni-app-a2ui`; v0.1.1 is **not yet published** on the public npm registry. The install command below will work once it is released (see below for local/source usage in the meantime).
+> v0.1.2 is published on the public npm registry as `@keliyxyz/uni-app-a2ui`. Install:
 
 ```bash
 npm install @keliyxyz/uni-app-a2ui
@@ -177,7 +177,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), containing CSS variables for all three presets and `.a2ui-theme-*` classes. Every CSS variable used by components has a default fallback; Agent messages cannot inject arbitrary colors or CSS strings.
 
-## A2UI Support Scope (v0.1.1)
+## A2UI Support Scope (v0.1.2)
 
 | Capability | Status |
 | --- | --- |
