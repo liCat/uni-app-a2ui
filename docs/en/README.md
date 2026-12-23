@@ -4,10 +4,10 @@ English | [简体中文](../README.md)
 
 > Protocol baseline: A2UI **v1.0**
 > Repository: <https://github.com/liCat/uni-app-a2ui>
-> Package: `@licat/uni-app-a2ui@0.1.0`
+> Package: `@keliyxyz/uni-app-a2ui@0.1.0`
 > Last updated: 2026-12-23
 
-`@licat/uni-app-a2ui` is an A2UI v1.0 renderer and component library for **uni-app (Vue 3)**, built for H5, WeChat Mini Program and Alipay Mini Program (Alipay is a Tier A platform alongside H5, WeChat and App-Vue). It renders native interfaces from declarative A2UI messages, with a restrained and versatile Theme Token system for deep host customization.
+`@keliyxyz/uni-app-a2ui` is an A2UI v1.0 renderer and component library for **uni-app (Vue 3)**, built for H5, WeChat Mini Program and Alipay Mini Program (Alipay is a Tier A platform alongside H5, WeChat and App-Vue). It renders native interfaces from declarative A2UI messages, with a restrained and versatile Theme Token system for deep host customization.
 
 ## Current Snapshot
 
@@ -61,7 +61,7 @@ See the [Quickstart](11-quickstart.md) for installation in an existing uni-app p
 
 ## Important Notes
 
-- **easycom rule**: use `^a2ui-(.*)` → `@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`. Do not map only `a2ui-surface`: the recursive `a2ui-node` must resolve through the same rule so the compiler writes its self-registration into `usingComponents`.
+- **easycom rule**: use `^a2ui-(.*)` → `@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`. Do not map only `a2ui-surface`: the recursive `a2ui-node` must resolve through the same rule so the compiler writes its self-registration into `usingComponents`.
 - **npm status**: v0.1.0 has been packed and verified as a local tarball; it has not been published to the public npm registry yet.
 - **Alipay AppID**: the demo uses placeholder `2021000000000000` for local simulator verification. Replace it with an authorized Alipay Mini Program AppID before publishing or real-device preview.
 - **Verification boundaries**: WeChat simulator verification drives compiled event handlers in the real AppService and captures screenshots; Alipay uses official `minicli simulator dom` real tap/fill input. Neither replaces iOS/Android real-device and manual touch testing.

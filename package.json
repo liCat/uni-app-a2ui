@@ -1,5 +1,5 @@
 {
-  "name": "@licat/uni-app-a2ui",
+  "name": "@keliyxyz/uni-app-a2ui",
   "version": "0.1.1",
   "description": "A themeable A2UI v1.0 renderer and component library for uni-app (Vue 3, WeChat & Alipay mini programs, H5).",
   "type": "module",

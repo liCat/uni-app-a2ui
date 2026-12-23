@@ -2,9 +2,9 @@
 
 [简体中文](11-quickstart.md) | [English](en/11-quickstart.md)
 
-> 适用版本：`@licat/uni-app-a2ui@0.1.0`（uni-app Vue 3 + Vite）  
-> 更新日期：2026-12-23  
-> 主包名：`@licat/uni-app-a2ui`  
+> 适用版本：`@keliyxyz/uni-app-a2ui@0.1.0`（uni-app Vue 3 + Vite）
+> 更新日期：2026-12-23
+> 主包名：`@keliyxyz/uni-app-a2ui`
 > 当前分发状态：已通过 `npm pack` 本地打包与干净项目安装验证；**尚未发布到公共 npm registry**。如需在具备权限的账号下发布，在仓库根目录执行 `npm publish`。
 
 ## 1. 环境要求
@@ -19,7 +19,7 @@
 ### 2.1 发布后（推荐）
 
 ```bash
-npm install @licat/uni-app-a2ui
+npm install @keliyxyz/uni-app-a2ui
 ```
 
 ### 2.2 本地 tarball（本轮已验证方式）
@@ -42,7 +42,7 @@ npm install /tmp/a2ui-pack/licat-uni-app-a2ui-0.1.0.tgz
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+      "^a2ui-(.*)": "@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
     }
   }
 }
@@ -67,7 +67,7 @@ npm install /tmp/a2ui-pack/licat-uni-app-a2ui-0.1.0.tgz
 
 <script setup>
 import { computed, onBeforeUnmount } from 'vue'
-import { createA2uiSession, createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createA2uiSession, createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const session = createA2uiSession({ locale: 'zh-CN' }) // 组件内置文案支持 'zh-CN'（默认）/ 'en-US'
 const activeTheme = createTheme('aurora')
@@ -181,7 +181,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ## 6. 主题定制（速览）
 
 ```js
-import { createTheme } from '@licat/uni-app-a2ui'
+import { createTheme } from '@keliyxyz/uni-app-a2ui'
 
 const theme = createTheme({
   color: { primary: '#0f766e', background: '#f1f7f4', surface: '#ffffff' },

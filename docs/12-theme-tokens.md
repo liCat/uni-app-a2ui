@@ -24,7 +24,7 @@
 切换方式：
 
 ```js
-import { createTheme } from '@licat/uni-app-a2ui'
+import { createTheme } from '@keliyxyz/uni-app-a2ui'
 
 createTheme('aurora')
 createTheme('jade')
@@ -143,7 +143,7 @@ Demo 的顶栏主题面板演示了运行时切换：同时改变页面 wrapper 
 
 ```js
 import { computed } from 'vue'
-import { createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const theme = createTheme({
   color: { primary: '#0f766e', background: '#f1f7f4', surface: '#ffffff' }
@@ -174,7 +174,7 @@ const pageStyle = computed(() => themeToCssVars(theme))
 
 ```css
 /* H5 / 构建工具可导入；小程序可复制到 app.wxss/acss 或使用 themeToCssVars 绑定 style */
-@import "@licat/uni-app-a2ui/theme/tokens.css";
+@import "@keliyxyz/uni-app-a2ui/theme/tokens.css";
 ```
 
 文件中包含 `:root, .a2ui-theme-aurora`、`.a2ui-theme-jade`、`.a2ui-theme-midnight`。若宿主使用该类名，请确保在页面根节点添加对应 class。

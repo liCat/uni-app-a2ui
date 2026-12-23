@@ -2,9 +2,9 @@
 
 English | [简体中文](../11-quickstart.md)
 
-> Version: `@licat/uni-app-a2ui@0.1.0` (uni-app Vue 3 + Vite)
+> Version: `@keliyxyz/uni-app-a2ui@0.1.0` (uni-app Vue 3 + Vite)
 > Updated: 2026-12-23
-> Package: `@licat/uni-app-a2ui`
+> Package: `@keliyxyz/uni-app-a2ui`
 > Distribution status: locally packed with `npm pack` and verified in a clean project; **not yet published to the public npm registry**. To publish with an authorized account, run `npm publish` from the repository root.
 
 ## 1. Requirements
@@ -19,7 +19,7 @@ English | [简体中文](../11-quickstart.md)
 ### 2.1 After publishing (recommended)
 
 ```bash
-npm install @licat/uni-app-a2ui
+npm install @keliyxyz/uni-app-a2ui
 ```
 
 ### 2.2 Local tarball (verified method for this release)
@@ -42,7 +42,7 @@ In `src/pages.json`:
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+      "^a2ui-(.*)": "@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
     }
   }
 }
@@ -67,7 +67,7 @@ Key points:
 
 <script setup>
 import { computed, onBeforeUnmount } from 'vue'
-import { createA2uiSession, createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createA2uiSession, createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const session = createA2uiSession({ locale: 'zh-CN' }) // Built-in copy supports 'zh-CN' (default) and 'en-US'
 const activeTheme = createTheme('aurora')
@@ -181,7 +181,7 @@ Demo contents:
 ## 6. Theme Customization (Quick View)
 
 ```js
-import { createTheme } from '@licat/uni-app-a2ui'
+import { createTheme } from '@keliyxyz/uni-app-a2ui'
 
 const theme = createTheme({
   color: { primary: '#0f766e', background: '#f1f7f4', surface: '#ffffff' },

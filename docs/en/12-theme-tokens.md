@@ -24,7 +24,7 @@ English | [简体中文](../12-theme-tokens.md)
 Switching:
 
 ```js
-import { createTheme } from '@licat/uni-app-a2ui'
+import { createTheme } from '@keliyxyz/uni-app-a2ui'
 
 createTheme('aurora')
 createTheme('jade')
@@ -143,7 +143,7 @@ Internally it is normalized with `createTheme()`. `a2ui-surface` binds `themeToC
 
 ```js
 import { computed } from 'vue'
-import { createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const theme = createTheme({
   color: { primary: '#0f766e', background: '#f1f7f4', surface: '#ffffff' }
@@ -174,7 +174,7 @@ const pageStyle = computed(() => themeToCssVars(theme))
 
 ```css
 /* H5/build tools can import this; mini programs can copy it into app.wxss/acss or bind themeToCssVars to style */
-@import "@licat/uni-app-a2ui/theme/tokens.css";
+@import "@keliyxyz/uni-app-a2ui/theme/tokens.css";
 ```
 
 It contains `:root, .a2ui-theme-aurora`, `.a2ui-theme-jade` and `.a2ui-theme-midnight`. If using those classes, add the matching class to the page root.

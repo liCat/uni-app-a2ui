@@ -393,7 +393,7 @@ export const SHOWCASE_COMPONENTS = [
   },
   { id: 'bookingResetLabel', component: 'Text', text: '重置表单' },
   { id: 'bookingStatus', component: 'Text', text: path('/booking/status'), variant: 'caption' },
-  { id: 'privacyNote', component: 'Text', text: '本页面完全离线运行，用于验证 @licat/uni-app-a2ui 的组件、主题 Token 与交互能力。', variant: 'caption' }
+  { id: 'privacyNote', component: 'Text', text: '本页面完全离线运行，用于验证 @keliyxyz/uni-app-a2ui 的组件、主题 Token 与交互能力。', variant: 'caption' }
 ]
 
 export function createShowcaseMessages() {

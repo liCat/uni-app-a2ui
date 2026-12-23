@@ -3,7 +3,7 @@
 English | [简体中文](../13-verification-report.md)
 
 > This report records only verification that was actually executed and observed.  
-> Version: `@licat/uni-app-a2ui@0.1.1` (npm currently has `0.1.0`; `0.1.1` is pending publication)  
+> Version: `@keliyxyz/uni-app-a2ui@0.1.1` (not yet published on npm; release paused)
 > Code: `/Users/keli/Documents/a2ui/union-app-a2ui`
 
 ## 1. Summary
@@ -239,7 +239,7 @@ Both platforms passed:
 - Page `usingComponents["a2ui-surface"]` targets have all `.json/.js/.wxml|.axml/.wxss|.acss` files.
 - Component JSON graph resolves recursively with no missing component files.
 - `a2ui-node` `usingComponents` includes all 18 child components and self-reference:
-  - WeChat: `"a2ui-node": "./a2ui-node"` (`node-modules/@licat/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
+  - WeChat: `"a2ui-node": "./a2ui-node"` (`node-modules/@keliyxyz/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
   - Alipay: `"a2ui-node": "./a2ui-node"` (`node-modules/npm-scope-licat/uni-app-a2ui/components/a2ui-node/a2ui-node.json`)
 - WXML/AXML contains `<a2ui-node>` recursive tags; `a2ui-modal`'s `trigger`/`content` produce `<view slot="trigger">` / `<view slot="content">` on both platforms.
 - Card output contains the real `a2ui-card-highlight` element style (no `::before` dependency); component CSS contains `--a2ui-color-*` tokens.
@@ -254,7 +254,7 @@ Both platforms passed:
 npm pack --dry-run --json
 ```
 
-- Package: `@licat/uni-app-a2ui@0.1.1`
+- Package: `@keliyxyz/uni-app-a2ui@0.1.1`
 - File count: 50 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 12 verification screenshots embedded in README and `lib/i18n.js`)
 - Tarball size: 1,650,128 bytes (about 1.65 MB); unpacked size: 1,859,776 bytes (about 1.86 MB)
 - Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (12 screenshots), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
@@ -265,7 +265,7 @@ npm pack --dry-run --json
 
 1. `npm pack --pack-destination /tmp/a2ui-pack-011` produced `licat-uni-app-a2ui-0.1.1.tgz`.
 2. Demo source (without `node_modules`/`dist`) was copied to `/tmp/a2ui-consumer-011`, with dependency `file:/tmp/a2ui-pack-011/licat-uni-app-a2ui-0.1.1.tgz`.
-3. `npm install`: 650 packages installed; `node_modules/@licat/uni-app-a2ui` was a real directory (not a symlink).
+3. `npm install`: 650 packages installed; `node_modules/@keliyxyz/uni-app-a2ui` was a real directory (not a symlink).
 4. `npm run build:mp-weixin`: `DONE Build complete.`; output `a2ui-node.json` contains `"a2ui-node": "./a2ui-node"`.
 5. `npm run build:mp-alipay`: `DONE Build complete.`; output `a2ui-node.json` contains `"a2ui-node": "./a2ui-node"`.
 

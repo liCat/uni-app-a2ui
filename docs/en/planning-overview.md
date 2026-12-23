@@ -32,7 +32,7 @@ Source: [03 技术架构设计](../03-architecture-design.md)
 - **Theme and styling**: all visual values come from Theme Tokens; Agent messages cannot inject arbitrary styles.
 - **Host boundary**: transport is an interface (`session.ingest` in, `session.onOutbound` out); host capabilities such as URL opening are explicit callbacks.
 - **Packaging**: npm is the primary distribution channel; `uni_modules` is an equal long-term channel, generated from the same source and version.
-- Planned package split (working names): core, basic catalog, uni-app renderer and CLI. The current v0.1.0 ships one package, `@licat/uni-app-a2ui`.
+- Planned package split (working names): core, basic catalog, uni-app renderer and CLI. The current v0.1.0 ships one package, `@keliyxyz/uni-app-a2ui`.
 
 ## 04 — Basic Catalog Component and Function Matrix
 

@@ -1,7 +1,7 @@
 # uni-app-a2ui 技术架构设计（v1.0 规划稿）
 
-> 状态：规划稿，供 M0 评审；组件库 npm 主包名已确认为 `@licat/uni-app-a2ui`；内部拆分包名、组件前缀、配置字段名仍为工作名，M0 结束后冻结到 ADR。  
-> 协议目标：A2UI v1.0 + 官方 Basic Catalog v1.0。  
+> 状态：规划稿，供 M0 评审；组件库 npm 主包名已确认为 `@keliyxyz/uni-app-a2ui`；内部拆分包名、组件前缀、配置字段名仍为工作名，M0 结束后冻结到 ADR。
+> 协议目标：A2UI v1.0 + 官方 Basic Catalog v1.0。
 > 设计原则：协议正确优先、跨端可运行、零任意代码执行、可替换传输、可替换主题、可按需扩展组件。
 
 ## 1. 设计目标与非目标
@@ -66,11 +66,11 @@
 
 ## 4. 包与目录设计
 
-> 主包名 `@licat/uni-app-a2ui` 已确认；内部包工作名 `@licat/uni-app-a2ui-*` 仍需 M0 查重并确认公开可发布性，同时冻结插件 ID。npm 与 `uni_modules` 的发布细则见 [08 npm 发布与社区分发方案](08-npm-distribution-plan.md)。
+> 主包名 `@keliyxyz/uni-app-a2ui` 已确认；内部包工作名 `@keliyxyz/uni-app-a2ui-*` 仍需 M0 查重并确认公开可发布性，同时冻结插件 ID。npm 与 `uni_modules` 的发布细则见 [08 npm 发布与社区分发方案](08-npm-distribution-plan.md)。
 
 ```text
 packages/
-  core/                         # npm: @licat/uni-app-a2ui-core（工作名）
+  core/                         # npm: @keliyxyz/uni-app-a2ui-core（工作名）
     src/
       protocol/v1_0/       # 消息类型、解析、信封校验、版本常量
       catalog/             # Catalog 注册、组件/函数定义、UAX #31、父子和限额
@@ -80,13 +80,13 @@ packages/
       session/             # A2uiSession、出站队列、RPC 关联与超时、metadata
       errors/              # 标准错误码、结构化诊断、路径信息
       limits/              # 深度、大小、数量、超时产品默认值
-  catalog-basic/                # npm: @licat/uni-app-a2ui-catalog-basic（工作名）
+  catalog-basic/                # npm: @keliyxyz/uni-app-a2ui-catalog-basic（工作名）
     src/
       catalog.json         # 上游复制件 + 校验和（不改 catalogId）
       common_types.json
       functions/           # 14 个函数实现与 locale 数据接口
       registry.ts          # 组件/函数元数据、主题无关
-  renderer-uni-app/             # npm: @licat/uni-app-a2ui（主包，已确认；保留可被 uni-app 编译的 SFC 源文件 + 预构建 JS/CSS + 类型）
+  renderer-uni-app/             # npm: @keliyxyz/uni-app-a2ui（主包，已确认；保留可被 uni-app 编译的 SFC 源文件 + 预构建 JS/CSS + 类型）
     src/
       components/          # 对外的 a2ui-surface、a2ui-renderer 等 SFC
       internal/            # A2uiNode、生成的 A2uiDispatcher、A2uiMarkdown、A2uiIcon 等
@@ -94,7 +94,7 @@ packages/
       adapters/            # uni 平台能力适配器（H5/MP-Weixin/MP-Alipay/App）
       theme/               # tokens、默认 SCSS/CSS 变量、暗色预留
       registry/            # 注册表源与 build-time codegen 接口
-  cli/                          # npm: @licat/uni-app-a2ui-cli（工作名）
+  cli/                          # npm: @keliyxyz/uni-app-a2ui-cli（工作名）
     src/                   # a2ui register / a2ui codegen / a2ui sync-spec
 dist/npm/                      # npm 发布用 dist（按包生成，files 白名单控制，不含源码/测试/密钥）
 uni_modules/<authorId>-a2ui/   # uni_modules/插件市场用 dist（由同一 commit 与版本构建）
@@ -113,7 +113,7 @@ third_party/a2ui/          # 上游文件、LICENSE/NOTICE、SOURCE.lock
 
 - `packages/renderer-uni-app` 构建两份消费产物但共用同一源码与协议内核：npm 包把 `components/` 的 SFC 源文件（uni-app 编译器需要读取模板并做条件编译）与预构建 JS/CSS/类型一起发布到 `dist/npm`；`uni_modules` 产物把等价内容放入 `components/`、`js_sdk/`、`static/`。禁止手改其中一份，构建脚本负责生成与 diff 校验。
 - npm 包遵循 `exports`/`files`/`sideEffects` 最佳实践，`peerDependencies` 标注 Vue 3（`@dcloudio/uni-app` 是否为 peer 需 M0 按官方先例与安装实测决定）；scoped 包显式 `publishConfig.access=public`，发布前 `npm pack --dry-run`/tarball 列表检查。
-- 安装入口（主包名已确认；**2026-12-23 按实际 tarball 落地更新**）：`npm i @licat/uni-app-a2ui`，并在 `pages.json` 配置 `easycom.custom` 将 `^a2ui-(.*)` 映射到 `@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`；运行时 API 从包入口（`lib/index.js`）import。该映射已通过 `npm pack` tarball 在干净项目的微信/支付宝构建验证；内部组件不再有 `internal/` 目录，`a2ui-node` 依赖 easycom 规则由编译器写入自引用注册。
+- 安装入口（主包名已确认；**2026-12-23 按实际 tarball 落地更新**）：`npm i @keliyxyz/uni-app-a2ui`，并在 `pages.json` 配置 `easycom.custom` 将 `^a2ui-(.*)` 映射到 `@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`；运行时 API 从包入口（`lib/index.js`）import。该映射已通过 `npm pack` tarball 在干净项目的微信/支付宝构建验证；内部组件不再有 `internal/` 目录，`a2ui-node` 依赖 easycom 规则由编译器写入自引用注册。
 - 版本单一来源：所有 npm 包、`uni_modules` 产物、Git tag、CHANGELOG 共享同一个库版本；发布顺序由脚本自动处理（core → catalog-basic → uni-app → cli），避免半发布状态。
 
 ## 5. 协议内核（core）设计

@@ -1,13 +1,13 @@
-# @licat/uni-app-a2ui
+# @keliyxyz/uni-app-a2ui
 
 简体中文 | [English](README.en.md)
 
 为 **uni-app（Vue 3）** 打造的 A2UI v1.0 渲染器与组件库。它用声明式 A2UI 消息驱动 H5、微信小程序、支付宝小程序与 App-Vue 中的原生界面，自带一套克制、通用、大气的主题 Token 系统，并支持宿主深度定制主题。
 
-- npm 主包：`@licat/uni-app-a2ui`
+- npm 主包：`@keliyxyz/uni-app-a2ui`
 - 仓库：<https://github.com/liCat/uni-app-a2ui>
 - 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
-- 当前版本：`0.1.0`（MVP，持续迭代中）
+- 当前版本：`0.1.1`（持续迭代中）
 
 ## 界面预览
 
@@ -66,10 +66,10 @@
 
 ## 安装与接入
 
-> v0.1.0 已发布至 npm；后续版本由 GitHub Actions 使用 Trusted Publishing（OIDC）与 provenance 发布。安装：
+> npm 包名已切换为 `@keliyxyz/uni-app-a2ui`；v0.1.1 当前**尚未发布上架**，以下安装命令待发布完成后生效（离线/源码接入见后续说明）。
 
 ```bash
-npm install @licat/uni-app-a2ui
+npm install @keliyxyz/uni-app-a2ui
 ```
 
 在 `pages.json` 配置 easycom（组件的递归节点也通过同一规则解析，请勿只映射 surface）：
@@ -79,7 +79,7 @@ npm install @licat/uni-app-a2ui
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+      "^a2ui-(.*)": "@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
     }
   }
 }
@@ -96,7 +96,7 @@ npm install @licat/uni-app-a2ui
 ### 最小示例
 
 ```js
-import { createA2uiSession, createTheme } from '@licat/uni-app-a2ui'
+import { createA2uiSession, createTheme } from '@keliyxyz/uni-app-a2ui'
 
 const session = createA2uiSession({ locale: 'zh-CN' })
 
@@ -136,7 +136,7 @@ const activeTheme = createTheme('aurora')
 `theme` 可接受预设名、部分 Token 对象或 `{ key, overrides }`：
 
 ```js
-import { createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const brandTheme = createTheme({
   color: {
@@ -177,7 +177,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 亦提供静态样式表 [`theme/tokens.css`](theme/tokens.css)，包含三套预设的 CSS 变量与 `.a2ui-theme-*` 类名。组件内所有 CSS 变量都带默认回退值，Agent 无法向组件注入任意颜色或 CSS 字符串。
 
-## A2UI 支持范围（v0.1.0）
+## A2UI 支持范围（v0.1.1）
 
 | 能力 | 状态 |
 | --- | --- |

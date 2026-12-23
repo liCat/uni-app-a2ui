@@ -1,6 +1,6 @@
 # Contributing to uni-app-a2ui
 
-Thanks for helping improve `@licat/uni-app-a2ui`. Issues, bug reports, docs fixes and pull requests are welcome.
+Thanks for helping improve `@keliyxyz/uni-app-a2ui`. Issues, bug reports, docs fixes and pull requests are welcome.
 
 ## Development setup
 

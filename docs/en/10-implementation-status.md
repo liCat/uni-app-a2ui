@@ -4,7 +4,7 @@ English | [简体中文](../10-implementation-status.md)
 
 > Updated: 2026-12-23
 > Repository: `/Users/keli/Documents/a2ui/union-app-a2ui` (remote `git@github.com:liCat/uni-app-a2ui.git`)
-> Version: `@licat/uni-app-a2ui@0.1.0`
+> Version: `@keliyxyz/uni-app-a2ui@0.1.0`
 > Relationship to the plan: docs `01`–`09` are the research/planning baseline; this document and `11`, `12`, `13` record what is actually implemented and verified. The complete v1.0 scope planned in `01`–`09` is not all delivered; use this support matrix for the current version.
 
 ## 1. Summary

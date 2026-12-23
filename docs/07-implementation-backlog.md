@@ -158,7 +158,7 @@
 | D-01 | 仓库许可证保持 GPL-3.0 还是重许可为 Apache-2.0/MIT | 由权利人确认；重许可前不要引入需不同分发的代码 | Sponsor/权利人 | M0 Day 5 | ADR/README |
 | D-02 | Tier A/B/C 最终名单 | **已确认**：Tier A = H5/微信/支付宝/App-Vue（支付宝为 2026-12-22 用户要求，不得降级）；Tier B = 抖音/QQ/百度等，先做编译冒烟；Tier C 明确不支持 | Sponsor + Tech Lead | 已确认（2026-12-22）；B/C 细化 M0 Day 3 | README/路线图/09 文档 |
 | D-03 | 是否支持 Vue 2 | 不支持（v1.0） | Sponsor + Tech Lead | M0 Day 3 | ADR |
-| D-04 | npm scope/包名、作者 ID、插件 ID | npm 与 `uni_modules` 双轨一等、v1.0 均要发布；**组件库 npm 主包名已确认为 `@licat/uni-app-a2ui`**；内部拆分包工作名 `@licat/uni-app-a2ui-core`、`@licat/uni-app-a2ui-catalog-basic`、`@licat/uni-app-a2ui-cli`（M0 查重并确认公开可发布）；插件 ID 在 DCloud 确认作者 ID 后冻结 | Tech Lead | 主包名已确认；内部包名与插件 ID M0 Day 5 冻结 | ADR/package.json/08 文档 |
+| D-04 | npm scope/包名、作者 ID、插件 ID | npm 与 `uni_modules` 双轨一等、v1.0 均要发布；**组件库 npm 主包名已确认为 `@keliyxyz/uni-app-a2ui`**；内部拆分包工作名 `@keliyxyz/uni-app-a2ui-core`、`@keliyxyz/uni-app-a2ui-catalog-basic`、`@keliyxyz/uni-app-a2ui-cli`（M0 查重并确认公开可发布）；插件 ID 在 DCloud 确认作者 ID 后冻结 | Tech Lead | 主包名已确认；内部包名与插件 ID M0 Day 5 冻结 | ADR/package.json/08 文档 |
 | D-05 | 首个公开版本的 Catalog ID 命名 | 先预览 Catalog；只有通过完整矩阵后使用官方 Basic Catalog ID | Tech Lead + PO | M0 Day 5（G3 复核） | 04/README |
 | D-06 | 默认视觉与主题 tokens 范围/暗色是否进 v1 | 浅色完整、暗色预留；不绑定品牌 | Design + PO | M0 Day 5（M3-01 前复核） | Theming 文档 |
 | D-07 | Demo 是否包含真实模型服务 | 不包含；离线 Mock + 可选本地 mock server | PO | M0 Day 5 | README/Demo |

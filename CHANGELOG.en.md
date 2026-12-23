@@ -4,6 +4,8 @@ English | [简体中文](CHANGELOG.md)
 
 ## 0.1.1
 
+- npm package scope switched to `@keliyxyz/uni-app-a2ui` (new npm account `keliyxyz`); this version is not yet republished on the registry.
+
 ### Added
 
 - Built-in component i18n: `createMessages` / `MESSAGES` / `normalizeLocale`, supporting `zh-CN` (default) and `en-US`; `a2ui-surface` provides the dictionary from `session.locale`, so built-in hints, placeholders, accessibility labels and fallbacks are no longer hard-coded Chinese.
@@ -38,7 +40,7 @@ English | [简体中文](CHANGELOG.md)
 
 ### Added
 
-- Initial `@licat/uni-app-a2ui` implementation: A2UI v1.0 session core (`createA2uiSession`) supporting `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction` and outbound `action`.
+- Initial `@keliyxyz/uni-app-a2ui` implementation: A2UI v1.0 session core (`createA2uiSession`) supporting `createSurface`, `updateComponents`, `updateDataModel`, `deleteSurface`, `callRendererFunction` and outbound `action`.
 - 18 A2UI Basic Catalog components: Text, Image, Icon, Video, AudioPlayer, Row, Column, List, Card, Tabs, Modal, Divider, Button, TextField, CheckBox, ChoicePicker, Slider, DateTimeInput.
 - Static dispatch + self-referencing `a2ui-node` render tree; the compiled output registers the recursive component automatically for WeChat/Alipay mini-program builds.
 - RFC 6901 JSON Pointer, template List scopes, `@index`, and a `formatString` interpreter (no `eval` / `new Function`).

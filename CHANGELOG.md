@@ -4,6 +4,8 @@
 
 ## 0.1.1
 
+- npm 包作用域调整为 `@keliyxyz/uni-app-a2ui`（新 npm 账号 `keliyxyz`）；当前版本尚未重新发布上架。
+
 ### Added
 
 - 组件内置文案 i18n：`createMessages` / `MESSAGES` / `normalizeLocale`，支持 `zh-CN`（默认）与 `en-US`；`a2ui-surface` 通过 `session.locale` 注入文案，组件内置提示、占位符、无障碍标签与兜底提示不再硬编码中文。
@@ -38,7 +40,7 @@
 
 ### Added
 
-- `@licat/uni-app-a2ui` 初始实现：A2UI v1.0 会话内核（`createA2uiSession`），支持 `createSurface`、`updateComponents`、`updateDataModel`、`deleteSurface`、`callRendererFunction` 与出站 `action`。
+- `@keliyxyz/uni-app-a2ui` 初始实现：A2UI v1.0 会话内核（`createA2uiSession`），支持 `createSurface`、`updateComponents`、`updateDataModel`、`deleteSurface`、`callRendererFunction` 与出站 `action`。
 - 18 个 A2UI Basic Catalog 组件：Text、Image、Icon、Video、AudioPlayer、Row、Column、List、Card、Tabs、Modal、Divider、Button、TextField、CheckBox、ChoicePicker、Slider、DateTimeInput。
 - 静态分发 + 自引用 `a2ui-node` 渲染树；编译产物自动注册递归组件，可在微信/支付宝小程序构建中解析。
 - RFC 6901 JSON Pointer、模板 List 作用域、`@index`、`formatString` 解释器（无 `eval`/`new Function`）。

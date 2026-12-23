@@ -111,7 +111,7 @@
 **对本项目的决定（建议）**
 
 - **双轨一等分发**：npm 与 `uni_modules` 同源码、同版本、同发布门禁；npm 不是“以后再说”的实验项，两个渠道都是 v1.0 GA 的必选产物。详细方案见 [08 npm 发布与社区分发方案](08-npm-distribution-plan.md)。
-- **npm 分发形态**：组件库主包已确认为 `@licat/uni-app-a2ui`；内部拆分工作名为 `@licat/uni-app-a2ui-core`、`@licat/uni-app-a2ui-catalog-basic`、`@licat/uni-app-a2ui-cli`（M0 查重并确认公开可发布）。主包保留 uni-app 编译所需的 SFC 源码、预编译 JS、样式与类型声明，通过 `easycom.custom` 接入（目标用法，M0-06 以真实 tarball 验证后写入 README）。
+- **npm 分发形态**：组件库主包已确认为 `@keliyxyz/uni-app-a2ui`；内部拆分工作名为 `@keliyxyz/uni-app-a2ui-core`、`@keliyxyz/uni-app-a2ui-catalog-basic`、`@keliyxyz/uni-app-a2ui-cli`（M0 查重并确认公开可发布）。主包保留 uni-app 编译所需的 SFC 源码、预编译 JS、样式与类型声明，通过 `easycom.custom` 接入（目标用法，M0-06 以真实 tarball 验证后写入 README）。
 - **`uni_modules` 分发形态**：`uni_modules/<authorId>-a2ui/`，内部：
   - `components/a2ui-surface/a2ui-surface.vue`、`components/a2ui-renderer/a2ui-renderer.vue` 等对外 easycom 组件；
   - `js_sdk/` 内为预构建的纯 JS 运行时（对 HBuilderX 用户不强依赖 TS 编译配置）；

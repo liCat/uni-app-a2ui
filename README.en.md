@@ -1,13 +1,13 @@
-# @licat/uni-app-a2ui
+# @keliyxyz/uni-app-a2ui
 
 English | [简体中文](README.md)
 
 An A2UI v1.0 renderer and component library for **uni-app (Vue 3)**. It renders native interfaces on H5, WeChat Mini Program, Alipay Mini Program and App-Vue from declarative A2UI messages, with a restrained, versatile and polished Theme Token system that hosts can customize deeply.
 
-- npm package: `@licat/uni-app-a2ui`
+- npm package: `@keliyxyz/uni-app-a2ui`
 - Repository: <https://github.com/liCat/uni-app-a2ui>
 - Protocol target: A2UI v1.0 (Basic Catalog: 18 components / 14 catalog functions + `@index`)
-- Current version: `0.1.0` (MVP, iterating)
+- Current version: `0.1.1` (iterating)
 
 ## Screenshots
 
@@ -66,10 +66,10 @@ Detailed bilingual documentation now lives inside this repository under `docs/`,
 
 ## Installation and Setup
 
-> v0.1.0 is published on npm; future releases are published by GitHub Actions with Trusted Publishing (OIDC) and provenance. Install:
+> The npm package is now named `@keliyxyz/uni-app-a2ui`; v0.1.1 is **not yet published** on the public npm registry. The install command below will work once it is released (see below for local/source usage in the meantime).
 
 ```bash
-npm install @licat/uni-app-a2ui
+npm install @keliyxyz/uni-app-a2ui
 ```
 
 Configure easycom in `pages.json` (the recursive node must resolve through the same rule; do not map only the surface component):
@@ -79,7 +79,7 @@ Configure easycom in `pages.json` (the recursive node must resolve through the s
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+      "^a2ui-(.*)": "@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
     }
   }
 }
@@ -96,7 +96,7 @@ Use it in a page:
 ### Minimal Example
 
 ```js
-import { createA2uiSession, createTheme } from '@licat/uni-app-a2ui'
+import { createA2uiSession, createTheme } from '@keliyxyz/uni-app-a2ui'
 
 const session = createA2uiSession({ locale: 'zh-CN' })
 
@@ -136,7 +136,7 @@ Hosts receive `action` / `functionResponse` via `session.onOutbound((envelope, m
 `theme` accepts a preset name, a partial tokens object or `{ key, overrides }`:
 
 ```js
-import { createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 
 const brandTheme = createTheme({
   color: {
@@ -177,7 +177,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 A static stylesheet is also provided at [`theme/tokens.css`](theme/tokens.css), containing CSS variables for all three presets and `.a2ui-theme-*` classes. Every CSS variable used by components has a default fallback; Agent messages cannot inject arbitrary colors or CSS strings.
 
-## A2UI Support Scope (v0.1.0)
+## A2UI Support Scope (v0.1.1)
 
 | Capability | Status |
 | --- | --- |

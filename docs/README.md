@@ -11,8 +11,8 @@
 
 - 代码已落地：纯 JS 协议内核（18 组件 + 14 函数 + JSON Pointer + `formatString` + `@checks` + 异步 Agent 函数基础）、Theme Token 系统（云境蓝 / 松石青 / 曜石黑）、组件内置文案 i18n（zh-CN / en-US）、uni-app Vue 3 Demo（主题切换、圆角预设、Token 复制、场景、组件画廊、预约表单 + 离线模拟 Agent）。
 - 已通过：`node --test` 28/28（含官方 A2UI v1.0 schema 与 Catalog-aware 校验测试）；Demo `vue-tsc --noEmit`；H5 生产构建与无头 Chrome 交互验收（主题/Modal/Tabs/输入/校验/action 回写/重置）；微信与支付宝小程序生产构建；App-Vue 生产构建；双端构建产物递归节点自注册与 18 组件依赖图静态检查；**微信开发者工具模拟器**真实运行时验收（0.1.1 重新验证：三套主题、List/Tabs/Modal/TextField/ChoicePicker/DateTimeInput/Slider/CheckBox/提交回写/重置）；**支付宝小程序模拟器**真实运行时验收（0.1.0 基线：官方 `minicli simulator dom` 真实 tap/fill）；VitePress 双语文档站构建；0.1.1 `npm pack` 50 文件并在干净项目安装后双端构建成功。
-- 未完成/后续：iOS/Android 真机与人工物理触摸未测（App-Vue 仅完成生产构建）；支付宝原生 picker 与 Slider 拖动的自动化覆盖有限；`uni_modules` 发布包、完整官方 JSON Schema 严格模式与自定义 Catalog codegen 留待后续；npm 上 0.0.0-stage 占位版本待删除、0.1.1 待发布；支付宝 Demo 占位 AppID `2021000000000000` 需在发布前替换。详见 [`13-verification-report.md`](13-verification-report.md)。
-- 关键接入修正：easycom 统一为 `^a2ui-(.*)` → `@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`；组件已移至 `components/a2ui-*`（不再有 `internal/`），递归节点在双端产物中自动注册 `"a2ui-node": "./a2ui-node"`。
+- 未完成/后续：iOS/Android 真机与人工物理触摸未测（App-Vue 仅完成生产构建）；支付宝原生 picker 与 Slider 拖动的自动化覆盖有限；`uni_modules` 发布包、完整官方 JSON Schema 严格模式与自定义 Catalog codegen 留待后续；npm 新作用域下尚未发布（发布已暂停）；支付宝 Demo 占位 AppID `2021000000000000` 需在发布前替换。详见 [`13-verification-report.md`](13-verification-report.md)。
+- 关键接入修正：easycom 统一为 `^a2ui-(.*)` → `@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue`；组件已移至 `components/a2ui-*`（不再有 `internal/`），递归节点在双端产物中自动注册 `"a2ui-node": "./a2ui-node"`。
 
 ## 1. 结论先行
 
@@ -93,10 +93,10 @@ Agent / 业务后端（任意语言）
 uni-app-a2ui/
 ├── docs/                          # 本计划与后续 ADR、接入文档
 ├── packages/
-│   ├── core/                      # npm @licat/uni-app-a2ui-core（工作名）：纯 TS 协议内核
-│   ├── catalog-basic/             # npm @licat/uni-app-a2ui-catalog-basic（工作名）：Basic Catalog 镜像与函数
-│   ├── renderer-uni-app/          # npm @licat/uni-app-a2ui（主包，已确认）：Vue 3 SFC 渲染器、主题、适配器
-│   └── cli/                       # npm @licat/uni-app-a2ui-cli（工作名）：同步 schema、组件注册与分发器生成
+│   ├── core/                      # npm @keliyxyz/uni-app-a2ui-core（工作名）：纯 TS 协议内核
+│   ├── catalog-basic/             # npm @keliyxyz/uni-app-a2ui-catalog-basic（工作名）：Basic Catalog 镜像与函数
+│   ├── renderer-uni-app/          # npm @keliyxyz/uni-app-a2ui（主包，已确认）：Vue 3 SFC 渲染器、主题、适配器
+│   └── cli/                       # npm @keliyxyz/uni-app-a2ui-cli（工作名）：同步 schema、组件注册与分发器生成
 ├── uni_modules/<作者ID>-a2ui/     # 插件市场/uni_modules 产物（同一源码与版本构建；ID 在 M0 确定）
 ├── examples/
 │   ├── demo-app/                  # H5 / 微信小程序 / 支付宝小程序 / App-Vue 示例
@@ -139,7 +139,7 @@ uni-app-a2ui/
 | D-01 | 许可证 | **已确认：MIT（2026-12-23 权利人决定）**；上游 A2UI 为 Apache-2.0，仅作协议参考；第三方图标归属保留在 `NOTICE` | 已决策，按 MIT 发布与分发 |
 | D-02 | 平台承诺 | **已确认**：Tier A = H5、微信小程序、支付宝小程序、App-Vue（支付宝为 2026-12-22 新增要求）；Tier B = 抖音/QQ/百度等，标注“未验证” | 影响组件适配深度与测试成本 |
 | D-03 | Vue 版本 | 只支持 Vue 3；Vue 2 不进入 v1.0 | 双版本会显著增加 SFC 与测试成本 |
-| D-04 | npm scope / 包名 / 插件 ID | npm 与 `uni_modules` 双轨一等；**npm 组件库主包名已确认为 `@licat/uni-app-a2ui`**；内部拆分工作名 `@licat/uni-app-a2ui-core`、`@licat/uni-app-a2ui-catalog-basic`、`@licat/uni-app-a2ui-cli`（M0 查重并确认公开可发布）；插件 ID 在 DCloud 确认作者 ID 后用 `<authorId>-a2ui` | 主包名已确认；内部包名、`uni_modules` 目录与发布流水线需在 M0 冻结 |
+| D-04 | npm scope / 包名 / 插件 ID | npm 与 `uni_modules` 双轨一等；**npm 组件库主包名已确认为 `@keliyxyz/uni-app-a2ui`**；内部拆分工作名 `@keliyxyz/uni-app-a2ui-core`、`@keliyxyz/uni-app-a2ui-catalog-basic`、`@keliyxyz/uni-app-a2ui-cli`（M0 查重并确认公开可发布）；插件 ID 在 DCloud 确认作者 ID 后用 `<authorId>-a2ui` | 主包名已确认；内部包名、`uni_modules` 目录与发布流水线需在 M0 冻结 |
 | D-05 | 默认 Catalog 与命名 | 内置官方 Basic Catalog；若未达到完整语义，则先使用预览 Catalog，不冒充官方 `catalogId` | 影响 Agent 互操作与对外承诺 |
 | D-06 | 视觉与主题 | 零硬编码品牌色；提供可覆盖 `--a2ui-*` design tokens，默认浅色并预留暗色 | 影响组件设计系统与验收口径 |
 | D-07 | 是否提供 Demo Agent | 先提供离线 Mock 消息流 + 可选本地 Node Mock Server；不内置任何 API key | 影响示例范围与隐私边界 |

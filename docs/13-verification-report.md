@@ -3,7 +3,7 @@
 [简体中文](13-verification-report.md) | [English](en/13-verification-report.md)
 
 > 本报告只记录**实际执行并得到结果**的验证。  
-> 对应版本：`@licat/uni-app-a2ui@0.1.1`（npm 当前已发布 `0.1.0`；`0.1.1` 待发布）  
+> 对应版本：`@keliyxyz/uni-app-a2ui@0.1.1`（npm 尚未发布上架，发布已暂停）
 > 对应代码：`/Users/keli/Documents/a2ui/union-app-a2ui`
 
 ## 1. 结论摘要
@@ -241,7 +241,7 @@ cd ../.. && node --test tests/artifacts.test.mjs
 - 页面 `usingComponents["a2ui-surface"]` 指向的 `.json/.js/.wxml|.axml/.wxss|.acss` 全部存在。
 - 组件树 JSON 可递归解析，无缺失组件文件。
 - `a2ui-node` 的 `usingComponents` 包含全部 18 个子组件与自引用：
-  - 微信：`"a2ui-node": "./a2ui-node"`（`node-modules/@licat/uni-app-a2ui/components/a2ui-node/a2ui-node.json`）
+  - 微信：`"a2ui-node": "./a2ui-node"`（`node-modules/@keliyxyz/uni-app-a2ui/components/a2ui-node/a2ui-node.json`）
   - 支付宝：`"a2ui-node": "./a2ui-node"`（`node-modules/npm-scope-licat/uni-app-a2ui/components/a2ui-node/a2ui-node.json`）
 - WXML/AXML 中存在 `<a2ui-node>` 递归标签；`a2ui-modal` 的 `trigger`/`content` 在两端均生成 `<view slot="trigger">` / `<view slot="content">`。
 - Card 产物包含 `a2ui-card-highlight` 真实元素样式（不依赖 `::before`）；组件样式包含 `--a2ui-color-*` Token。
@@ -256,7 +256,7 @@ cd ../.. && node --test tests/artifacts.test.mjs
 npm pack --dry-run --json
 ```
 
-- 包名：`@licat/uni-app-a2ui@0.1.1`
+- 包名：`@keliyxyz/uni-app-a2ui@0.1.1`
 - 文件数：50（包含中文/英文 README 与 CHANGELOG、README 中使用的 12 张验收截图、`lib/i18n.js`）
 - tar 大小：1,650,128 bytes（约 1.65 MB）；解包大小：1,859,776 bytes（约 1.86 MB）
 - 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（12 张截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
@@ -269,7 +269,7 @@ npm pack --dry-run --json
 
 1. `npm pack --pack-destination /tmp/a2ui-pack-011` 生成 `licat-uni-app-a2ui-0.1.1.tgz`。
 2. 复制 Demo 源码（不含 `node_modules`/`dist`）到 `/tmp/a2ui-consumer-011`，依赖改为 `file:/tmp/a2ui-pack-011/licat-uni-app-a2ui-0.1.1.tgz`。
-3. `npm install`：650 个包安装成功；`node_modules/@licat/uni-app-a2ui` 为真实目录（非 symlink）。
+3. `npm install`：650 个包安装成功；`node_modules/@keliyxyz/uni-app-a2ui` 为真实目录（非 symlink）。
 4. `npm run build:mp-weixin`：`DONE Build complete.`；产物 `a2ui-node.json` 含 `"a2ui-node": "./a2ui-node"`。
 5. `npm run build:mp-alipay`：`DONE Build complete.`；产物 `a2ui-node.json` 含 `"a2ui-node": "./a2ui-node"`。
 

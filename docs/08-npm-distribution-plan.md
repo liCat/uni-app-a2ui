@@ -41,7 +41,7 @@
 ### 2.2 不能直接外推的部分
 
 - 官方先例是 `uni-ui`，不等于我们的 SFC 布局、递归、生成文件在 `node_modules` 中一定无需额外配置。必须在 **Vue 3 + Vite CLI** 与 **HBuilderX** 两类工程里分别验证：
-  - easycom 映射能否解析到 `@licat/uni-app-a2ui/.../*.vue`；
+  - easycom 映射能否解析到 `@keliyxyz/uni-app-a2ui/.../*.vue`；
   - uni-app 条件编译是否仍生效；
   - 自递归组件与静态分发器在编译后的产物是否正常；
   - 未使用组件/样式是否按需剔除；
@@ -55,19 +55,19 @@
 
 | npm 包（暂定） | 内容 | 运行时依赖 | 目标使用者 |
 | --- | --- | --- | --- |
-| `@licat/uni-app-a2ui-core`（内部工作名，M0 查重） | 纯 TS 协议内核、消息处理、JSON Pointer/Scope、表达式、函数框架、RPC 状态机、错误与限制 | 零框架/零平台 API 依赖 | 渲染器、Node 工具链、高级集成方 |
-| `@licat/uni-app-a2ui-catalog-basic`（内部工作名，M0 查重） | 固定版本的 A2UI v1.0 Basic Catalog schema、14 函数 + `@index` 元数据实现、locale 资源 | `@licat/uni-app-a2ui-core` | 渲染器、Agent/测试工具复用 schema |
-| **`@licat/uni-app-a2ui`（组件库主包，已确认）** | Vue 3 SFC 渲染器（`a2ui-surface`、`a2ui-renderer` 等）、生成的分发器/递归节点、主题、平台适配器、编译后 JS/CSS、类型声明、README/LICENSE | `@licat/uni-app-a2ui-core`、`@licat/uni-app-a2ui-catalog-basic`；Vue 3 作为 peer | uni-app Vue 3 应用开发者（主入口） |
-| `@licat/uni-app-a2ui-cli`（内部工作名，M0 查重） | `a2ui codegen`、组件注册、schema 同步/校验等开发工具 | Node（当前 LTS，M0 锁定） | 需要自定义组件/Catalog 的开发者，devDependency |
+| `@keliyxyz/uni-app-a2ui-core`（内部工作名，M0 查重） | 纯 TS 协议内核、消息处理、JSON Pointer/Scope、表达式、函数框架、RPC 状态机、错误与限制 | 零框架/零平台 API 依赖 | 渲染器、Node 工具链、高级集成方 |
+| `@keliyxyz/uni-app-a2ui-catalog-basic`（内部工作名，M0 查重） | 固定版本的 A2UI v1.0 Basic Catalog schema、14 函数 + `@index` 元数据实现、locale 资源 | `@keliyxyz/uni-app-a2ui-core` | 渲染器、Agent/测试工具复用 schema |
+| **`@keliyxyz/uni-app-a2ui`（组件库主包，已确认）** | Vue 3 SFC 渲染器（`a2ui-surface`、`a2ui-renderer` 等）、生成的分发器/递归节点、主题、平台适配器、编译后 JS/CSS、类型声明、README/LICENSE | `@keliyxyz/uni-app-a2ui-core`、`@keliyxyz/uni-app-a2ui-catalog-basic`；Vue 3 作为 peer | uni-app Vue 3 应用开发者（主入口） |
+| `@keliyxyz/uni-app-a2ui-cli`（内部工作名，M0 查重） | `a2ui codegen`、组件注册、schema 同步/校验等开发工具 | Node（当前 LTS，M0 锁定） | 需要自定义组件/Catalog 的开发者，devDependency |
 
-**可选但不在 v1 GA 必需范围**：独立 transport 包、独立 lint 规则包。组件库对外主包只使用已确认的 `@licat/uni-app-a2ui`，不再另设无 scope 元包或第二个主包名；内部拆分包必须在 M0 查重并在 ADR 中冻结最终名称，避免后期破坏安装路径。
+**可选但不在 v1 GA 必需范围**：独立 transport 包、独立 lint 规则包。组件库对外主包只使用已确认的 `@keliyxyz/uni-app-a2ui`，不再另设无 scope 元包或第二个主包名；内部拆分包必须在 M0 查重并在 ADR 中冻结最终名称，避免后期破坏安装路径。
 
 ## 4. npm 包内布局与消费方式
 
-### 4.1 `@licat/uni-app-a2ui` 包结构（目标）
+### 4.1 `@keliyxyz/uni-app-a2ui` 包结构（目标）
 
 ```text
-@licat/uni-app-a2ui/
+@keliyxyz/uni-app-a2ui/
 ├── dist/
 │   ├── components/                    # 可由 uni-app 编译器读取的 SFC 源文件 + 配套编译后 JS
 │   │   ├── a2ui-surface/a2ui-surface.vue
@@ -99,7 +99,7 @@
 **Vue 3 + Vite CLI 工程 / 在 HBuilderX 中使用 npm：**
 
 ```bash
-npm install @licat/uni-app-a2ui
+npm install @keliyxyz/uni-app-a2ui
 ```
 
 在 `pages.json` 配置 easycom（**2026-12-23 已按实际 v0.1.0 包结构验证**；组件直接位于 `components/a2ui-*`，不再使用 `internal/` 或 `dist/components/`）：
@@ -109,7 +109,7 @@ npm install @licat/uni-app-a2ui
   "easycom": {
     "autoscan": true,
     "custom": {
-      "^a2ui-(.*)": "@licat/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
+      "^a2ui-(.*)": "@keliyxyz/uni-app-a2ui/components/a2ui-$1/a2ui-$1.vue"
     }
   }
 }
@@ -124,7 +124,7 @@ npm install @licat/uni-app-a2ui
 运行时 API 从包入口导入（示意，最终签名由后续 API 文档冻结；文档规划见 [文档导航](README.md)）：
 
 ```ts
-import { createA2uiSession } from '@licat/uni-app-a2ui'
+import { createA2uiSession } from '@keliyxyz/uni-app-a2ui'
 ```
 
 **旧 `vue-cli`/Webpack 工程（若保留兼容）**：按官方 `uni-ui` 经验在 `vue.config.js` 的 `transpileDependencies` 加入本包名；Vue 3 + Vite 目标无需此配置。若 M0 验证 HBuilderX 某些版本仍需额外配置，必须写入 README 的“安装/排障”章节，而不是只在开发者本机有效。
@@ -132,7 +132,7 @@ import { createA2uiSession } from '@licat/uni-app-a2ui'
 ### 4.3 `uni_modules` 与 npm 的关系
 
 - `uni_modules/<authorId>-a2ui/` 仍是 HBuilderX 插件市场用户的首选，也能让不想碰 npm 的开发者一键导入/更新。
-- `@licat/uni-app-a2ui` 与 `uni_modules` 包由同一 commit/版本构建：**SFC 与协议内核一致、版本号一致、CHANGELOG 一致**；差别仅在目录/元数据/平台声明包装。
+- `@keliyxyz/uni-app-a2ui` 与 `uni_modules` 包由同一 commit/版本构建：**SFC 与协议内核一致、版本号一致、CHANGELOG 一致**；差别仅在目录/元数据/平台声明包装。
 - 不强制用户同时安装两套，否则会产生重复 Vue 组件注册/样式与版本漂移；README 给出“二选一”的清晰决策表。
 
 ## 5. 发布流水线与 npm 操作
@@ -150,11 +150,11 @@ import { createA2uiSession } from '@licat/uni-app-a2ui'
 按依赖拓扑发布，避免用户安装时引用尚未出现的版本：
 
 ```text
-@licat/uni-app-a2ui-core
-   → @licat/uni-app-a2ui-catalog-basic
-      → @licat/uni-app-a2ui
-         → @licat/uni-app-a2ui-cli（若依赖前序版本）
-   → @licat/uni-app-a2ui-cli（若仅依赖 core）
+@keliyxyz/uni-app-a2ui-core
+   → @keliyxyz/uni-app-a2ui-catalog-basic
+      → @keliyxyz/uni-app-a2ui
+         → @keliyxyz/uni-app-a2ui-cli（若依赖前序版本）
+   → @keliyxyz/uni-app-a2ui-cli（若仅依赖 core）
 → 同步发布 uni_modules 制品 / 插件市场提交
 ```
 
@@ -176,7 +176,7 @@ import { createA2uiSession } from '@licat/uni-app-a2ui'
 | RC（M6） | `0.9.0-rc.1` | `next`（或 `rc`） | 受限试用 + ≥5 工作日观察 |
 | GA（M7） | `1.0.0` | `latest` | G7 全部通过后；所有包与 `uni_modules` 同步 |
 
-- 预发布版本**永不推进 `latest`**；用户必须显式 `npm i @licat/uni-app-a2ui@next` 才拿到预发布。
+- 预发布版本**永不推进 `latest`**；用户必须显式 `npm i @keliyxyz/uni-app-a2ui@next` 才拿到预发布。
 - 每个包使用同一库版本号；内部依赖精确到兼容范围（例如 exact 或 `^`，由发布工具决定并测试），避免 `latest` 指向的包依赖到未发布的未来版本。
 - `npm deprecate` 用于标记问题版本并引导修复版本；`npm unpublish` 仅在 npm 规则允许且无更好替代时使用（通常有时间/依赖限制），不要通过反复撤包破坏 lockfile 用户。
 
@@ -184,7 +184,7 @@ import { createA2uiSession } from '@licat/uni-app-a2ui'
 
 ### 6.1 npm 页面本身是“落地页”
 
-在 `@licat/uni-app-a2ui` 的 README 顶部依次放：
+在 `@keliyxyz/uni-app-a2ui` 的 README 顶部依次放：
 
 1. 项目一句话定位 + 支持的 A2UI 协议版本（`1.0`）/Catalog ID/当前库版本；
 2. 平台兼容徽标/矩阵（只标已验证的 Tier A；其他标“未验证”）；
@@ -230,7 +230,7 @@ import { createA2uiSession } from '@licat/uni-app-a2ui'
 
 ### M0（Day 1–5，与 05 路线图同步）
 
-- [ ] `npm whoami`/组织权限确认；确认 `@licat` scope 发布权限；检查内部候选包名 `@licat/uni-app-a2ui-core`、`@licat/uni-app-a2ui-catalog-basic`、`@licat/uni-app-a2ui-cli` 是否可用并记录在 ADR（主包名 `@licat/uni-app-a2ui` 已确认，不再变更）；确认 npm 2FA/automation token/trusted publishing 方案。
+- [ ] `npm whoami`/组织权限确认；确认 `@licat` scope 发布权限；检查内部候选包名 `@keliyxyz/uni-app-a2ui-core`、`@keliyxyz/uni-app-a2ui-catalog-basic`、`@keliyxyz/uni-app-a2ui-cli` 是否可用并记录在 ADR（主包名 `@keliyxyz/uni-app-a2ui` 已确认，不再变更）；确认 npm 2FA/automation token/trusted publishing 方案。
 - [ ] 造最小 easycom 插件：一份放到 `uni_modules` 进 HBuilderX 工程，一份 `npm pack` 后安装进全新 Vue 3 + Vite CLI 工程；两工程都运行 H5、微信小程序、支付宝小程序、App-Vue 编译，记录日志、产物与限制。
 - [ ] 在 CLI 工程验证 `pages.json` 的 `easycom.custom` 从 `node_modules` 指向实际 `.vue` 路径；同时验证按需打包与条件编译。
 - [ ] 确认 `files`/`exports`/`types`/`sideEffects` 的包结构原型并通过 `npm pack --dry-run`；形成 ADR-06 与包名清单。

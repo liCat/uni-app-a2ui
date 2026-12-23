@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { createA2uiSession, createTheme, themeToCssVars } from '@licat/uni-app-a2ui'
+import { createA2uiSession, createTheme, themeToCssVars } from '@keliyxyz/uni-app-a2ui'
 import { createShowcaseMessages } from '../../demo/demo-data.js'
 import { attachDemoAgent } from '../../demo/mock-agent.js'
 
@@ -161,7 +161,7 @@ function changeTheme(key) {
 
       <view class="demo-footer">
         <view class="demo-footer-line" />
-        <text class="demo-footer-text">@licat/uni-app-a2ui · A2UI v1.0 · 由消息实时驱动</text>
+        <text class="demo-footer-text">@keliyxyz/uni-app-a2ui · A2UI v1.0 · 由消息实时驱动</text>
       </view>
     </view>
   </view>
