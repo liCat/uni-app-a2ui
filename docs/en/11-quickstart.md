@@ -157,8 +157,9 @@ Demo contents:
 
 - Hero header + three themes (Aurora / Jade / Midnight, live Theme Tokens).
 - **Scene**: data-bound greeting, metric Cards, template List trips, booking Modal, wishlist button, action → mock Agent notification.
-- **Gallery**: Markdown typography, icons, local cover art, TextField / ChoicePicker (chips + filterable) / Slider / CheckBox, three Button variants.
+- **Gallery**: Markdown typography, icons, local cover art, **Media & divider (local Video MP4 + poster / local AudioPlayer MP3 / Divider)**, a full 18-component Basic Catalog list, TextField / ChoicePicker (chips + filterable) / Slider / CheckBox, three Button variants.
 - **Form validation**: name, email (required + email), experience plan, DateTimeInput, CheckBox agreement; submit stays disabled until all checks pass; after submit the mock Agent updates the status; reset restores defaults and disables submit again.
+- **Live real LLM**: the panel at the top sends a prompt to an OpenAI-compatible `/chat/completions` endpoint (public default `https://text.pollinations.ai/openai` / `openai-fast`; override endpoint/model/key via `window.__A2UI_LLM_CONFIG__`) and renders normalized A2UI messages into a dedicated `ai` surface.
 
 ### 5.2 WeChat DevTools
 
@@ -203,7 +204,7 @@ const theme = createTheme({
 
 ```bash
 cd /Users/keli/Documents/a2ui/union-app-a2ui
-node --test tests/*.test.mjs          # 28 tests: core / functions / markdown / artifact graphs / i18n / async protocol / official schemas and catalog-aware
+node --test tests/*.test.mjs          # 32 tests: core / functions / markdown / artifact graphs / i18n / async protocol / official schemas and catalog-aware / demo LLM
 npm run type-check                    # vue-tsc --noEmit for the demo
 npm pack --dry-run                    # inspect package contents
 npm run docs:build                    # build the bilingual VitePress docs site

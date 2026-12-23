@@ -23,6 +23,16 @@
 | --- | --- |
 | ![H5 预订弹层](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-booking-modal.png) | ![H5 表单提交成功](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-form-submitted.png) |
 
+| 全组件画廊 · 媒体与分隔（Video / AudioPlayer / Divider，共 18 个组件） | 全部 18 个 Basic Catalog 组件清单 |
+| --- | --- |
+| ![H5 媒体与分隔](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-gallery-media.png) | ![H5 全部组件清单](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-catalog-matrix.png) |
+
+| 真实大模型 A2UI 生成面板 | 真实模型生成的咖啡店点单界面 |
+| --- | --- |
+| ![H5 真实大模型面板](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-ai-panel.png) | ![H5 真实模型生成结果](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/h5-ai-generated.png) |
+
+> 真实大模型截图为 2026-12-23 通过公共 OpenAI 兼容端点 `https://text.pollinations.ai/openai`（`openai-fast`）实时生成并渲染的结果，证据见 [`docs/evidence/llm-results.json`](docs/evidence/llm-results.json)。
+
 ### 微信小程序（微信开发者工具模拟器）
 
 | 默认主题 | 曜石黑主题 |
@@ -44,6 +54,22 @@
 | ![支付宝小程序组件画廊](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-gallery-filled.png) | ![支付宝小程序提交成功](https://raw.githubusercontent.com/liCat/uni-app-a2ui/main/assets/screenshots/alipay-form-submitted.png) |
 
 > 截图对应 `docs/assets/` 中的验证原图；小程序端仅提供模拟器验收截图，真机截图待后续补充。
+
+## 真实大模型 A2UI 生成
+
+Demo 顶部的「真实大模型 · A2UI 实时生成」面板会把自然语言需求发送给 OpenAI 兼容的 `/chat/completions` 接口，解析模型返回的 A2UI v1.0 `createSurface` 消息，归一化后直接渲染到独立 `ai` surface。默认使用公共匿名端点 `https://text.pollinations.ai/openai` / `openai-fast`（无需 API Key，匿名额度约每 45 秒 1 次请求）；也可以在 `index.html` 或宿主启动前覆盖：
+
+```html
+<script>
+  window.__A2UI_LLM_CONFIG__ = {
+    endpoint: 'https://api.deepseek.com/chat/completions',
+    model: 'deepseek-chat',
+    apiKey: 'YOUR_API_KEY'
+  }
+</script>
+```
+
+生产环境请通过服务端代理转发模型请求，不要把 API Key 暴露在 H5。模型输出由 `examples/demo-app/src/demo/llm-agent.js` 统一清洗（补齐 root、展开内联子组件、归一化选择器数组、移除非法属性、绑定 `/status`），并在 `npm test` 中有覆盖。
 
 ## 文档
 
@@ -200,7 +226,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 | 验证项 | 结果 |
 | --- | --- |
-| `node --test tests/*.test.mjs` | ✅ 28/28 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议、官方 schema 与 Catalog-aware 校验） |
+| `node --test tests/*.test.mjs` | ✅ 32/32 通过（core、函数、Markdown、主题、两端编译产物图、i18n、异步协议、官方 schema 与 Catalog-aware 校验、Demo LLM） |
 | Demo `vue-tsc --noEmit` | ✅ 通过（`npm run type-check`） |
 | App-Vue 生产构建 `build:app` | ✅ `DONE Build complete.`（HBuilderX / 真机运行时待验证） |
 | VitePress 双语文档站 `npm run docs:build` | ✅ 构建通过（GitHub Pages workflow 已配置） |

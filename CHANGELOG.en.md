@@ -29,7 +29,9 @@ English | [简体中文](CHANGELOG.md)
 
 - Vendored official A2UI v1.0 JSON Schemas (`schemas/upstream/`, pinned upstream commit `f89363b1`), Basic Catalog, the official Basic Catalog validation schema and schema-level official fixtures; added `tests/official-schema.test.mjs` validating inbound `agentFunctionResponse`, outbound `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelopes against the official schema, and all 117 demo components against the official Basic Catalog validation schema.
 - Strict mode now enforces Basic Catalog component property allowlists, `@checks` structure and non-empty Tabs validation; official catalog-aware fixtures (Button checks / Tabs checks) match runtime validation results.
-- `node --test tests/*.test.mjs`: 28/28 passed.
+- Demo messages now cover all 18 components: added Video / AudioPlayer / Divider cards with local MP4, MP3 and poster assets, plus a full Basic Catalog component-list card.
+- Added real-LLM A2UI generation: the demo panel calls an OpenAI-compatible `/chat/completions` endpoint (public default `https://text.pollinations.ai/openai` / `openai-fast`, overridable via `window.__A2UI_LLM_CONFIG__`), normalizes model output and renders it into an `ai` surface; added `verify-h5-ai.mjs`, LLM unit tests and live screenshots.
+- `node --test tests/*.test.mjs`: 32/32 passed.
 - `npm run type-check`: passed.
 - `npm run build:app` (App-Vue): `DONE Build complete.`; HBuilderX / real-device runtime still pending.
 - `npm run docs:build`: VitePress site build passed.

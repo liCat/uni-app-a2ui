@@ -29,7 +29,9 @@
 
 - 引入官方 A2UI v1.0 JSON Schema（`schemas/upstream/`，固定上游 commit `f89363b1`）、Basic Catalog、官方 Basic Catalog 验证 schema 与 schema 级官方测试夹具；新增 `tests/official-schema.test.mjs`，验证入站 `agentFunctionResponse`、出站 `action` / `callAgentFunction` / `rendererFunctionResponse` / `error` envelope 符合官方 schema，以及 Demo 消息（117 个组件）通过官方 Basic Catalog 验证 schema。
 - 严格模式新增 Basic Catalog 组件属性白名单、`@checks` 结构与 Tabs 非空校验；接入官方 catalog-aware 夹具（Button checks / Tabs checks），严格运行时校验结果全部匹配。
-- `node --test tests/*.test.mjs`：28/28 通过。
+- Demo 静态消息覆盖全部 18 个组件：新增 `Video` / `AudioPlayer` / `Divider` 卡片与本地 MP4、MP3、海报媒体资源；新增「全部 18 个 Basic Catalog 组件」清单卡。
+- 新增真实大模型 A2UI 生成：Demo 面板调用 OpenAI 兼容 `/chat/completions`（默认公共 `https://text.pollinations.ai/openai` / `openai-fast`，可用 `window.__A2UI_LLM_CONFIG__` 覆盖），归一化模型输出并渲染到 `ai` surface；新增 `verify-h5-ai.mjs`、LLM 单元测试与实时截图。
+- `node --test tests/*.test.mjs`：32/32 通过。
 - `npm run type-check`：通过。
 - `npm run build:app`（App-Vue）：`DONE Build complete.`；HBuilderX / 真机运行待验证。
 - `npm run docs:build`：VitePress 文档站构建通过。

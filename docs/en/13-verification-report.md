@@ -10,7 +10,7 @@ English | [简体中文](../13-verification-report.md)
 
 | Verification | Status | Result / notes |
 | --- | --- | --- |
-| Unit and integration tests (Node) | ✅ Passed | 28/28 (core, functions, markdown, themes, both artifact graphs, i18n, async protocol, official schemas and catalog-aware validation) |
+| Unit and integration tests (Node) | ✅ Passed | 32/32 (core, functions, markdown, themes, both artifact graphs, i18n, async protocol, official schemas and catalog-aware validation, demo LLM) |
 | Demo type-check (`vue-tsc`) | ✅ Passed | `npm run type-check` (`vue-tsc --noEmit`) |
 | H5 production build | ✅ Passed | `uni build`, compiler 5.39 (Vue 3), DONE; rebuilt for 0.1.1 |
 | H5 headless-Chrome interaction E2E | ✅ Passed | Re-run for 0.1.1: themes, Tabs, Modal, ChoicePicker, TextField, CheckBox, Slider, validation, action/write-back, reset; no console errors, failed requests or horizontal overflow |
@@ -24,7 +24,7 @@ English | [简体中文](../13-verification-report.md)
 | npm pack and clean-project install/build | ✅ Passed | 0.1.1 tarball has 50 files; installed in a clean project and built both WeChat and Alipay mini programs |
 | iOS/Android real-device and physical-touch verification | ⏳ Not executed | Simulator automation verified runtime rendering and event logic; see manual checklist in §8 |
 
-**Conclusion**: 0.1.0 completes production builds for H5, WeChat Mini Program and Alipay Mini Program and passes real-runtime verification in both WeChat DevTools and Alipay Mini Program simulators (core scenarios + Theme Tokens + form loop). Repository 0.1.1 adds i18n, basic async Agent calls, official schema alignment and catalog-aware validation, App-Vue production build, type-check, VitePress docs site, CI/release workflows and theme editor controls; it passes 28/28 tests, H5 E2E, WeChat simulator re-verification, four-target builds and clean tarball installation builds. 0.1.1 is not yet published to npm; Alipay simulator re-verification, real-device testing and full official Schema / custom Catalog codegen remain future work.
+**Conclusion**: 0.1.0 completes production builds for H5, WeChat Mini Program and Alipay Mini Program and passes real-runtime verification in both WeChat DevTools and Alipay Mini Program simulators (core scenarios + Theme Tokens + form loop). The repository adds i18n, basic async Agent calls, official schema alignment and catalog-aware validation, App-Vue production build, type-check, VitePress docs site, CI/release workflows and theme editor controls; the new demo showcases all 18 components (including local Video/AudioPlayer/Divider) and integrates live real-LLM A2UI generation (H5 live 9-component evidence in `evidence/llm-results.json`). It passes 32/32 tests, H5 E2E, real-LLM generation, four-target builds and clean tarball installation builds; Alipay simulator re-verification, real-device testing and full official Schema / custom catalog codegen remain future work.
 
 ## 2. Environment and Automated Tests
 
@@ -61,12 +61,12 @@ node --test tests/*.test.mjs
 ✔ number, currency, date and plural formatting are deterministic
 ✔ every preset theme exposes valid CSS custom properties
 ✔ markdown blocks keep container styles out of inline text segments
-ℹ tests 28
-ℹ pass 28
+ℹ tests 32
+ℹ pass 32
 ℹ fail 0
 ```
 
-Test files: [`tests/core.test.mjs`](../../tests/core.test.mjs), [`tests/functions.test.mjs`](../../tests/functions.test.mjs), [`tests/artifacts.test.mjs`](../../tests/artifacts.test.mjs), [`tests/i18n.test.mjs`](../../tests/i18n.test.mjs), [`tests/protocol.test.mjs`](../../tests/protocol.test.mjs), [`tests/official-schema.test.mjs`](../../tests/official-schema.test.mjs). Official schema and fixture provenance: [`schemas/upstream/SOURCE.lock.json`](../../schemas/upstream/SOURCE.lock.json). The official `conformance/test_v10_basic_validation_schema.json` validates all 117 demo components against the Basic Catalog validation schema; strict runtime validation matches all official catalog-aware fixtures `button_checks.json` (8 cases) and `tabs_checks.json` (2 cases).
+Test files: [`tests/core.test.mjs`](../../tests/core.test.mjs), [`tests/functions.test.mjs`](../../tests/functions.test.mjs), [`tests/artifacts.test.mjs`](../../tests/artifacts.test.mjs), [`tests/i18n.test.mjs`](../../tests/i18n.test.mjs), [`tests/protocol.test.mjs`](../../tests/protocol.test.mjs), [`tests/official-schema.test.mjs`](../../tests/official-schema.test.mjs), [`tests/demo-llm.test.mjs`](../../tests/demo-llm.test.mjs). Official schema and fixture provenance: [`schemas/upstream/SOURCE.lock.json`](../../schemas/upstream/SOURCE.lock.json). The official `conformance/test_v10_basic_validation_schema.json` validates all 117 demo components against the Basic Catalog validation schema; strict runtime validation matches all official catalog-aware fixtures `button_checks.json` (8 cases) and `tabs_checks.json` (2 cases); demo LLM tests cover all-18-component coverage, model-output normalization, config override and `/status` write-back.
 
 ## 3. H5 Verification
 
@@ -113,6 +113,16 @@ Script: [`scripts/verify-h5.mjs`](../../scripts/verify-h5.mjs). Re-run for 0.1.1
 | Gallery typography | Gallery inputs/buttons | Booking Modal | Submitted |
 | --- | --- | --- | --- |
 | ![H5 typography](../assets/h5-gallery-typography.png) | ![H5 inputs](../assets/h5-gallery-inputs.png) | ![H5 modal](../assets/h5-booking-modal.png) | ![H5 submitted](../assets/h5-form-submitted.png) |
+
+| Media & divider (Video / AudioPlayer / Divider) | All 18 Basic Catalog components |
+| --- | --- |
+| ![H5 media and divider](../assets/h5-gallery-media.png) | ![H5 all components](../assets/h5-catalog-matrix.png) |
+
+| Live real-LLM A2UI panel | Interface generated by the real model |
+| --- | --- |
+| ![H5 real LLM panel](../assets/h5-ai-panel.png) | ![H5 real LLM output](../assets/h5-ai-generated.png) |
+
+> The real-LLM screenshots come from a live H5 call in this round: public OpenAI-compatible endpoint `https://text.pollinations.ai/openai`, model `openai-fast` (actual model `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`), producing 9 components / one `createSurface` message rendered directly; evidence: [`evidence/llm-results.json`](../evidence/llm-results.json), script: [`scripts/verify-h5-ai.mjs`](../../scripts/verify-h5-ai.mjs).
 
 ## 4. WeChat Mini Program Simulator Verification (Passed)
 
@@ -254,10 +264,10 @@ Both platforms passed:
 npm pack --dry-run --json
 ```
 
-- Package: `@keliyxyz/uni-app-a2ui@0.1.1`
-- File count: 50 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 12 verification screenshots embedded in README and `lib/i18n.js`)
-- Tarball size: 1,650,128 bytes (about 1.65 MB); unpacked size: 1,859,776 bytes (about 1.86 MB)
-- Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (12 screenshots), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
+- Package: `@keliyxyz/uni-app-a2ui@0.1.2`
+- File count: 54 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 16 screenshots used by README and `lib/i18n.js`)
+- Tarball size: 2,408,690 bytes (about 2.41 MB); unpacked size: 2,645,081 bytes (about 2.65 MB)
+- Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (16 screenshots including media / full-catalog / real-LLM captures), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
 - Excluded: `examples/`, `tests/`, `scripts/`, `node_modules/`
 - Root `devDependencies` (`puppeteer-core`, `miniprogram-automator`) are only for verification scripts and are not packed.
 

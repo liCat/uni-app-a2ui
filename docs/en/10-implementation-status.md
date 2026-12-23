@@ -37,8 +37,9 @@ The project has moved from planning documents to a **runnable, installable v0.1.
 | [`components/a2ui-renderer/`](../../components/a2ui-renderer/a2ui-renderer.vue) | Entry that renders all surfaces | ✅ |
 | [`components/a2ui-node/`](../../components/a2ui-node/a2ui-node.vue) | Static dispatch for 18 components, recursion, List/Tabs/Modal/Card/Button child composition | ✅ |
 | [`components/a2ui-*/`](../../components/) | 18 component implementations; easycom rule `^a2ui-(.*)` matches them directly | ✅ |
-| [`examples/demo-app/`](../../examples/demo-app/src/pages/index/index.vue) | Full demo: theme switching, scene, gallery, booking form, offline mock Agent | ✅ |
-| [`tests/`](../../tests/) | core / functions / markdown / compiled artifact graphs / i18n / async protocol / official schema and catalog-aware tests | ✅ 28/28 |
+| [`examples/demo-app/`](../../examples/demo-app/src/pages/index/index.vue) | Full demo: theme switching, scene, full 18-component gallery (local Video / AudioPlayer / Divider), booking form, offline mock Agent and **live real-LLM A2UI generation panel** | ✅ |
+| [`examples/demo-app/src/demo/llm-agent.js`](../../examples/demo-app/src/demo/llm-agent.js) | Real-LLM integration: OpenAI-compatible `/chat/completions` call, A2UI extraction/normalization and `/status` write-back | ✅ |
+| [`tests/`](../../tests/) | core / functions / markdown / compiled artifact graphs / i18n / async protocol / official schema & catalog-aware / demo LLM tests | ✅ 32/32 |
 | [`README.md`](../../README.md), [`README.en.md`](../../README.en.md), [`CHANGELOG.md`](../../CHANGELOG.md), [`CHANGELOG.en.md`](../../CHANGELOG.en.md), [`NOTICE`](../../NOTICE) | Integration docs, changelogs, attribution | ✅ |
 | [`docs/`](README.md) | Bilingual implementation/quickstart/theme/verification docs, planning baseline and VitePress config | ✅ |
 | [`.github/workflows/`](../../.github/workflows/) | CI (tests/type-check/four-target builds/H5 E2E/pack/docs), Trusted Publishing release, GitHub Pages docs deploy | ✅ Configured |
@@ -53,8 +54,8 @@ The project has moved from planning documents to a **runnable, installable v0.1.
 | 1 | `Text` | [`a2ui-text`](../../components/a2ui-text/a2ui-text.vue) | `text` binding, semantic variants, safe Markdown subset (headings/paragraphs/bold-italic/inline code/lists/quotes/code blocks/dividers); theme colors via CSS variables |
 | 2 | `Image` | [`a2ui-image`](../../components/a2ui-image/a2ui-image.vue) | `url`, `fit`, `variant`, rounded corners and load-failure fallback; local `/static/...` works |
 | 3 | `Icon` | [`a2ui-icon`](../../components/a2ui-icon/a2ui-icon.vue) | 59 named icons (CSS mask coloring), dynamic `svgPath` icons, size/color tokens, fallback |
-| 4 | `Video` | [`a2ui-video`](../../components/a2ui-video/a2ui-video.vue) | Native `<video>`; `url`, poster/cover, autoplay/loop/mute and controls; demo has no remote media |
-| 5 | `AudioPlayer` | [`a2ui-audio-player`](../../components/a2ui-audio-player/a2ui-audio-player.vue) | `uni.createInnerAudioContext` playback/pause, progress, duration, error state and unmount cleanup |
+| 4 | `Video` | [`a2ui-video`](../../components/a2ui-video/a2ui-video.vue) | Native `<video>`; `url`, poster, controls, `preload="none"`; demo gallery shows local `a2ui-showcase.mp4` + poster |
+| 5 | `AudioPlayer` | [`a2ui-audio-player`](../../components/a2ui-audio-player/a2ui-audio-player.vue) | `uni.createInnerAudioContext` playback/pause, progress, duration, error state and unmount cleanup; demo shows local `a2ui-tone.mp3` |
 | 6 | `Row` | [`a2ui-row`](../../components/a2ui-row/a2ui-row.vue) | `justify`, `align`, `gap`, cell `weight` and `minWidth`; no percentage-width requirement |
 | 7 | `Column` | [`a2ui-column`](../../components/a2ui-column/a2ui-column.vue) | `align`, `gap`; vertical by default |
 | 8 | `List` | [`a2ui-list`](../../components/a2ui-list/a2ui-list.vue) + [`a2ui-node`](../../components/a2ui-node/a2ui-node.vue) | Template List (data path + child id), relative scope, `@index`, horizontal/vertical |
@@ -72,7 +73,7 @@ The project has moved from planning documents to a **runnable, installable v0.1.
 Notes:
 
 - "Implemented" means code is in place and covered by H5 interaction/unit tests; WeChat and Alipay have additionally passed simulator runtime verification (see §1), while real-device behavior still needs follow-up.
-- `Video`/`AudioPlayer` are implemented but not included in the main demo flow to avoid unapproved remote media domains; hosts configure media sources and platform permissions.
+- `Video`/`AudioPlayer` are now shown in the demo "Gallery → Media & divider" section using local static media files, avoiding remote media domains; hosts still configure media sources and platform permissions for production.
 
 ## 4. Protocol Core Coverage
 
@@ -90,7 +91,7 @@ Notes:
 | UI status properties (loading/error etc.) | Partial | Components show loading/error where applicable; not every protocol state is covered |
 | Strict JSON Schema / unknown component diagnostics | Basic | Built-in envelope validation (version, single message type), Basic Catalog component property allowlists, `@checks` structure, non-empty Tabs validation and diagnostics; official schema and Button/Tabs catalog-aware fixtures pass |
 | Custom Catalog / external component registration | 🚧 Planned | Currently extend source registry and rebuild; no runtime external registration |
-| Transport | Host-injected | `session.ingest` input, `session.onOutbound` output; demo uses offline mock Agent |
+| Transport | Host-injected | `session.ingest` input, `session.onOutbound` output; demo includes both an offline mock Agent and a real-LLM panel (public OpenAI-compatible endpoint by default, configurable) |
 
 ## 5. Visuals and Theme Tokens
 
@@ -123,6 +124,14 @@ H5 production build (390×844 viewport at 2x):
 | Booking Modal | Submit success |
 | --- | --- |
 | ![H5 modal](../assets/h5-booking-modal.png) | ![H5 submitted](../assets/h5-form-submitted.png) |
+
+| Full gallery · media & divider (Video / AudioPlayer / Divider) | All 18 Basic Catalog components |
+| --- | --- |
+| ![H5 media and divider](../assets/h5-gallery-media.png) | ![H5 all components](../assets/h5-catalog-matrix.png) |
+
+| Live real-LLM A2UI panel | Interface generated by the real model |
+| --- | --- |
+| ![H5 real LLM panel](../assets/h5-ai-panel.png) | ![H5 real LLM output](../assets/h5-ai-generated.png) |
 
 ### 5.4 WeChat Simulator Screenshots (Real Runtime)
 

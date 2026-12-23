@@ -157,8 +157,9 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - 顶部 hero + 三套主题切换（云境蓝 / 松石青 / 曜石黑，Theme Tokens 实时生效）。
 - `场景体验`：数据绑定问候语、指标 Card、模板 List 行程、Modal 预订、收藏按钮、action → mock Agent 回写通知。
-- `组件画廊`：Markdown 排版、图标、本地封面插画、TextField / ChoicePicker（chips + filterable）/ Slider / CheckBox、三种按钮。
+- `组件画廊`：Markdown 排版、图标、本地封面插画、**媒体与分隔（Video 本地 MP4 + 海报 / AudioPlayer 本地 MP3 / Divider）**、全部 18 个 Basic Catalog 组件清单、TextField / ChoicePicker（chips + filterable）/ Slider / CheckBox、三种按钮。
 - `表单校验`：姓名、邮箱（required + email）、体验方案、DateTimeInput、CheckBox 同意项；全部通过后提交按钮解锁；提交后 mock Agent 更新状态；重置表单恢复空值并重新禁用提交按钮。
+- `真实大模型`：页面顶部提供 Prompt 输入与快捷提示，调用 OpenAI 兼容 `/chat/completions`（默认 `https://text.pollinations.ai/openai` / `openai-fast`，可用 `window.__A2UI_LLM_CONFIG__` 覆盖端点/模型/Key）生成 A2UI 消息并渲染到独立 `ai` surface；模型输出由 `src/demo/llm-agent.js` 归一化。
 
 ### 5.2 微信开发者工具
 
@@ -203,7 +204,7 @@ const theme = createTheme({
 
 ```bash
 cd /Users/keli/Documents/a2ui/union-app-a2ui
-node --test tests/*.test.mjs          # 28 个测试：core / functions / markdown / 产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware
+node --test tests/*.test.mjs          # 32 个测试：core / functions / markdown / 产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware / Demo LLM
 npm run type-check                    # Demo 的 vue-tsc --noEmit 类型检查
 npm pack --dry-run                    # 检查包内容
 npm run docs:build                    # 构建 VitePress 双语文档站

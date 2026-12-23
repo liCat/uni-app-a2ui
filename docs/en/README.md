@@ -16,12 +16,12 @@ English | [简体中文](../README.md)
 | Protocol core | Pure JS `createA2uiSession`, 14 Basic Catalog functions + `@index`, JSON Pointer, template List, `@checks`, actions, basic async Agent function calls (`callAgentFunction` / `agentFunctionResponse`, pending/timeout/cancel) |
 | Components | 18 Basic Catalog components implemented for uni-app |
 | Themes | Aurora (default), Jade and Midnight presets; all tokens overridable |
-| Demo | `examples/demo-app` (uni-app Vue 3 + Vite) with theme switching, radius presets, token CSS copy, scene, gallery, validated form and offline mock Agent |
+| Demo | `examples/demo-app` (uni-app Vue 3 + Vite) with theme switching, radius presets, token CSS copy, scene, full 18-component gallery (local Video / AudioPlayer / Divider), validated form, offline mock Agent and a **live real-LLM A2UI generation panel** |
 | H5 | Production build + headless-Chrome interaction verification passed (re-run for 0.1.1) |
 | WeChat Mini Program | Production build + real WeChat DevTools simulator runtime verification passed (re-verified for 0.1.1) |
 | Alipay Mini Program | Production build + official `minicli` simulator DOM-automation verification passed (0.1.0 baseline) |
 | App-Vue | Production build passed; HBuilderX / real-device runtime pending |
-| Tests | 28/28 (`node --test tests/*.test.mjs`, including official A2UI v1.0 schemas and catalog-aware validation) + `vue-tsc --noEmit` |
+| Tests | 32/32 (`node --test tests/*.test.mjs`, including official A2UI v1.0 schemas, catalog-aware validation and demo LLM tests) + `vue-tsc --noEmit` |
 | Docs | Bilingual docs live in `docs/` and build with VitePress (`npm run docs:build`) |
 | Packaging | 0.1.1 `npm pack` tarball (50 files) installs and rebuilds both mini programs in a clean project; 0.1.2 is published on npm as `@keliyxyz/uni-app-a2ui` |
 | Not yet done | iOS/Android real-device and physical-touch verification; `uni_modules` package; full official JSON Schema strict mode and custom Catalog codegen |

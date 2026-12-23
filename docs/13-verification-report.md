@@ -10,7 +10,7 @@
 
 | 验证项 | 状态 | 结果/说明 |
 | --- | --- | --- |
-| 单元与集成测试（Node） | ✅ 通过 | 28/28（core、functions、markdown、主题、双端产物图、i18n、异步协议、官方 schema 与 Catalog-aware） |
+| 单元与集成测试（Node） | ✅ 通过 | 32/32（core、functions、markdown、主题、双端产物图、i18n、异步协议、官方 schema 与 Catalog-aware、Demo LLM） |
 | Demo 类型检查（vue-tsc） | ✅ 通过 | `npm run type-check`（`vue-tsc --noEmit`） |
 | H5 生产构建 | ✅ 通过 | `uni build`，编译器 5.39（vue3），DONE；0.1.1 重新构建通过 |
 | H5 无头 Chrome 交互验收 | ✅ 通过 | 0.1.1 重新执行通过：主题、Tabs、Modal、ChoicePicker、TextField、CheckBox、Slider、校验、action 回写、重置；无 console 错误/失败请求/横向溢出 |
@@ -21,10 +21,10 @@
 | App-Vue 生产构建 | ✅ 通过 | `uni build -p app`，DONE；HBuilderX / 真机运行时待验证 |
 | VitePress 双语文档站构建 | ✅ 通过 | `DOCS_BASE=/uni-app-a2ui/ npm run docs:build`，构建完成 |
 | 微信/支付宝产物结构检查 | ✅ 通过 | `a2ui-node` 自引用、18 组件依赖、命名插槽、CSS Token、icon `-webkit-mask-image` 回归断言 |
-| npm 打包与干净项目安装构建 | ✅ 通过 | 0.1.1 `npm pack` 50 文件；tarball 在干净项目安装后微信/支付宝构建成功 |
+| npm 打包与干净项目安装构建 | ✅ 通过 | `npm pack` 54 文件（含 16 张截图）；tarball 在干净项目安装后微信/支付宝构建成功 |
 | 真机 iOS/Android 与物理触摸验收 | ⏳ 未执行 | 模拟器自动化已验证运行时渲染与事件逻辑；真机/人工触摸按 §8 清单继续 |
 
-**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库 0.1.1 新增 i18n、异步 Agent 函数、官方 schema 对齐与 Catalog-aware 校验、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器，已通过 28/28 测试、H5 E2E、微信模拟器重新验证、四端构建与干净的 tarball 安装构建；0.1.1 尚未发布到 npm，支付宝模拟器复验、真机测试与完整官方 Schema / 自定义 Catalog codegen 仍是后续工作。
+**当前对外结论**：0.1.0 已完成 H5、微信小程序与支付宝小程序三端的生产构建，并在微信开发者工具模拟器与支付宝小程序模拟器中完成真实运行时验收（核心场景 + 主题 Token + 表单闭环）。仓库新增 i18n、异步 Agent 函数、官方 schema 对齐与 Catalog-aware 校验、App-Vue 生产构建、类型检查、VitePress 文档站、CI/发布工作流与主题编辑器；新 Demo 展示全部 18 个组件（含本地 Video/AudioPlayer/Divider）并接入真实大模型 A2UI 实时生成（H5 实时调用 9 组件证据见 `evidence/llm-results.json`）。已通过 32/32 测试、H5 E2E、真实 LLM 生成、四端构建与干净的 tarball 安装构建；支付宝模拟器复验、真机测试与完整官方 Schema / 自定义 Catalog codegen 仍是后续工作。
 
 ## 2. 环境与自动化测试
 
@@ -61,12 +61,12 @@ node --test tests/*.test.mjs
 ✔ number, currency, date and plural formatting are deterministic
 ✔ every preset theme exposes valid CSS custom properties
 ✔ markdown blocks keep container styles out of inline text segments
-ℹ tests 28
-ℹ pass 28
+ℹ tests 32
+ℹ pass 32
 ℹ fail 0
 ```
 
-测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。其中官方 `conformance/test_v10_basic_validation_schema.json` 校验 Demo 的 117 个组件全部通过 Basic Catalog 验证 schema；严格运行时校验对照官方 catalog-aware 夹具 `button_checks.json`（8 项）与 `tabs_checks.json`（2 项）全部匹配。
+测试文件：[`tests/core.test.mjs`](../tests/core.test.mjs)、[`tests/functions.test.mjs`](../tests/functions.test.mjs)、[`tests/artifacts.test.mjs`](../tests/artifacts.test.mjs)、[`tests/i18n.test.mjs`](../tests/i18n.test.mjs)、[`tests/protocol.test.mjs`](../tests/protocol.test.mjs)、[`tests/official-schema.test.mjs`](../tests/official-schema.test.mjs)、[`tests/demo-llm.test.mjs`](../tests/demo-llm.test.mjs)。官方 schema 与夹具来源见 [`schemas/upstream/SOURCE.lock.json`](../schemas/upstream/SOURCE.lock.json)。其中官方 `conformance/test_v10_basic_validation_schema.json` 校验 Demo 的 117 个组件全部通过 Basic Catalog 验证 schema；严格运行时校验对照官方 catalog-aware 夹具 `button_checks.json`（8 项）与 `tabs_checks.json`（2 项）全部匹配；Demo LLM 测试覆盖 18 组件覆盖、模型输出归一化、真实 LLM 配置覆盖与 `/status` 回写。
 
 ## 3. H5 验证
 
@@ -113,6 +113,16 @@ SHOT_DIR=/tmp/a2ui-shots/h5 node scripts/verify-h5.mjs
 | 画廊排版 | 画廊输入/按钮 | 预订弹层 | 提交成功 |
 | --- | --- | --- | --- |
 | ![H5 排版](assets/h5-gallery-typography.png) | ![H5 输入](assets/h5-gallery-inputs.png) | ![H5 弹层](assets/h5-booking-modal.png) | ![H5 提交](assets/h5-form-submitted.png) |
+
+| 媒体与分隔（Video / AudioPlayer / Divider） | 全部 18 个组件清单 |
+| --- | --- |
+| ![H5 媒体与分隔](assets/h5-gallery-media.png) | ![H5 全部组件](assets/h5-catalog-matrix.png) |
+
+| 真实大模型 A2UI 生成面板 | 真实模型生成的 A2UI 界面 |
+| --- | --- |
+| ![H5 真实大模型面板](assets/h5-ai-panel.png) | ![H5 真实模型生成结果](assets/h5-ai-generated.png) |
+
+> 真实大模型截图来自本轮 H5 实时调用：公共 OpenAI 兼容端点 `https://text.pollinations.ai/openai`，模型 `openai-fast`（实际模型 `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`），生成 9 个组件 / 1 条 `createSurface` 消息并直接渲染；证据见 [`evidence/llm-results.json`](evidence/llm-results.json)，脚本为 [`scripts/verify-h5-ai.mjs`](../scripts/verify-h5-ai.mjs)。
 
 ## 4. 微信小程序模拟器运行验收（已通过）
 
@@ -256,10 +266,10 @@ cd ../.. && node --test tests/artifacts.test.mjs
 npm pack --dry-run --json
 ```
 
-- 包名：`@keliyxyz/uni-app-a2ui@0.1.1`
-- 文件数：50（包含中文/英文 README 与 CHANGELOG、README 中使用的 12 张验收截图、`lib/i18n.js`）
-- tar 大小：1,650,128 bytes（约 1.65 MB）；解包大小：1,859,776 bytes（约 1.86 MB）
-- 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（12 张截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
+- 包名：`@keliyxyz/uni-app-a2ui@0.1.2`
+- 文件数：54（包含中文/英文 README 与 CHANGELOG、README 中使用的 16 张截图、`lib/i18n.js`）
+- tar 大小：2,408,690 bytes（约 2.41 MB）；解包大小：2,645,081 bytes（约 2.65 MB）
+- 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（16 张截图，含媒体/全组件/真实大模型截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
 - 不包含：`examples/`、`tests/`、`scripts/`、`node_modules/`
 - 根包 `devDependencies`（`puppeteer-core`、`miniprogram-automator`）仅用于 H5/微信验证脚本，不会进入 tarball。
 
@@ -282,7 +292,7 @@ npm pack --dry-run --json
 1. 微信与支付宝真机（iOS/Android）：安全区、键盘弹起、滚动惯性、触摸反馈、Modal 遮罩/关闭按钮点击。
 2. 原生控件人工操作：DateTimeInput 原生 picker 选择与回填、Slider 拖动、ChoicePicker filterable 搜索输入法组合、CheckBox 点击热区。
 3. 长列表与性能：`/destinations` 扩到 50+ 项时的滚动帧率、首屏包体积、内存占用。
-4. 媒体：`Video`/`AudioPlayer` 接入真实 HTTPS 域名并完成各平台域名白名单与权限配置。
+4. 媒体：Demo 已使用本地静态 MP4 / MP3 展示 `Video`/`AudioPlayer` 与 `Divider`；生产接入真实 HTTPS 媒体时仍需完成各平台域名白名单与权限配置。
 5. 主题：真实宿主自定义 Token（品牌色/字体/圆角）在两端与系统深浅色切换下的对比度和可读性。
 6. 页面返回/重进、`onUnload` 时 `session.dispose()` 与音频上下文释放。
 
@@ -290,7 +300,7 @@ npm pack --dry-run --json
 
 1. **0.1.x 仍为预览实现**：异步 `callAgentFunction` / `agentFunctionResponse`（pending、超时、取消）已提供基础实现；已引入官方 A2UI v1.0 schema、Basic Catalog 验证 schema 与 selected 官方夹具；入站/出站基础 envelope、Demo 117 个组件通过官方验证 schema、严格运行时校验通过 Button/Tabs catalog-aware 夹具。完整官方 JSON Schema 严格模式（其余 Catalog 约束与全部 conformance 用例）、自定义 Catalog 注册与 codegen 尚未完成；见 [`10-implementation-status.md`](10-implementation-status.md)。
 2. **真机未测**：模拟器已通过两端核心 E2E，但真机 WebView/基础库版本差异仍需验证，特别是 CSS 变量继承、mask 图标与安全区。
-3. **媒体组件**：Demo 未放置远程媒体；需要在宿主配置合法域名/权限后补测。
+3. **媒体组件**：Demo 使用本地静态媒体展示 Video / AudioPlayer / Divider；远程媒体与真实播放需在宿主配置合法域名/权限后补测。
 4. **包体积/性能**：本轮未记录小程序包体积与首屏耗时。
 5. **`uni_modules` 分发**：尚未生成 HBuilderX/插件市场包，待确认作者 ID/插件 ID。
 6. **AppID**：Demo 的支付宝 AppID 是本地占位 `2021000000000000`；发布前必须替换真实 AppID。

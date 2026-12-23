@@ -31,11 +31,20 @@ await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile
 
 const consoleIssues = []
 const failedRequests = []
+const isUniShadowPreload = (url) => String(url || '').includes('cdn.dcloud.net.cn/img/shadow-grey.png')
 page.on('console', (message) => {
+  const location = typeof message.location === 'function' ? message.location() : null
+  if (location && isUniShadowPreload(location.url)) return
   if (message.type() === 'error' || message.type() === 'warning') consoleIssues.push(`[${message.type()}] ${message.text()}`)
 })
 page.on('pageerror', (error) => consoleIssues.push(`[pageerror] ${String(error)}`))
-page.on('requestfailed', (request) => failedRequests.push(`${request.url()} ${request.failure()?.errorText}`))
+page.on('requestfailed', (request) => {
+  // uni-app H5 runtime preloads a DCloud CDN shadow image after 3s; offline /
+  // restricted networks make that optional cosmetic request fail. It is not
+  // part of the demo or the component library.
+  if (isUniShadowPreload(request.url())) return
+  failedRequests.push(`${request.url()} ${request.failure()?.errorText}`)
+})
 
 async function clickVisible(selector, text) {
   const clicked = await page.evaluate((selector, text) => {
@@ -152,6 +161,22 @@ try {
   await page.evaluate(() => window.scrollBy(0, 720))
   await sleep(250)
   await page.screenshot({ path: path.join(SHOT_DIR, 'h5-gallery-inputs.png') })
+  await page.evaluate(() => {
+    const normalize = (text) => (text || '').replace(/\s+/g, ' ').trim()
+    const title = [...document.querySelectorAll('.a2ui-text')].find((element) => normalize(element.innerText) === '媒体与分隔')
+    title?.scrollIntoView({ block: 'start' })
+    window.scrollBy(0, -110)
+  })
+  await sleep(350)
+  await page.screenshot({ path: path.join(SHOT_DIR, 'h5-gallery-media.png') })
+  await page.evaluate(() => {
+    const normalize = (text) => (text || '').replace(/\s+/g, ' ').trim()
+    const title = [...document.querySelectorAll('.a2ui-text')].find((element) => normalize(element.innerText) === '全部 18 个 Basic Catalog 组件')
+    title?.scrollIntoView({ block: 'start' })
+    window.scrollBy(0, -110)
+  })
+  await sleep(350)
+  await page.screenshot({ path: path.join(SHOT_DIR, 'h5-catalog-matrix.png') })
 
   // Form: checks gate the action, mock agent updates status, reset restores defaults
   await page.evaluate(() => window.scrollTo(0, 0))

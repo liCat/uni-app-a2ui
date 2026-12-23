@@ -37,8 +37,9 @@
 | [`union-app-a2ui/components/a2ui-renderer/`](../components/a2ui-renderer/a2ui-renderer.vue) | 渲染全部 surface 的入口 | ✅ |
 | [`union-app-a2ui/components/a2ui-node/`](../components/a2ui-node/a2ui-node.vue) | 静态分发 18 个组件、递归节点、List/Tabs/Modal/Card/Button 子节点组合 | ✅ |
 | [`union-app-a2ui/components/a2ui-*/`](../components/) | 18 个组件实现；easycom 规则 `^a2ui-(.*)` 可直接匹配 | ✅ |
-| [`union-app-a2ui/examples/demo-app/`](../examples/demo-app/src/pages/index/index.vue) | 正式 Demo：主题切换、场景体验、组件画廊、预约表单、离线模拟 Agent | ✅ |
-| [`union-app-a2ui/tests/`](../tests/) | core / functions / markdown / 编译产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware 测试 | ✅ 28/28 |
+| [`union-app-a2ui/examples/demo-app/`](../examples/demo-app/src/pages/index/index.vue) | 正式 Demo：主题切换、场景体验、组件画廊（展示全部 18 个组件，含 Video / AudioPlayer / Divider 与本地媒体）、预约表单、离线模拟 Agent、**真实大模型 A2UI 实时生成面板** | ✅ |
+| [`union-app-a2ui/examples/demo-app/src/demo/llm-agent.js`](../examples/demo-app/src/demo/llm-agent.js) | 真实 LLM 接入：OpenAI 兼容 `/chat/completions` 调用、A2UI 提取与归一化、`/status` 回写 | ✅ |
+| [`union-app-a2ui/tests/`](../tests/) | core / functions / markdown / 编译产物图 / i18n / 异步协议 / 官方 schema 与 Catalog-aware / Demo LLM 测试 | ✅ 32/32 |
 | [`union-app-a2ui/README.md`](../README.md)、[`README.en.md`](../README.en.md)、[`CHANGELOG.md`](../CHANGELOG.md)、[`CHANGELOG.en.md`](../CHANGELOG.en.md)、[`NOTICE`](../NOTICE) | 中英文接入文档、变更记录、第三方归属 | ✅ |
 | [`union-app-a2ui/docs/`](README.md) | 双语实施/快速开始/主题/验证文档、规划基线、VitePress 文档站配置 | ✅ |
 | [`union-app-a2ui/.github/workflows/`](../.github/workflows/) | CI（测试/类型检查/四端构建/H5 E2E/打包/文档）、Trusted Publishing 发布、GitHub Pages 文档部署 | ✅ 已配置 |
@@ -53,8 +54,8 @@
 | 1 | `Text` | [`a2ui-text`](../components/a2ui-text/a2ui-text.vue) | `text` 绑定、`variant` 语义字号、安全 Markdown 子集（标题/段落/粗斜体/行内代码/列表/引用/代码块/分隔线）；CSS 变量主题色 |
 | 2 | `Image` | [`a2ui-image`](../components/a2ui-image/a2ui-image.vue) | `url`、`fit`、`variant`、圆角与加载失败兜底；本地 `/static/...` 可用 |
 | 3 | `Icon` | [`a2ui-icon`](../components/a2ui-icon/a2ui-icon.vue) | 59 个命名图标（CSS mask 着色）、`svgPath` 动态图标、尺寸与颜色 token、回退 |
-| 4 | `Video` | [`a2ui-video`](../components/a2ui-video/a2ui-video.vue) | 原生 `<video>`，支持 `url`、封面、自动播放/循环/静音、控制条；Demo 未放远程媒体 |
-| 5 | `AudioPlayer` | [`a2ui-audio-player`](../components/a2ui-audio-player/a2ui-audio-player.vue) | `uni.createInnerAudioContext` 播放/暂停、进度、时长、错误提示、卸载清理 |
+| 4 | `Video` | [`a2ui-video`](../components/a2ui-video/a2ui-video.vue) | 原生 `<video>`，支持 `url`、封面、控制条、`preload="none"`；Demo 画廊展示本地 `a2ui-showcase.mp4` + 海报 |
+| 5 | `AudioPlayer` | [`a2ui-audio-player`](../components/a2ui-audio-player/a2ui-audio-player.vue) | `uni.createInnerAudioContext` 播放/暂停、进度、时长、错误提示、卸载清理；Demo 展示本地 `a2ui-tone.mp3` |
 | 6 | `Row` | [`a2ui-row`](../components/a2ui-row/a2ui-row.vue) | `justify`、`align`、`gap`、单元格 `weight` 与 `minWidth`；无百分比宽度要求 |
 | 7 | `Column` | [`a2ui-column`](../components/a2ui-column/a2ui-column.vue) | `align`、`gap`；默认纵向排布 |
 | 8 | `List` | [`a2ui-list`](../components/a2ui-list/a2ui-list.vue) + [`a2ui-node`](../components/a2ui-node/a2ui-node.vue) | 模板 List（数据路径 + 子组件 id）、相对作用域、`@index`、横向/纵向 |
@@ -72,7 +73,7 @@
 说明：
 
 - “已实现”指代码已落地并通过 H5 交互/单元验证；微信端通过模拟器真实运行时验收（事件处理器驱动 + 截图）；支付宝端通过官方 `minicli` 模拟器 DOM 自动化验收（真实 tap/fill + 截图）；真机与人工触摸、原生 picker/slider 人工操作仍待补。
-- `Video`/`AudioPlayer` 已实现逻辑但未在 Demo 主流程中展示，避免引入未备案远程媒体域名；宿主按自身业务配置媒体源与平台权限。
+- `Video`/`AudioPlayer` 已在 Demo 的「组件画廊 → 媒体与分隔」中展示；Demo 使用本地静态媒体文件，避免依赖远程媒体域名；宿主按自身业务配置媒体源与平台权限。
 
 ## 4. 协议内核覆盖
 
@@ -90,7 +91,7 @@
 | UI 状态属性（loading/error 等） | 部分 | 组件有 loading/error 展示；未覆盖全部协议状态 |
 | 严格 JSON Schema / 未知组件诊断 | 基础 | 内置 envelope 校验（版本、单消息类型）、Basic Catalog 组件属性白名单、`@checks` 结构、Tabs 非空校验与 diagnostics；官方 schema 与 Button/Tabs catalog-aware 夹具通过 |
 | 自定义 Catalog / 自定义组件 codegen | 🚧 规划中 | 当前可改源码 registry 后重编；尚无运行时外部组件注册 |
-| 传输层 | 宿主注入 | `session.ingest` 输入、`session.onOutbound` 输出；Demo 用离线 mock Agent |
+| 传输层 | 宿主注入 | `session.ingest` 输入、`session.onOutbound` 输出；Demo 同时包含离线 mock Agent 与真实 LLM 面板（默认公共 OpenAI 兼容端点，可覆盖配置） |
 
 ## 5. 视觉与主题 Token
 
@@ -121,6 +122,14 @@
 | 预订弹层（Modal + DateTimeInput + ChoicePicker） | 预约提交成功回写 |
 | --- | --- |
 | ![H5 预订弹层](assets/h5-booking-modal.png) | ![H5 表单提交成功](assets/h5-form-submitted.png) |
+
+| 全组件画廊 · 媒体与分隔（Video / AudioPlayer / Divider） | 全部 18 个 Basic Catalog 组件 |
+| --- | --- |
+| ![H5 媒体与分隔](assets/h5-gallery-media.png) | ![H5 全部组件清单](assets/h5-catalog-matrix.png) |
+
+| 真实大模型 A2UI 生成面板 | 真实模型生成的咖啡店点单界面 |
+| --- | --- |
+| ![H5 真实大模型面板](assets/h5-ai-panel.png) | ![H5 真实模型生成结果](assets/h5-ai-generated.png) |
 
 ### 5.4 微信模拟器截图（真实运行时）
 

@@ -22,6 +22,7 @@ const ariaLabel = computed(() => (props.a11y && props.a11y.label) || messages.vi
       :src="url"
       :poster="posterUrl"
       :controls="true"
+      preload="none"
       :show-center-play-btn="true"
       :enable-progress-gesture="true"
       object-fit="cover"
