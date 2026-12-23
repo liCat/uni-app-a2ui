@@ -2,6 +2,26 @@
 
 English | [简体中文](CHANGELOG.md)
 
+## 0.1.3
+
+### Added
+
+- The demo now displays all 18 Basic Catalog components from static messages: added a media/divider card with local `Video` (MP4 + poster), `AudioPlayer` (MP3) and `Divider`, plus a full 18-component list card; local media lives under `examples/demo-app/src/static/a2ui-*`.
+- Added a live real-LLM A2UI generation panel and `examples/demo-app/src/demo/llm-agent.js`: calls an OpenAI-compatible `/chat/completions` endpoint, parses and normalizes model output into a `createSurface` message rendered on a dedicated `ai` surface; default public endpoint `https://text.pollinations.ai/openai` / `openai-fast`, overridable via `window.__A2UI_LLM_CONFIG__`.
+- Added `tests/demo-llm.test.mjs`, `scripts/verify-h5-ai.mjs`, live LLM screenshots and `docs/evidence/llm-results.json`; refreshed bilingual README, docs 10/11/13 and VitePress screenshots (media / full catalog / real LLM).
+
+### Changed
+
+- Native `<video>` in `a2ui-video` now sets `preload="none"` to avoid automatic media requests on first paint or while hidden.
+- Updated Alipay artifact test paths for the new `npm-scope-keliyxyz` package scope.
+
+### Verification
+
+- `node --test tests/*.test.mjs`: 32/32 passed.
+- H5 production build + headless-Chrome E2E passed; `docs/assets/h5-*.png` re-captured.
+- Live real-LLM H5 call passed: `openai-fast` (actual model `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`) produced 9 components / one `createSurface` message; evidence in `docs/evidence/llm-results.json`.
+- `npm run type-check`, four-target production builds and VitePress docs build passed.
+
 ## 0.1.2
 
 - Published `@keliyxyz/uni-app-a2ui@0.1.2` to the public npm registry (`latest`); corrected the README version, release status and installation notes, and synced demo/docs status. Functionality is identical to `0.1.1`.

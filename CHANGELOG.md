@@ -2,6 +2,26 @@
 
 简体中文 | [English](CHANGELOG.en.md)
 
+## 0.1.3
+
+### Added
+
+- Demo 静态消息展示全部 18 个 Basic Catalog 组件：新增 `Video`（本地 MP4 + 海报）、`AudioPlayer`（本地 MP3）、`Divider` 媒体与分隔卡片，以及「全部 18 个 Basic Catalog 组件」清单卡；本地媒体文件位于 `examples/demo-app/src/static/a2ui-*`。
+- 新增真实大模型 A2UI 实时生成面板与 `examples/demo-app/src/demo/llm-agent.js`：调用 OpenAI 兼容 `/chat/completions`，解析并归一化模型输出为 `createSurface` 消息渲染到 `ai` surface；默认公共端点 `https://text.pollinations.ai/openai` / `openai-fast`，支持 `window.__A2UI_LLM_CONFIG__` 覆盖端点/模型/Key。
+- 新增 `tests/demo-llm.test.mjs`、`scripts/verify-h5-ai.mjs`、LLM 实时截图与 `docs/evidence/llm-results.json`；README、docs 10/11/13 中英文与 VitePress 文档站更新（含媒体/全组件/真实大模型截图）。
+
+### Changed
+
+- `a2ui-video` 原生 `<video>` 增加 `preload="none"`，避免首屏或隐藏面板自动请求视频内容。
+- 支付宝产物结构测试路径适配新包作用域 `npm-scope-keliyxyz`。
+
+### Verification
+
+- `node --test tests/*.test.mjs`：32/32 通过。
+- H5 生产构建 + 无头 Chrome E2E 通过（`docs/assets/h5-*.png` 重新截图）。
+- 真实大模型 H5 实时调用通过：`openai-fast`（实际模型 `accounts/fireworks/models/nemotron-lightning-3p5-30b-a3b`）生成 9 个组件 / 1 条 `createSurface` 消息；证据 `docs/evidence/llm-results.json`。
+- `npm run type-check`、四端生产构建、VitePress 文档构建通过。
+
 ## 0.1.2
 
 - 已以 `@keliyxyz/uni-app-a2ui@0.1.2` 发布至 npm 公共注册表（`latest`）；修正 README 中的版本号、发布状态与安装说明，Demo/文档状态同步更新；功能与 `0.1.1` 一致。

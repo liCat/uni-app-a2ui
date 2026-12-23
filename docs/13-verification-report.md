@@ -266,9 +266,9 @@ cd ../.. && node --test tests/artifacts.test.mjs
 npm pack --dry-run --json
 ```
 
-- 包名：`@keliyxyz/uni-app-a2ui@0.1.2`
+- 包名：`@keliyxyz/uni-app-a2ui@0.1.3`
 - 文件数：54（包含中文/英文 README 与 CHANGELOG、README 中使用的 16 张截图、`lib/i18n.js`）
-- tar 大小：2,408,942 bytes（约 2.41 MB）；解包大小：2,645,714 bytes（约 2.65 MB）
+- tar 大小：2,409,773 bytes（约 2.41 MB）；解包大小：2,648,767 bytes（约 2.65 MB）
 - 包含：`README.md`、`README.en.md`、`LICENSE`、`NOTICE`、`CHANGELOG.md`、`CHANGELOG.en.md`、`assets/screenshots/`（16 张截图，含媒体/全组件/真实大模型截图）、`lib/index.js`、`lib/index.d.ts`、`lib/i18n.js`、`theme/tokens.css`、全部 `components/a2ui-*`（含 `a2ui-surface`、`a2ui-renderer`）
 - 不包含：`examples/`、`tests/`、`scripts/`、`node_modules/`
 - 根包 `devDependencies`（`puppeteer-core`、`miniprogram-automator`）仅用于 H5/微信验证脚本，不会进入 tarball。

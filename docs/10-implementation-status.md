@@ -4,7 +4,7 @@
 
 > 更新日期：2026-12-23
 > 代码仓库：`/Users/keli/Documents/a2ui/union-app-a2ui`（remote `git@github.com:liCat/uni-app-a2ui.git`）
-> 当前版本：`@keliyxyz/uni-app-a2ui@0.1.2`
+> 当前版本：`@keliyxyz/uni-app-a2ui@0.1.3`
 > 关系说明：`01`–`09` 是调研与长期规划；本文件与 `11`、`12`、`13` 记录**本轮已经落地的代码与真实验证结果**。规划中的完整 v1.0 范围尚未全部交付，请以本文件的支持矩阵为准。
 
 ## 1. 本轮结论

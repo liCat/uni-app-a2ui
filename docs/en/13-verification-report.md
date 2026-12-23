@@ -264,9 +264,9 @@ Both platforms passed:
 npm pack --dry-run --json
 ```
 
-- Package: `@keliyxyz/uni-app-a2ui@0.1.2`
+- Package: `@keliyxyz/uni-app-a2ui@0.1.3`
 - File count: 54 (includes `README.md`, `README.en.md`, `CHANGELOG.md`, `CHANGELOG.en.md`, the 16 screenshots used by README and `lib/i18n.js`)
-- Tarball size: 2,408,942 bytes (about 2.41 MB); unpacked size: 2,645,714 bytes (about 2.65 MB)
+- Tarball size: 2,409,773 bytes (about 2.41 MB); unpacked size: 2,648,767 bytes (about 2.65 MB)
 - Included: README/CHANGELOG in Chinese and English, `assets/screenshots/` (16 screenshots including media / full-catalog / real-LLM captures), `LICENSE`, `NOTICE`, `lib/index.js`, `lib/index.d.ts`, `lib/i18n.js`, `theme/tokens.css`, all `components/a2ui-*` (including `a2ui-surface`, `a2ui-renderer`)
 - Excluded: `examples/`, `tests/`, `scripts/`, `node_modules/`
 - Root `devDependencies` (`puppeteer-core`, `miniprogram-automator`) are only for verification scripts and are not packed.

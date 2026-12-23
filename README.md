@@ -7,7 +7,7 @@
 - npm 主包：`@keliyxyz/uni-app-a2ui`
 - 仓库：<https://github.com/liCat/uni-app-a2ui>
 - 协议目标：A2UI v1.0（Basic Catalog 18 个组件 / 14 个目录函数 + `@index`）
-- 当前版本：`0.1.2`（已发布至 npm，持续迭代中）
+- 当前版本：`0.1.3`（MIT，持续迭代中）
 
 ## 界面预览
 
@@ -92,7 +92,7 @@ Demo 顶部的「真实大模型 · A2UI 实时生成」面板会把自然语言
 
 ## 安装与接入
 
-> v0.1.2 已发布至 npm 公共注册表（包名 `@keliyxyz/uni-app-a2ui`）。安装：
+> 包名 `@keliyxyz/uni-app-a2ui`。安装：
 
 ```bash
 npm install @keliyxyz/uni-app-a2ui
@@ -203,7 +203,7 @@ const pageStyle = themeToCssVars(brandTheme)
 
 亦提供静态样式表 [`theme/tokens.css`](theme/tokens.css)，包含三套预设的 CSS 变量与 `.a2ui-theme-*` 类名。组件内所有 CSS 变量都带默认回退值，Agent 无法向组件注入任意颜色或 CSS 字符串。
 
-## A2UI 支持范围（v0.1.2）
+## A2UI 支持范围（v0.1.3）
 
 | 能力 | 状态 |
 | --- | --- |
